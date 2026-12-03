@@ -10,7 +10,7 @@
         "excluido": false,
         "peso": 57.8,
         "altura": 1.54,
-        "idade": 7,
+        "idade": 17,
         "sexo": "feminino"
     },
     {
@@ -31,7 +31,11 @@
         "foto_perfil": "uploads/6b5ef2d3310f4aa3ad7d503cc7843d95.jpg",
         "data_cadastro": "2026-11-25 23:05:48",
         "funcao": "comum",
-        "excluido": false
+        "excluido": true,
+        "peso": 45.0,
+        "altura": 1.5,
+        "idade": 15,
+        "sexo": "masculino"
     },
     {
         "id": "ff75f1f1-acf7-4bc2-a954-2a81fd07acf0",
@@ -55,6 +59,16 @@
         "foto_perfil": "images/default_avatar.png",
         "data_cadastro": "2026-11-26 14:51:27",
         "funcao": "admin",
+        "excluido": false
+    },
+    {
+        "id": "7e09967a-c375-4277-b1cb-e2770d46be1e",
+        "nome": "juan",
+        "email": "juanzitoplays15@gmail.com",
+        "senha_hash": "pbkdf2:sha256:1000000$7WHr5gEC7sBBlpHZ$0afd67e29e7be96d4da929e89cfd2cd1e7a4cc462625b8ecdcea95c1c2bc7390",
+        "foto_perfil": "images/default_avatar.png",
+        "data_cadastro": "2026-11-27 13:54:00",
+        "funcao": "comum",
         "excluido": false
     }
 ]
