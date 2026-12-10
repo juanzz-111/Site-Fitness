@@ -1,0 +1,10 @@
+.env
+venv/
+.venv/
+__pycache__/
+*.pyc
+firebase-key.json
+*firebase*adminsdk*.json
+static/uploads/evolucao/*
+!static/uploads/evolucao/.gitkeep
+.vscode/
