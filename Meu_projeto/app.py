@@ -3,14 +3,12 @@ from flask import (
     url_for, session
 )
 from werkzeug.security import generate_password_hash, check_password_hash
-from werkzeug.utils import secure_filename
 from dotenv import load_dotenv
 from flask_wtf.csrf import CSRFProtect
 from functools import wraps
 from pathlib import Path
 from datetime import datetime
 import os
-import json
 import uuid
 import math
 
@@ -46,112 +44,6 @@ EXTENSOES_PERMITIDAS = {"png", "jpg", "jpeg", "webp"}
 # ==========================================
 # BANCO DE DADOS
 # ==========================================
-
-def carregar_usuarios():
-    if not DATABASE_PATH.exists():
-        return []
-
-    with open(DATABASE_PATH, "r", encoding="utf-8") as arquivo:
-        dados = json.load(arquivo)
-
-    if not isinstance(dados, list):
-        raise ValueError("O arquivo database.json deve conter uma lista.")
-
-    # Compatibilidade com contas antigas que ainda não tinham foto_perfil.
-    alterado = False
-    for usuario in dados:
-        if not usuario.get("foto_perfil"):
-            usuario["foto_perfil"] = DEFAULT_AVATAR
-            alterado = True
-
-    if alterado:
-        salvar_usuarios(dados)
-
-    return dados
-
-
-def salvar_usuarios(usuarios):
-    DATABASE_PATH.parent.mkdir(parents=True, exist_ok=True)
-
-    with open(DATABASE_PATH, "w", encoding="utf-8") as arquivo:
-        json.dump(
-            usuarios,
-            arquivo,
-            ensure_ascii=False,
-            indent=4
-        )
-
-
-# ==========================================
-# FOTO DE PERFIL
-# ==========================================
-
-def arquivo_e_imagem_valida(arquivo, extensao):
-    """Confere a assinatura real do arquivo, além da extensão."""
-    inicio = arquivo.read(12)
-    arquivo.seek(0)
-
-    if extensao == "png":
-        return inicio.startswith(b"\x89PNG\r\n\x1a\n")
-
-    if extensao in {"jpg", "jpeg"}:
-        return inicio.startswith(b"\xff\xd8\xff")
-
-    if extensao == "webp":
-        return (
-            len(inicio) >= 12
-            and inicio[0:4] == b"RIFF"
-            and inicio[8:12] == b"WEBP"
-        )
-
-    return False
-
-
-def salvar_foto_perfil(arquivo):
-    """
-    Salva a foto em static/uploads e devolve o caminho relativo
-    usado por url_for('static', filename=...).
-    """
-    if arquivo is None or not arquivo.filename:
-        return None, None
-
-    nome_seguro = secure_filename(arquivo.filename)
-    if "." not in nome_seguro:
-        return None, "Arquivo de imagem inválido."
-
-    extensao = nome_seguro.rsplit(".", 1)[1].lower()
-
-    if extensao not in EXTENSOES_PERMITIDAS:
-        return None, "Formato não permitido. Use PNG, JPG, JPEG ou WEBP."
-
-    if not arquivo_e_imagem_valida(arquivo, extensao):
-        return None, "O arquivo selecionado não é uma imagem válida."
-
-    UPLOAD_FOLDER.mkdir(parents=True, exist_ok=True)
-
-    nome_final = f"{uuid.uuid4().hex}.{extensao}"
-    caminho = UPLOAD_FOLDER / nome_final
-    arquivo.save(caminho)
-
-    return f"uploads/{nome_final}", None
-
-
-def remover_foto_antiga(caminho_foto):
-    """Remove somente arquivos antigos que estejam dentro de static/uploads."""
-    if not caminho_foto or not caminho_foto.startswith("uploads/"):
-        return
-
-    caminho = (BASE_DIR / "static" / caminho_foto).resolve()
-    pasta_uploads = UPLOAD_FOLDER.resolve()
-
-    try:
-        caminho.relative_to(pasta_uploads)
-    except ValueError:
-        return
-
-    if caminho.is_file():
-        caminho.unlink()
-
 
 @app.errorhandler(413)
 def arquivo_muito_grande(_erro):
