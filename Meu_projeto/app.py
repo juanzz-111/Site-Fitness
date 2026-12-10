@@ -14,6 +14,12 @@ import json
 import uuid
 import math
 
+from services.auth_service import (
+    carregar_usuarios,
+    salvar_usuarios,
+    salvar_foto_perfil,
+    remover_foto_antiga
+)
 
 # ==========================================
 # CONFIGURAÇÕES INICIAIS
@@ -987,77 +993,6 @@ def imc(peso=None, altura=None):
         classificacao_gordura=classificacao_gordura,
         recomendacoes=recomendacoes,
         posicao=posicao
-    )
-
-
-# ==========================================
-# RECEBER FORMULÁRIO MATEMÁTICO
-# ==========================================
-
-@app.route("/calcular-math", methods=["POST"])
-def calcular_math():
-    operacao = request.form.get("operacao", "")
-
-    try:
-        numero1 = float(request.form.get("numero1", ""))
-        numero2 = float(request.form.get("numero2", ""))
-    except (TypeError, ValueError):
-        return "Informe dois números válidos.", 400
-
-    if not math.isfinite(numero1) or not math.isfinite(numero2):
-        return "Os números informados são inválidos.", 400
-
-    if operacao not in ["soma", "subtracao", "multiplicacao", "divisao"]:
-        return "Operação inválida.", 400
-
-    return redirect(
-        url_for(
-            "math_resultado",
-            op=operacao,
-            a=numero1,
-            b=numero2
-        )
-    )
-
-
-# ==========================================
-# RESULTADO MATEMÁTICO
-# ==========================================
-
-@app.route("/math/<op>/<float:a>/<float:b>")
-def math_resultado(op, a, b):
-    if not math.isfinite(a) or not math.isfinite(b):
-        return "Números inválidos.", 400
-
-    if op == "soma":
-        resultado = a + b
-        nome_operacao = "Soma"
-        simbolo = "+"
-    elif op == "subtracao":
-        resultado = a - b
-        nome_operacao = "Subtração"
-        simbolo = "-"
-    elif op == "multiplicacao":
-        resultado = a * b
-        nome_operacao = "Multiplicação"
-        simbolo = "×"
-    elif op == "divisao":
-        nome_operacao = "Divisão"
-        simbolo = "÷"
-        if b == 0:
-            resultado = "Não é possível dividir por zero."
-        else:
-            resultado = round(a / b, 2)
-    else:
-        return "Operação inválida.", 400
-
-    return render_template(
-        "math.html",
-        operacao=nome_operacao,
-        simbolo=simbolo,
-        a=a,
-        b=b,
-        resultado=resultado
     )
 
 
