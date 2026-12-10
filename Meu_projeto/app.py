@@ -18,6 +18,23 @@ from services.auth_service import (
     salvar_foto_perfil,
     remover_foto_antiga
 )
+from services.saude_service import (
+    calcular_imc,
+    classificar_imc,
+    calcular_peso_referencia,
+    calcular_gordura,
+    calcular_posicao,
+    gerar_recomendacoes
+)
+from services.saude_service import (
+    calcular_imc as calcular_valor_imc,
+    classificar_imc,
+    calcular_peso_referencia,
+    calcular_gordura,
+    calcular_posicao,
+    gerar_recomendacoes
+)
+
 
 # ==========================================
 # CONFIGURAÇÕES INICIAIS
@@ -764,14 +781,14 @@ def calcular_imc():
         )
     )
 
-
 # ==========================================
-# CALCULADORA / RESULTADO DO IMC
+# RESULTADO DO IMC
 # ==========================================
 
 @app.route("/imc")
 @app.route("/imc/<float:peso>/<float:altura>")
 def imc(peso=None, altura=None):
+
     if peso is None:
         peso = request.args.get("peso", type=float)
         altura = request.args.get("altura", type=float)
@@ -795,82 +812,20 @@ def imc(peso=None, altura=None):
     if sexo not in ["", "masculino", "feminino"]:
         return "Sexo informado inválido.", 400
 
-    valor_imc = round(peso / (altura ** 2), 2)
+    # Utilizar as funções do saude_service.py
+    valor_imc = calcular_valor_imc(peso, altura)
 
-    if valor_imc < 18.5:
-        classificacao = "Magreza"
-    elif valor_imc < 25:
-        classificacao = "Normal"
-    elif valor_imc < 30:
-        classificacao = "Sobrepeso"
-    else:
-        classificacao = "Obesidade"
+    classificacao = classificar_imc(valor_imc)
 
-    peso_ideal = round(22 * (altura ** 2), 2)
+    peso_ideal = calcular_peso_referencia(altura)
 
-    sexo_formula = 1 if sexo == "masculino" else 0
-    percentual_gordura = round(
-        1.20 * valor_imc + 0.23 * idade - 10.8 * sexo_formula - 5.4,
-        1
+    percentual_gordura, classificacao_gordura = calcular_gordura(
+        valor_imc, idade, sexo
     )
 
-    if sexo == "masculino":
-        if percentual_gordura < 2:
-            classificacao_gordura = "Essencial"
-        elif percentual_gordura < 14:
-            classificacao_gordura = "Atlético"
-        elif percentual_gordura < 18:
-            classificacao_gordura = "Fitness"
-        elif percentual_gordura < 25:
-            classificacao_gordura = "Aceitável"
-        else:
-            classificacao_gordura = "Obesidade"
-    else:
-        if percentual_gordura < 10:
-            classificacao_gordura = "Essencial"
-        elif percentual_gordura < 21:
-            classificacao_gordura = "Atlético"
-        elif percentual_gordura < 25:
-            classificacao_gordura = "Fitness"
-        elif percentual_gordura < 32:
-            classificacao_gordura = "Aceitável"
-        else:
-            classificacao_gordura = "Obesidade"
+    posicao = calcular_posicao(valor_imc)
 
-    if classificacao_gordura == "Essencial":
-        recomendacoes = [
-            "Procure orientação de um profissional de saúde para avaliar o resultado.",
-            "Mantenha hábitos de cuidado e bem-estar."
-        ]
-    elif classificacao_gordura == "Atlético":
-        recomendacoes = [
-            "Mantenha hábitos alimentares equilibrados.",
-            "Cuide do sono, da alimentação e da atividade física."
-        ]
-    elif classificacao_gordura == "Fitness":
-        recomendacoes = [
-            "Mantenha uma alimentação equilibrada.",
-            "Continue cuidando da sua saúde de forma adequada."
-        ]
-    elif classificacao_gordura == "Aceitável":
-        recomendacoes = [
-            "Priorize uma alimentação equilibrada e variada.",
-            "Mantenha hábitos saudáveis conforme sua condição."
-        ]
-    else:
-        recomendacoes = [
-            "Considere conversar com um profissional de saúde sobre o resultado.",
-            "Procure manter hábitos de alimentação, sono e atividade física saudáveis."
-        ]
-
-    if valor_imc < 18.5:
-        posicao = (valor_imc / 18.5) * 25
-    elif valor_imc < 25:
-        posicao = 25 + ((valor_imc - 18.5) / 6.5) * 25
-    elif valor_imc < 30:
-        posicao = 50 + ((valor_imc - 25) / 5) * 25
-    else:
-        posicao = min(100, 75 + ((valor_imc - 30) / 10) * 25)
+    recomendacoes = gerar_recomendacoes(classificacao_gordura)
 
     return render_template(
         "imc.html",
@@ -886,7 +841,6 @@ def imc(peso=None, altura=None):
         recomendacoes=recomendacoes,
         posicao=posicao
     )
-
 
 # ==========================================
 # EXECUTAR SERVIDOR
