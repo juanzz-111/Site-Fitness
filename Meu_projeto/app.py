@@ -11,6 +11,7 @@ from datetime import datetime
 import os
 import uuid
 import math
+import re
 
 from services.auth_service import (
     carregar_usuarios,
@@ -209,6 +210,7 @@ def processar_cadastro(modo_admin=False):
         senha = request.form.get("senha", "")
         confirmar_senha = request.form.get("confirmar_senha", "")
 
+        # Verificar campos obrigatórios
         if not nome or not email or not senha or not confirmar_senha:
             return render_template(
                 "register.html",
@@ -218,6 +220,49 @@ def processar_cadastro(modo_admin=False):
                 modo_admin=modo_admin
             )
 
+        # Validar nome
+        if len(nome) < 2 or len(nome) > 100:
+            return render_template(
+                "register.html",
+                erro="O nome deve ter entre 2 e 100 caracteres.",
+                nome=nome,
+                email=email,
+                modo_admin=modo_admin
+            )
+
+        # Validar e-mail
+        if len(email) > 254 or not re.fullmatch(
+            r"[^@\s]+@[^@\s]+\.[^@\s]+", email
+        ):
+            return render_template(
+                "register.html",
+                erro="Digite um e-mail válido.",
+                nome=nome,
+                email=email,
+                modo_admin=modo_admin
+            )
+
+        # Validar tamanho da senha
+        if len(senha) < 8 or len(senha) > 64:
+            return render_template(
+                "register.html",
+                erro="A senha deve ter entre 8 e 64 caracteres.",
+                nome=nome,
+                email=email,
+                modo_admin=modo_admin
+            )
+
+        # Exigir pelo menos uma letra e um número
+        if not any(c.isalpha() for c in senha) or not any(c.isdigit() for c in senha):
+            return render_template(
+                "register.html",
+                erro="A senha deve conter pelo menos uma letra e um número.",
+                nome=nome,
+                email=email,
+                modo_admin=modo_admin
+            )
+
+        # Confirmar se as senhas são iguais
         if senha != confirmar_senha:
             return render_template(
                 "register.html",
@@ -229,6 +274,7 @@ def processar_cadastro(modo_admin=False):
 
         usuarios = carregar_usuarios()
 
+        # Verificar e-mail duplicado
         if any(
             usuario.get("email", "").lower() == email
             for usuario in usuarios
@@ -241,6 +287,7 @@ def processar_cadastro(modo_admin=False):
                 modo_admin=modo_admin
             )
 
+        # Salvar foto de perfil
         foto_perfil, erro_foto = salvar_foto_perfil(
             request.files.get("foto_perfil")
         )
@@ -254,6 +301,7 @@ def processar_cadastro(modo_admin=False):
                 modo_admin=modo_admin
             )
 
+        # Definir função do usuário
         funcao = "comum"
 
         if modo_admin:
@@ -268,6 +316,7 @@ def processar_cadastro(modo_admin=False):
                     modo_admin=True
                 )
 
+        # Criar novo usuário
         novo_usuario = {
             "id": str(uuid.uuid4()),
             "nome": nome,

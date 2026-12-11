@@ -70,5 +70,19 @@
         "data_cadastro": "2026-11-27 13:54:00",
         "funcao": "comum",
         "excluido": false
+    },
+    {
+        "id": "cb931227-74ca-4981-a204-e81d3c2b19ef",
+        "nome": "confusa",
+        "email": "confusa2.0@gmail.com",
+        "senha_hash": "pbkdf2:sha256:1000000$26CnRsjaCFcZhUJg$3b33ae6beddc15b4978a243fe27eb071c593057c2c7ad34ce95c23071cc697ba",
+        "foto_perfil": "images/default_avatar.png",
+        "data_cadastro": "2026-12-11 11:42:28",
+        "funcao": "comum",
+        "excluido": false,
+        "peso": 56.2,
+        "altura": 1.7,
+        "idade": 17,
+        "sexo": "masculino"
     }
 ]
