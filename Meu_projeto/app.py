@@ -113,7 +113,6 @@ def admin_required(func):
 
     return verificar_admin
 
-
 # ==========================================
 # INICIALIZAÇÃO DO ADMINISTRADOR
 # ==========================================
@@ -137,22 +136,18 @@ def inicializar_administrador():
 
     admin_email = admin_email.strip().lower()
 
-    if any(
-        usuario.get("funcao") == "admin"
-        and not usuario.get("excluido", False)
-        for usuario in usuarios
-    ):
-        return
-
+    # Procurar administrador pelo e-mail configurado
     usuario_existente = next(
         (
             usuario for usuario in usuarios
-            if usuario.get("email", "").lower() == admin_email
+            if usuario.get("email", "").strip().lower() == admin_email
         ),
         None
     )
 
+    # Se já existir, atualizar seus dados
     if usuario_existente is not None:
+
         if usuario_existente.get("funcao") != "admin":
             raise ValueError(
                 "O e-mail do administrador já pertence a outro usuário."
@@ -165,10 +160,13 @@ def inicializar_administrador():
         )
         usuario_existente["excluido"] = False
         usuario_existente.setdefault("foto_perfil", DEFAULT_AVATAR)
+
         salvar_usuarios(usuarios)
-        print("Administrador existente reativado com sucesso!")
+
+        print("Administrador atualizado com sucesso!")
         return
 
+    # Criar administrador caso não exista
     novo_admin = {
         "id": str(uuid.uuid4()),
         "nome": admin_nome,
@@ -185,8 +183,8 @@ def inicializar_administrador():
 
     usuarios.append(novo_admin)
     salvar_usuarios(usuarios)
-    print("Administrador inicial criado com sucesso!")
 
+    print("Administrador inicial criado com sucesso!")
 
 # ==========================================
 # PÁGINA INICIAL E SOBRE
