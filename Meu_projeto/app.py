@@ -19,14 +19,6 @@ from services.auth_service import (
     remover_foto_antiga
 )
 from services.saude_service import (
-    calcular_imc,
-    classificar_imc,
-    calcular_peso_referencia,
-    calcular_gordura,
-    calcular_posicao,
-    gerar_recomendacoes
-)
-from services.saude_service import (
     calcular_imc as calcular_valor_imc,
     classificar_imc,
     calcular_peso_referencia,
@@ -34,7 +26,6 @@ from services.saude_service import (
     calcular_posicao,
     gerar_recomendacoes
 )
-
 
 # ==========================================
 # CONFIGURAÇÕES INICIAIS
