@@ -1,0 +1,197 @@
+
+/* ======================================
+   MODAL DE REDEFINIÇÃO DE SENHA
+====================================== */
+
+.modal-senha {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.60);
+
+    justify-content: center;
+    align-items: center;
+
+    z-index: 9999;
+    padding: 15px;
+}
+
+
+/* JANELA DO MODAL */
+
+.modal-conteudo {
+    position: relative;
+
+    background: white;
+
+    width: 100%;
+    max-width: 400px;
+
+    padding: 30px;
+
+    border-radius: 14px;
+
+    box-shadow: 0 10px 35px rgba(0, 0, 0, 0.20);
+}
+
+
+.modal-conteudo h2 {
+    margin-bottom: 8px;
+    font-size: 23px;
+    color: #263b35;
+}
+
+
+.modal-conteudo p {
+    color: #666;
+    margin-bottom: 22px;
+}
+
+
+/* BOTÃO FECHAR */
+
+.fechar-modal {
+    position: absolute;
+
+    top: 10px;
+    right: 15px;
+
+    border: none;
+    background: transparent;
+
+    font-size: 28px;
+    color: #555;
+
+    cursor: pointer;
+}
+
+
+/* LABELS */
+
+.modal-conteudo label {
+    display: block;
+
+    margin: 15px 0 7px;
+
+    font-weight: 600;
+    color: #333;
+}
+
+
+/* CAMPOS DE SENHA */
+
+.campo-senha {
+    display: flex;
+    align-items: center;
+
+    border: 1px solid #ccc;
+    border-radius: 8px;
+
+    overflow: hidden;
+}
+
+
+.campo-senha:focus-within {
+    border-color: #287a65;
+}
+
+
+.campo-senha input {
+    flex: 1;
+    min-width: 0;
+
+    padding: 12px;
+
+    border: none;
+    outline: none;
+
+    font-size: 14px;
+}
+
+
+.btn-visualizar {
+    padding: 11px;
+
+    border: none;
+    background: transparent;
+
+    color: #287a65;
+    font-weight: 600;
+
+    cursor: pointer;
+}
+
+
+.btn-visualizar:hover {
+    color: #174f41;
+}
+
+
+/* AVISO */
+
+.modal-conteudo small {
+    display: block;
+
+    color: #777;
+
+    margin-top: 12px;
+
+    line-height: 1.5;
+}
+
+
+/* BOTÃO SALVAR */
+
+.btn-salvar-senha {
+    width: 100%;
+
+    margin-top: 22px;
+    padding: 13px;
+
+    border: none;
+    border-radius: 8px;
+
+    background: #287a65;
+    color: white;
+
+    font-weight: bold;
+    font-size: 14px;
+
+    cursor: pointer;
+}
+
+
+.btn-salvar-senha:hover {
+    background: #1e5f50;
+}
+
+
+/* BOTÃO REDEFINIR NA TABELA */
+
+.btn-redefinir-senha {
+    padding: 8px 12px;
+
+    border: none;
+    border-radius: 6px;
+
+    background: #287a65;
+    color: white;
+
+    cursor: pointer;
+}
+
+
+.btn-redefinir-senha:hover {
+    background: #1e5f50;
+}
+
+
+/* RESPONSIVIDADE */
+
+@media (max-width: 480px) {
+
+    .modal-conteudo {
+        padding: 24px 20px;
+    }
+
+}

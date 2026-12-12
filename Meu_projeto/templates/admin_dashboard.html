@@ -1,3 +1,4 @@
+
 {% extends "base.html" %}
 
 {% block title %}
@@ -51,6 +52,7 @@ Painel Administrativo - Saúde & Bem-Estar
                         <th>Função</th>
                         <th>Status</th>
                         <th>Ações</th>
+                        <th>Senha</th>
                     </tr>
                 </thead>
 
@@ -82,6 +84,7 @@ Painel Administrativo - Saúde & Bem-Estar
                             {% endif %}
                         </td>
 
+                        <!-- AÇÕES -->
                         <td class="acoes">
 
                             <a
@@ -96,7 +99,11 @@ Painel Administrativo - Saúde & Bem-Estar
                                 action="{{ url_for('alternar_status_usuario', usuario_id=usuario.id) }}"
                             >
 
-                                <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                                <input
+                                    type="hidden"
+                                    name="csrf_token"
+                                    value="{{ csrf_token() }}"
+                                >
 
                                 <button type="submit">
                                     {% if usuario.excluido %}
@@ -110,12 +117,34 @@ Painel Administrativo - Saúde & Bem-Estar
 
                         </td>
 
+                        <!-- REDEFINIR SENHA -->
+                        <td>
+
+                            {% if not usuario.excluido %}
+
+                                <button
+                                    type="button"
+                                    class="btn-redefinir-senha"
+                                    data-user-id="{{ usuario.id }}"
+                                    data-user-name="{{ usuario.nome }}"
+                                >
+                                    Redefinir
+                                </button>
+
+                            {% else %}
+
+                                <span>Indisponível</span>
+
+                            {% endif %}
+
+                        </td>
+
                     </tr>
 
                     {% else %}
 
                     <tr>
-                        <td colspan="6">
+                        <td colspan="7">
                             Nenhum usuário cadastrado.
                         </td>
                     </tr>
@@ -132,30 +161,270 @@ Painel Administrativo - Saúde & Bem-Estar
 
 </main>
 
-<!-- PESQUISA DE USUÁRIOS -->
+
+<!-- MODAL DE REDEFINIÇÃO DE SENHA -->
+<div
+    id="modalSenha"
+    class="modal-senha"
+    aria-hidden="true"
+>
+
+    <div
+        class="modal-conteudo"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="tituloModal"
+    >
+
+        <!-- FECHAR MODAL -->
+        <button
+            type="button"
+            class="fechar-modal"
+            id="fecharModal"
+            aria-label="Fechar"
+        >
+            ×
+        </button>
+
+        <h2 id="tituloModal">Redefinir senha</h2>
+
+        <p id="nomeUsuario"></p>
+
+        <form
+            id="formSenha"
+            method="POST"
+        >
+
+            <input
+                type="hidden"
+                name="csrf_token"
+                value="{{ csrf_token() }}"
+            >
+
+            <!-- NOVA SENHA -->
+            <label for="novaSenha">
+                Nova senha
+            </label>
+
+            <div class="campo-senha">
+
+                <input
+                    type="password"
+                    name="nova_senha"
+                    id="novaSenha"
+                    minlength="8"
+                    maxlength="64"
+                    autocomplete="new-password"
+                    required
+                >
+
+                <button
+                    type="button"
+                    class="btn-visualizar"
+                    data-target="novaSenha"
+                >
+                    Mostrar
+                </button>
+
+            </div>
+
+            <!-- CONFIRMAR SENHA -->
+            <label for="confirmarSenha">
+                Confirmar nova senha
+            </label>
+
+            <div class="campo-senha">
+
+                <input
+                    type="password"
+                    name="confirmar_senha"
+                    id="confirmarSenha"
+                    minlength="8"
+                    maxlength="64"
+                    autocomplete="new-password"
+                    required
+                >
+
+                <button
+                    type="button"
+                    class="btn-visualizar"
+                    data-target="confirmarSenha"
+                >
+                    Mostrar
+                </button>
+
+            </div>
+
+            <small>
+                A senha deve ter entre 8 e 64 caracteres,
+                contendo pelo menos uma letra e um número.
+            </small>
+
+            <!-- SALVAR -->
+            <button
+                type="submit"
+                class="btn-salvar-senha"
+            >
+                Salvar nova senha
+            </button>
+
+        </form>
+
+    </div>
+
+</div>
+
+
+<!-- JAVASCRIPT -->
 <script>
 
-    const pesquisa = document.getElementById("pesquisa");
+// ======================================
+// PESQUISA DE USUÁRIOS
+// ======================================
 
-    pesquisa.addEventListener("input", function() {
+const pesquisa = document.getElementById("pesquisa");
 
-        const texto = pesquisa.value.toLowerCase();
+pesquisa.addEventListener("input", function() {
 
-        const linhas = document.querySelectorAll(
-            "#lista-usuarios tr"
+    const texto = pesquisa.value.toLowerCase();
+
+    const linhas = document.querySelectorAll(
+        "#lista-usuarios tr"
+    );
+
+    linhas.forEach(function(linha) {
+
+        const conteudo = linha.textContent.toLowerCase();
+
+        linha.style.display = conteudo.includes(texto)
+            ? ""
+            : "none";
+
+    });
+
+});
+
+
+// ======================================
+// ABRIR MODAL
+// ======================================
+
+const modal = document.getElementById("modalSenha");
+const formulario = document.getElementById("formSenha");
+
+const novaSenha = document.getElementById("novaSenha");
+const confirmarSenha = document.getElementById("confirmarSenha");
+
+const botoesRedefinir = document.querySelectorAll(
+    ".btn-redefinir-senha"
+);
+
+botoesRedefinir.forEach(function(botao) {
+
+    botao.addEventListener("click", function() {
+
+        const id = botao.dataset.userId;
+        const nome = botao.dataset.userName;
+
+        document.getElementById("nomeUsuario").textContent =
+            "Usuário: " + nome;
+
+        formulario.action =
+            "/admin/redefinir_senha/" + encodeURIComponent(id);
+
+        // Limpa os campos
+        novaSenha.value = "";
+        confirmarSenha.value = "";
+
+        // Esconde as senhas ao abrir
+        novaSenha.type = "password";
+        confirmarSenha.type = "password";
+
+        document.querySelectorAll(".btn-visualizar").forEach(
+            function(botao) {
+                botao.textContent = "Mostrar";
+            }
         );
 
-        linhas.forEach(function(linha) {
+        modal.style.display = "flex";
+        modal.setAttribute("aria-hidden", "false");
 
-            const conteudo = linha.textContent.toLowerCase();
+        novaSenha.focus();
 
-            linha.style.display = conteudo.includes(texto)
-                ? ""
-                : "none";
+    });
+
+});
+
+
+// ======================================
+// MOSTRAR OU OCULTAR SENHA
+// ======================================
+
+document.querySelectorAll(".btn-visualizar").forEach(
+    function(botao) {
+
+        botao.addEventListener("click", function() {
+
+            const campo = document.getElementById(
+                botao.dataset.target
+            );
+
+            if (campo.type === "password") {
+
+                campo.type = "text";
+                botao.textContent = "Ocultar";
+
+            } else {
+
+                campo.type = "password";
+                botao.textContent = "Mostrar";
+
+            }
 
         });
 
-    });
+    }
+);
+
+
+// ======================================
+// FECHAR MODAL
+// ======================================
+
+function fecharModal() {
+
+    modal.style.display = "none";
+    modal.setAttribute("aria-hidden", "true");
+
+    novaSenha.value = "";
+    confirmarSenha.value = "";
+
+}
+
+document.getElementById("fecharModal").addEventListener(
+    "click",
+    fecharModal
+);
+
+
+// Fecha ao clicar fora da janela
+modal.addEventListener("click", function(event) {
+
+    if (event.target === modal) {
+        fecharModal();
+    }
+
+});
+
+
+// Fecha ao pressionar ESC
+document.addEventListener("keydown", function(event) {
+
+    if (event.key === "Escape" && modal.style.display === "flex") {
+        fecharModal();
+    }
+
+});
 
 </script>
 

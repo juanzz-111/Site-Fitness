@@ -613,6 +613,51 @@ def admin_dashboard():
         total_comuns=total_comuns
     )
 
+# ==========================================
+# REDEFINIR SENHA DE USUÁRIO
+# ==========================================
+
+@app.route("/admin/redefinir_senha/<user_id>", methods=["POST"])
+@admin_required
+def redefinir_senha_usuario(user_id):
+
+    usuarios = carregar_usuarios()
+
+    usuario = next(
+        (
+            u for u in usuarios
+            if u.get("id") == user_id
+            and not u.get("excluido", False)
+        ),
+        None
+    )
+
+    if usuario is None:
+        return "Usuário não encontrado ou conta desativada.", 404
+
+    nova_senha = request.form.get("nova_senha", "")
+    confirmar_senha = request.form.get("confirmar_senha", "")
+
+    if len(nova_senha) < 8 or len(nova_senha) > 64:
+        return "A senha deve ter entre 8 e 64 caracteres.", 400
+
+    if (
+        not any(c.isalpha() for c in nova_senha)
+        or not any(c.isdigit() for c in nova_senha)
+    ):
+        return "A senha deve conter pelo menos uma letra e um número.", 400
+
+    if nova_senha != confirmar_senha:
+        return "As senhas não são iguais.", 400
+
+    usuario["senha_hash"] = generate_password_hash(
+        nova_senha,
+        method="pbkdf2:sha256"
+    )
+
+    salvar_usuarios(usuarios)
+
+    return redirect(url_for("admin_dashboard"))
 
 # ==========================================
 # EDIÇÃO DE USUÁRIO PELO ADMINISTRADOR
