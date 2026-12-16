@@ -3,6 +3,9 @@ import json
 import uuid
 from pathlib import Path
 from werkzeug.utils import secure_filename
+from datetime import datetime
+from config.firebase_config import db
+from werkzeug.security import generate_password_hash
 
 # Caminhos do projeto
 BASE_DIR = Path(__file__).resolve().parent.parent
@@ -96,3 +99,91 @@ def remover_foto_antiga(caminho_foto):
 
     if caminho.is_file():
         caminho.unlink()
+
+# ==========================================
+# FIRESTORE - COLEÇÃO USUARIOS
+# ==========================================
+
+def criar_usuario(nome, email, senha, idade, sexo, altura,
+                  role="user", foto_perfil="images/default_avatar.png"):
+
+    email = email.strip().lower()
+
+    # Verificar se o e-mail já está cadastrado
+    existente = db.collection("usuarios").where(
+        "email", "==", email
+    ).limit(1).stream()
+
+    if next(existente, None):
+        return None
+
+    # Gerar identificador único
+    user_id = str(uuid.uuid4())
+
+    usuario = {
+        "user_id": user_id,
+        "nome": nome.strip(),
+        "email": email,
+        "senha_hash": generate_password_hash(
+            senha,
+            method="pbkdf2:sha256"
+        ),
+        "idade": idade,
+        "sexo": sexo,
+        "altura": altura,
+        "role": role,
+        "data_cadastro": datetime.now().strftime(
+            "%Y-%m-%d %H:%M:%S"
+        ),
+        "ativo": True,
+        "foto_perfil": foto_perfil
+    }
+
+    db.collection("usuarios").document(user_id).set(usuario)
+
+    return usuario
+
+
+def buscar_usuario_por_email(email):
+
+    email = email.strip().lower()
+
+    resultado = db.collection("usuarios").where(
+        "email", "==", email
+    ).limit(1).stream()
+
+    documento = next(resultado, None)
+
+    if documento is None:
+        return None
+
+    return documento.to_dict()
+
+
+def buscar_usuario_por_id(user_id):
+
+    documento = db.collection("usuarios").document(
+        user_id
+    ).get()
+
+    if not documento.exists:
+        return None
+
+    return documento.to_dict()
+
+
+def atualizar_usuario(user_id, dados):
+
+    db.collection("usuarios").document(
+        user_id
+    ).update(dados)
+
+
+def listar_usuarios():
+
+    documentos = db.collection("usuarios").stream()
+
+    return [
+        documento.to_dict()
+        for documento in documentos
+    ]
