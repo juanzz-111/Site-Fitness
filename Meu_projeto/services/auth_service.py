@@ -1,11 +1,10 @@
-
 import json
 import uuid
 from pathlib import Path
 from werkzeug.utils import secure_filename
 from datetime import datetime
 from config.firebase_config import db
-from werkzeug.security import generate_password_hash
+from werkzeug.security import generate_password_hash, check_password_hash
 
 # Caminhos do projeto
 BASE_DIR = Path(__file__).resolve().parent.parent
@@ -13,7 +12,6 @@ BANCO = BASE_DIR / "data" / "database.json"
 PASTA_UPLOADS = BASE_DIR / "static" / "uploads"
 
 EXTENSOES = {"png", "jpg", "jpeg", "webp"}
-
 
 # Carregar usuários
 def carregar_usuarios():
@@ -32,7 +30,6 @@ def carregar_usuarios():
 
     return usuarios
 
-
 # Salvar usuários
 def salvar_usuarios(usuarios):
 
@@ -40,7 +37,6 @@ def salvar_usuarios(usuarios):
 
     with open(BANCO, "w", encoding="utf-8") as arquivo:
         json.dump(usuarios, arquivo, indent=4, ensure_ascii=False)
-
 
 # Verificar se o arquivo é uma imagem válida
 def imagem_valida(arquivo, extensao):
@@ -58,7 +54,6 @@ def imagem_valida(arquivo, extensao):
         return inicio[:4] == b"RIFF" and inicio[8:12] == b"WEBP"
 
     return False
-
 
 # Salvar foto de perfil
 def salvar_foto_perfil(arquivo):
@@ -82,7 +77,6 @@ def salvar_foto_perfil(arquivo):
     arquivo.save(PASTA_UPLOADS / nome_final)
 
     return f"uploads/{nome_final}", None
-
 
 # Remover foto antiga
 def remover_foto_antiga(caminho_foto):
@@ -143,7 +137,6 @@ def criar_usuario(nome, email, senha, idade, sexo, altura,
 
     return usuario
 
-
 def buscar_usuario_por_email(email):
 
     email = email.strip().lower()
@@ -159,7 +152,6 @@ def buscar_usuario_por_email(email):
 
     return documento.to_dict()
 
-
 def buscar_usuario_por_id(user_id):
 
     documento = db.collection("usuarios").document(
@@ -171,13 +163,11 @@ def buscar_usuario_por_id(user_id):
 
     return documento.to_dict()
 
-
 def atualizar_usuario(user_id, dados):
 
     db.collection("usuarios").document(
         user_id
     ).update(dados)
-
 
 def listar_usuarios():
 
@@ -187,3 +177,145 @@ def listar_usuarios():
         documento.to_dict()
         for documento in documentos
     ]
+
+# ==========================================
+# AUTENTICAÇÃO E GERENCIAMENTO - FIRESTORE
+# ==========================================
+
+def autenticar_usuario(email, senha):
+
+    usuario = buscar_usuario_por_email(email)
+
+    if usuario is None:
+        return None
+
+    # Impedir acesso de contas desativadas
+    if not usuario.get("ativo", True):
+        return None
+
+    # Conferir a senha com o hash armazenado
+    if not check_password_hash(
+        usuario.get("senha_hash", ""),
+        senha
+    ):
+        return None
+
+    return usuario
+
+def email_existe(email):
+
+    return buscar_usuario_por_email(email) is not None
+
+def desativar_usuario(user_id):
+
+    atualizar_usuario(user_id, {
+        "ativo": False
+    })
+
+def reativar_usuario(user_id):
+
+    atualizar_usuario(user_id, {
+        "ativo": True
+    })
+
+def alterar_senha_usuario(user_id, nova_senha):
+
+    senha_hash = generate_password_hash(
+        nova_senha,
+        method="pbkdf2:sha256"
+    )
+
+    atualizar_usuario(user_id, {
+        "senha_hash": senha_hash
+    })
+
+# ==========================================
+# MIGRAÇÃO DOS DOIS ADMINISTRADORES
+# ==========================================
+
+EMAILS_ADMIN = {
+    "unicorniosrosasfofinhos@arcoiris.com.br",
+    "larinhasuperaprfv123@gmail.com"
+}
+
+def migrar_administradores_json():
+
+    emails_admin = {
+        "unicorniosrosasfofinhos@arcoiris.com.br",
+        "larinhasuperaprfv123@gmail.com"
+    }
+
+    usuarios_json = carregar_usuarios()
+
+    usuarios_encontrados = {
+        usuario.get("email", "").strip().lower(): usuario
+        for usuario in usuarios_json
+    }
+
+    processados = 0
+
+    for email in emails_admin:
+
+        usuario_json = usuarios_encontrados.get(email)
+
+        if usuario_json is None:
+            raise ValueError(f"Conta não encontrada no JSON: {email}")
+
+        consulta = db.collection("usuarios").where(
+            "email", "==", email
+        ).limit(1).stream()
+
+        documento = next(consulta, None)
+
+        if documento:
+
+            # A conta já existe: preservar senha e demais dados.
+            documento.reference.set({
+                "user_id": documento.id,
+                "role": "admin",
+                "ativo": True
+            }, merge=True)
+
+            print(f"Administrador confirmado: {email}")
+
+        else:
+
+            senha_hash = usuario_json.get("senha_hash")
+
+            if not senha_hash:
+                raise ValueError(f"Senha hash ausente para {email}")
+
+            user_id = str(uuid.uuid4())
+
+            dados = {
+                "user_id": user_id,
+                "nome": usuario_json.get("nome", ""),
+                "email": email,
+                "senha_hash": senha_hash,
+                "idade": usuario_json.get("idade"),
+                "sexo": usuario_json.get("sexo"),
+                "altura": usuario_json.get("altura"),
+                "role": "admin",
+                "data_cadastro": usuario_json.get(
+                    "data_cadastro",
+                    datetime.now().strftime("%Y-%m-%d %H:%M:%S")
+                ),
+                "ativo": True,
+                "foto_perfil": usuario_json.get(
+                    "foto_perfil",
+                    "images/default_avatar.png"
+                )
+            }
+
+            db.collection("usuarios").document(user_id).set(dados)
+
+            print(f"Administrador migrado: {email}")
+
+        processados += 1
+
+    if processados != 2:
+        raise ValueError(
+            f"Esperadas 2 contas administrativas, processadas: {processados}"
+        )
+
+    return processados
