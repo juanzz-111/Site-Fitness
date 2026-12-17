@@ -1,0 +1,299 @@
+
+/* ==============================
+   DASHBOARD
+============================== */
+
+.dashboard-container {
+    width: 90%;
+    max-width: 1200px;
+    margin: 40px auto;
+    color: #333333;
+}
+
+
+/* ==============================
+   INTRODUÇÃO
+============================== */
+
+.dashboard-intro {
+    margin-bottom: 30px;
+}
+
+.dashboard-intro h1 {
+    color: #245d35;
+    font-size: 28px;
+    margin-bottom: 8px;
+}
+
+.dashboard-intro p {
+    color: #555555;
+    font-size: 15px;
+}
+
+
+/* ==============================
+   RESUMO
+============================== */
+
+.dashboard-resumo {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+    margin-bottom: 40px;
+}
+
+.resumo-card {
+    background-color: #ffffff;
+    border: 1px solid #d6d6d6;
+    border-radius: 10px;
+    padding: 22px;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.05);
+}
+
+.resumo-card h3 {
+    color: #444444;
+    font-size: 15px;
+    font-weight: 600;
+    margin-bottom: 15px;
+}
+
+.resumo-valor {
+    color: #245d35;
+    font-size: 26px;
+    font-weight: bold;
+    margin-bottom: 8px;
+}
+
+.resumo-card span {
+    color: #777777;
+    font-size: 13px;
+}
+
+
+/* ==============================
+   SEÇÕES
+============================== */
+
+.dashboard-section {
+    margin-bottom: 35px;
+}
+
+.section-header {
+    margin-bottom: 15px;
+}
+
+.section-header h2 {
+    color: #245d35;
+    font-size: 21px;
+    margin-bottom: 6px;
+}
+
+.section-header p {
+    color: #555555;
+    font-size: 14px;
+}
+
+.dashboard-card {
+    background-color: #ffffff;
+    border: 1px solid #d6d6d6;
+    border-radius: 10px;
+    padding: 25px;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.05);
+}
+
+
+/* ==============================
+   FORMULÁRIOS
+============================== */
+
+.form-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.form-full {
+    grid-column: 1 / -1;
+}
+
+.form-group label {
+    color: #333333;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.form-group input,
+.form-group select,
+.form-group textarea {
+    width: 100%;
+    padding: 11px;
+    border: 1px solid #d6d6d6;
+    border-radius: 6px;
+    font-size: 14px;
+    color: #333333;
+    background-color: #ffffff;
+    box-sizing: border-box;
+    font-family: inherit;
+}
+
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus {
+    outline: none;
+    border-color: #398447;
+    box-shadow: 0 0 0 2px rgba(57, 132, 71, 0.12);
+}
+
+.form-group textarea {
+    resize: vertical;
+}
+
+.form-group small {
+    color: #777777;
+    font-size: 12px;
+}
+
+
+/* ==============================
+   BOTÕES
+============================== */
+
+.btn-dashboard {
+    background-color: #398447;
+    color: #ffffff;
+    border: none;
+    border-radius: 6px;
+    padding: 11px 22px;
+    margin-top: 20px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+
+.btn-dashboard:hover {
+    background-color: #246b30;
+}
+
+
+/* ==============================
+   METAS
+============================== */
+
+.meta-form {
+    display: grid;
+    grid-template-columns: 2fr 1fr auto;
+    align-items: end;
+    gap: 15px;
+}
+
+.meta-form .btn-dashboard {
+    margin-top: 0;
+}
+
+.metas-lista {
+    margin-top: 30px;
+    border-top: 1px solid #eeeeee;
+    padding-top: 20px;
+}
+
+.metas-lista h3 {
+    color: #245d35;
+    font-size: 16px;
+    margin-bottom: 15px;
+}
+
+
+/* ==============================
+   GRÁFICOS
+============================== */
+
+.grafico-filtros {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 10px;
+    margin-bottom: 20px;
+    font-size: 14px;
+}
+
+.grafico-filtros select {
+    padding: 8px;
+    border: 1px solid #d6d6d6;
+    border-radius: 6px;
+    background-color: #ffffff;
+}
+
+.grafico-container {
+    position: relative;
+    width: 100%;
+    height: 300px;
+}
+
+
+/* ==============================
+   HISTÓRICO
+============================== */
+
+.historico-lista {
+    min-height: 80px;
+}
+
+.mensagem-vazia {
+    color: #777777;
+    font-size: 14px;
+    text-align: center;
+    padding: 25px 10px;
+}
+
+
+/* ==============================
+   RESPONSIVIDADE
+============================== */
+
+@media (max-width: 768px) {
+
+    .dashboard-container {
+        width: 94%;
+        margin: 25px auto;
+    }
+
+    .dashboard-resumo {
+        grid-template-columns: 1fr;
+    }
+
+    .form-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .form-full {
+        grid-column: auto;
+    }
+
+    .meta-form {
+        grid-template-columns: 1fr;
+    }
+
+    .meta-form .btn-dashboard {
+        margin-top: 5px;
+    }
+
+    .dashboard-card {
+        padding: 18px;
+    }
+
+    .dashboard-intro h1 {
+        font-size: 24px;
+    }
+
+    .grafico-container {
+        height: 250px;
+    }
+
+}

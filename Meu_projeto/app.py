@@ -356,6 +356,11 @@ def register():
 def novo_usuario_admin():
     return processar_cadastro(modo_admin=True)
 
+#DASHBOARD#
+@app.route("/dashboard")
+@login_required
+def dashboard():
+    return render_template("dashboard.html")
 
 # ==========================================
 # LOGIN

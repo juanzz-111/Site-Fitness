@@ -89,7 +89,7 @@
         "id": "445f9b74-9304-4466-8209-03f20ab39b98",
         "nome": "Administrador",
         "email": "larinhasuperaprfv123@gmail.com",
-        "senha_hash": "pbkdf2:sha256:1000000$8Wy9pbjWRgN30U1F$b197ceaa60993605e6150dc7d389632d5aa71ff421650344fdda377f361d70a3",
+        "senha_hash": "pbkdf2:sha256:1000000$7RgPtx6Dtk3iebb0$89c7e72e12116690edd35ca4439007c095879e37f07512346237d288cc05080b",
         "foto_perfil": "images/default_avatar.png",
         "data_cadastro": "2026-12-12 16:36:58",
         "funcao": "admin",

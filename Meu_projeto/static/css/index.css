@@ -187,3 +187,25 @@
         padding: 22px 17px;
     }
 }
+
+/* Botão de acesso ao Dashboard */
+.btn-dashboard {
+    display: inline-block;
+    background-color: #245d35;
+    color: #ffffff;
+    padding: 12px 24px;
+    border-radius: 8px;
+    text-decoration: none;
+    font-size: 15px;
+    font-weight: 600;
+    border: 2px solid #245d35;
+    transition: all 0.3s ease;
+    margin-top: 15px;
+}
+
+.btn-dashboard:hover {
+    background-color: #ffffff;
+    color: #245d35;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 10px rgba(36, 93, 53, 0.15);
+}
