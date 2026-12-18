@@ -93,6 +93,10 @@
         "foto_perfil": "images/default_avatar.png",
         "data_cadastro": "2026-12-12 16:36:58",
         "funcao": "admin",
-        "excluido": false
+        "excluido": false,
+        "peso": 56.9,
+        "altura": 1.54,
+        "idade": 17,
+        "sexo": "feminino"
     }
 ]

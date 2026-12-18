@@ -356,10 +356,16 @@ def register():
 def novo_usuario_admin():
     return processar_cadastro(modo_admin=True)
 
-#DASHBOARD#
-@app.route("/dashboard")
+# ==========================================
+# DASHBOARD
+# ==========================================
+@app.route("/dashboard", methods=["GET", "POST"])
 @login_required
 def dashboard():
+    if request.method == "POST":
+        # Receber e processar os dados da medição
+        pass
+
     return render_template("dashboard.html")
 
 # ==========================================

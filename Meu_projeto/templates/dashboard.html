@@ -37,70 +37,121 @@
 
 
     <!-- Registro de medições -->
-    <section class="dashboard-section">
+    
+<section class="dashboard-section" id="registro-medicao">
 
-        <div class="section-header">
-            <h2>Registrar medição</h2>
-            <p>Adicione suas informações para acompanhar seu histórico.</p>
+    <h2>Registrar nova medição</h2>
+
+    <p class="section-description">
+        Registre suas medições e acompanhe seu histórico.
+    </p>
+
+    <form
+        id="form-medicao"
+        class="form-medicao"
+        method="POST"
+        enctype="multipart/form-data"
+    >
+
+        <div class="form-group">
+            <label for="data">Data da medição</label>
+            <input
+                type="date"
+                id="data"
+                name="data"
+                max="{{ hoje }}"
+                required
+            >
         </div>
 
-        <div class="dashboard-card">
+        <div class="form-group">
+            <label for="periodicidade">Periodicidade</label>
 
-            <form id="form-medicao">
-
-                <div class="form-grid">
-
-                    <div class="form-group">
-                        <label for="data-medicao">Data da medição</label>
-                        <input type="date" id="data-medicao">
-                    </div>
-
-                    <div class="form-group">
-                        <label for="peso">Peso (kg)</label>
-                        <input type="number" id="peso" step="0.1"
-                               placeholder="Ex: 65.5">
-                    </div>
-
-                    <div class="form-group">
-                        <label for="gordura">Percentual de gordura (%)</label>
-                        <input type="number" id="gordura" step="0.1"
-                               placeholder="Ex: 22">
-                    </div>
-
-                    <div class="form-group">
-                        <label for="periodicidade">Periodicidade</label>
-                        <select id="periodicidade">
-                            <option value="">Selecione</option>
-                            <option value="diaria">Diária</option>
-                            <option value="semanal">Semanal</option>
-                            <option value="quinzenal">Quinzenal</option>
-                            <option value="mensal">Mensal</option>
-                        </select>
-                    </div>
-
-                    <div class="form-group form-full">
-                        <label for="foto">Foto da medição</label>
-                        <input type="file" id="foto" accept="image/*">
-                        <small>Selecione uma imagem para registrar junto à medição.</small>
-                    </div>
-
-                    <div class="form-group form-full">
-                        <label for="observacoes">Observações</label>
-                        <textarea id="observacoes" rows="3"
-                                  placeholder="Adicione alguma observação..."></textarea>
-                    </div>
-
-                </div>
-
-                <button type="button" class="btn-dashboard">
-                    Salvar medição
-                </button>
-
-            </form>
-
+            <select id="filtro-grafico">
+              <option value="todos">Todo o histórico</option>
+              <option value="diaria">Diária</option>
+              <option value="semanal">Semanal</option>
+              <option value="quinzenal">Quinzenal</option>
+              <option value="mensal">Mensal</option>
+            </select>
         </div>
 
-    </section>
+        <div class="form-group">
+            <label for="peso">Peso (kg)</label>
+
+            <input
+                type="number"
+                id="peso"
+                name="peso"
+                step="0.1"
+                min="1"
+                max="500"
+                placeholder="Ex.: 60.5"
+                required
+            >
+        </div>
+
+        <div class="form-group">
+            <label for="gordura">% de gordura corporal</label>
+
+            <input
+                type="number"
+                id="gordura"
+                name="gordura"
+                step="0.1"
+                min="0"
+                max="100"
+                placeholder="Ex.: 20.5"
+                required
+            >
+        </div>
+
+        <div class="form-group foto-group">
+            <label for="foto">Foto da medição</label>
+
+            <input
+                type="file"
+                id="foto"
+                name="foto"
+                accept="image/jpeg,image/png,image/webp"
+                required
+            >
+
+            <small>
+                Selecione uma imagem em JPG, PNG ou WEBP.
+            </small>
+
+             <p id="erro-foto" class="erro-validacao" hidden>
+              É necessário selecionar uma foto para registrar a medição.
+             </p>
+        
+            <div class="preview-container">
+                <img
+                    id="preview-foto"
+                    alt="Pré-visualização da imagem selecionada"
+                    hidden
+                >
+            </div>
+        </div>
+
+        <div class="form-group">
+            <label for="observacoes">Observações (opcional)</label>
+
+            <textarea
+                id="observacoes"
+                name="observacoes"
+                rows="4"
+                placeholder="Adicione alguma observação..."
+            ></textarea>
+        </div>
+
+        <button type="submit" class="btn-dashboard">
+            Registrar medição
+        </button>
+
+    </form>
+
+</section>
 
 
     <!-- Metas -->
@@ -193,9 +244,20 @@
 
             <div class="historico-lista">
 
-                <p class="mensagem-vazia">
-                    Você ainda não possui medições registradas.
-                </p>
+              <p class="mensagem-vazia">
+                Você ainda não possui medições registradas.
+              </p>
+
+             <!--
+             O backend preencherá esta área com os registros.
+
+             Cada registro deverá apresentar:
+             - Foto da medição
+             - Data
+             - Peso
+             - IMC
+             - Percentual de gordura
+             -->
 
             </div>
 
@@ -204,5 +266,7 @@
     </section>
 
 </div>
+
+<script src="{{ url_for('static', filename='js/dashboard.js') }}"></script>
 
 {% endblock %}
