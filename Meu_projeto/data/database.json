@@ -3,7 +3,7 @@
         "id": "e2506ee8-5262-4da1-90a1-56ed9ec86ad1",
         "nome": "Administrador",
         "email": "unicorniosrosasfofinhos@arcoiris.com.br",
-        "senha_hash": "pbkdf2:sha256:1000000$GWJz5Tyg7dpaWePn$1abd2a19b9a606433b831fd56ca67100e8c8adbd0b5b100eca2bc4429a662c76",
+        "senha_hash": "pbkdf2:sha256:1000000$PveqzjhN6gkcqfEI$764f4952ee08df7783b9310ae897dc06f3b8b0ef154cd1a0bc6e33517b2054a8",
         "foto_perfil": "uploads/9086646acef24263a10bd77352a16fa3.jpg",
         "data_cadastro": "2026-11-24T00:39:19",
         "funcao": "admin",

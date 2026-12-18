@@ -1,3 +1,4 @@
+
 {% extends "base.html" %}
 
 {% block title %}
@@ -34,6 +35,7 @@ Cadastro - Saúde & Bem-Estar
 
             <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
 
+            <!-- NOME -->
             <div class="campo">
 
                 <label for="nome">Nome Completo</label>
@@ -49,6 +51,7 @@ Cadastro - Saúde & Bem-Estar
 
             </div>
 
+            <!-- E-MAIL -->
             <div class="campo">
 
                 <label for="email">Usuário / E-mail</label>
@@ -64,6 +67,67 @@ Cadastro - Saúde & Bem-Estar
 
             </div>
 
+            <!-- IDADE -->
+            <div class="campo">
+
+                <label for="idade">Idade</label>
+
+                <input
+                    type="number"
+                    id="idade"
+                    name="idade"
+                    placeholder="Digite sua idade"
+                    min="1"
+                    max="120"
+                    value="{{ idade or '' }}"
+                    required
+                >
+
+            </div>
+
+            <!-- SEXO -->
+            <div class="campo">
+
+                <label for="sexo">Sexo</label>
+
+                <select id="sexo" name="sexo" required>
+
+                    <option value="">Selecione</option>
+
+                    <option value="1"
+                        {% if sexo == 1 or sexo == '1' %}selected{% endif %}>
+                        Masculino
+                    </option>
+
+                    <option value="0"
+                        {% if sexo == 0 or sexo == '0' %}selected{% endif %}>
+                        Feminino
+                    </option>
+
+                </select>
+
+            </div>
+
+            <!-- ALTURA -->
+            <div class="campo">
+
+                <label for="altura">Altura (em metros)</label>
+
+                <input
+                    type="number"
+                    id="altura"
+                    name="altura"
+                    placeholder="Ex.: 1.75"
+                    min="0.5"
+                    max="2.5"
+                    step="0.01"
+                    value="{{ altura or '' }}"
+                    required
+                >
+
+            </div>
+
+            <!-- SENHA -->
             <div class="campo">
 
                 <label for="senha">Senha</label>
@@ -86,6 +150,7 @@ Cadastro - Saúde & Bem-Estar
 
             </div>
 
+            <!-- CONFIRMAR SENHA -->
             <div class="campo">
 
                 <label for="confirmar_senha">Confirmar Senha</label>
@@ -122,8 +187,10 @@ Cadastro - Saúde & Bem-Estar
                     <label for="funcao">Função</label>
 
                     <select id="funcao" name="funcao" required>
+
                         <option value="comum" selected>Comum</option>
                         <option value="admin">Administrador</option>
+
                     </select>
 
                 </div>
@@ -131,11 +198,13 @@ Cadastro - Saúde & Bem-Estar
             {% endif %}
 
             <button type="submit" class="btn-cadastrar">
+
                 {% if modo_admin %}
                     Cadastrar Usuário
                 {% else %}
                     Criar Conta
                 {% endif %}
+
             </button>
 
         </form>
@@ -143,12 +212,16 @@ Cadastro - Saúde & Bem-Estar
         <div class="login-link">
 
             {% if modo_admin %}
+
                 <a href="{{ url_for('admin_dashboard') }}">
                     Voltar ao Painel Administrativo
                 </a>
+
             {% else %}
+
                 Já possui conta?
                 <a href="{{ url_for('login') }}">Entrar</a>
+
             {% endif %}
 
         </div>

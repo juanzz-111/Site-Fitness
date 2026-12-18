@@ -97,4 +97,7 @@ def gerar_recomendacoes(classificacao):
         ]
     }
 
-    return recomendacoes[classificacao]
+    return recomendacoes.get(
+    classificacao,
+    ["Cuide do seu bem-estar e procure orientação profissional quando necessário."]
+)

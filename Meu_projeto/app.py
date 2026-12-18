@@ -14,10 +14,18 @@ import math
 import re
 
 from services.auth_service import (
-    carregar_usuarios,
-    salvar_usuarios,
     salvar_foto_perfil,
-    remover_foto_antiga
+    remover_foto_antiga,
+    criar_usuario,
+    buscar_usuario_por_email,
+    buscar_usuario_por_id,
+    autenticar_usuario,
+    listar_usuarios,
+    atualizar_usuario,
+    desativar_usuario,
+    reativar_usuario,
+    alterar_senha_usuario,
+    migrar_administradores_json
 )
 from services.saude_service import (
     calcular_imc as calcular_valor_imc,
@@ -27,6 +35,7 @@ from services.saude_service import (
     calcular_posicao,
     gerar_recomendacoes
 )
+from services.tracking_service import registrar_medida
 
 # ==========================================
 # CONFIGURAÇÕES INICIAIS
@@ -58,29 +67,28 @@ EXTENSOES_PERMITIDAS = {"png", "jpg", "jpeg", "webp"}
 def arquivo_muito_grande(_erro):
     return "A imagem deve ter no máximo 3 MB.", 413
 
-
 # ==========================================
 # BUSCA DO USUÁRIO E PROTEÇÃO DE ROTAS
 # ==========================================
 
 def buscar_usuario_logado():
     user_id = session.get("user_id")
+
     if not user_id:
         return None
 
-    return next(
-        (
-            usuario for usuario in carregar_usuarios()
-            if usuario.get("id") == user_id
-            and not usuario.get("excluido", False)
-        ),
-        None
-    )
+    usuario = buscar_usuario_por_id(user_id)
+
+    if usuario is None or not usuario.get("ativo", True):
+        return None
+
+    return usuario
 
 
 def login_required(func):
     @wraps(func)
     def verificar_login(*args, **kwargs):
+
         usuario = buscar_usuario_logado()
 
         if usuario is None:
@@ -88,7 +96,10 @@ def login_required(func):
             return redirect(url_for("login"))
 
         session["email"] = usuario["email"]
-        session["funcao"] = usuario["funcao"]
+        session["funcao"] = (
+            "admin" if usuario.get("role") == "admin" else "comum"
+        )
+
         return func(*args, **kwargs)
 
     return verificar_login
@@ -97,17 +108,18 @@ def login_required(func):
 def admin_required(func):
     @wraps(func)
     def verificar_admin(*args, **kwargs):
+
         usuario = buscar_usuario_logado()
 
         if usuario is None:
             session.clear()
             return redirect(url_for("login"))
 
-        session["email"] = usuario["email"]
-        session["funcao"] = usuario["funcao"]
-
-        if usuario.get("funcao") != "admin":
+        if usuario.get("role") != "admin":
             return "Acesso negado: somente administradores podem acessar esta página.", 403
+
+        session["email"] = usuario["email"]
+        session["funcao"] = "admin"
 
         return func(*args, **kwargs)
 
@@ -197,141 +209,147 @@ def inicio():
 
 @app.route("/about")
 def about():
-    return render_template("about.html")
-
+    return render_template("sobre.html")
 
 
 def processar_cadastro(modo_admin=False):
+
     if request.method == "POST":
+
         nome = request.form.get("nome", "").strip()
         email = request.form.get("email", "").strip().lower()
         senha = request.form.get("senha", "")
         confirmar_senha = request.form.get("confirmar_senha", "")
 
-        # Verificar campos obrigatórios
-        if not nome or not email or not senha or not confirmar_senha:
+        idade_texto = request.form.get("idade", "")
+        sexo_texto = request.form.get("sexo", "")
+        altura_texto = request.form.get("altura", "")
+
+        def retornar_erro(mensagem):
             return render_template(
                 "register.html",
-                erro="Preencha todos os campos obrigatórios.",
+                erro=mensagem,
                 nome=nome,
                 email=email,
+                idade=idade_texto,
+                sexo=sexo_texto,
+                altura=altura_texto,
                 modo_admin=modo_admin
             )
 
-        # Validar nome
+        # CAMPOS OBRIGATÓRIOS
+        if not all([
+            nome, email, senha, confirmar_senha,
+            idade_texto, sexo_texto, altura_texto
+        ]):
+            return retornar_erro(
+                "Preencha todos os campos obrigatórios."
+            )
+
+        # VALIDAR NOME
         if len(nome) < 2 or len(nome) > 100:
-            return render_template(
-                "register.html",
-                erro="O nome deve ter entre 2 e 100 caracteres.",
-                nome=nome,
-                email=email,
-                modo_admin=modo_admin
+            return retornar_erro(
+                "O nome deve ter entre 2 e 100 caracteres."
             )
 
-        # Validar e-mail
+        # VALIDAR E-MAIL
         if len(email) > 254 or not re.fullmatch(
             r"[^@\s]+@[^@\s]+\.[^@\s]+", email
         ):
-            return render_template(
-                "register.html",
-                erro="Digite um e-mail válido.",
-                nome=nome,
-                email=email,
-                modo_admin=modo_admin
-            )
+            return retornar_erro("Digite um e-mail válido.")
 
-        # Validar tamanho da senha
+        # VALIDAR SENHA
         if len(senha) < 8 or len(senha) > 64:
-            return render_template(
-                "register.html",
-                erro="A senha deve ter entre 8 e 64 caracteres.",
-                nome=nome,
-                email=email,
-                modo_admin=modo_admin
+            return retornar_erro(
+                "A senha deve ter entre 8 e 64 caracteres."
             )
 
-        # Exigir pelo menos uma letra e um número
-        if not any(c.isalpha() for c in senha) or not any(c.isdigit() for c in senha):
-            return render_template(
-                "register.html",
-                erro="A senha deve conter pelo menos uma letra e um número.",
-                nome=nome,
-                email=email,
-                modo_admin=modo_admin
-            )
-
-        # Confirmar se as senhas são iguais
-        if senha != confirmar_senha:
-            return render_template(
-                "register.html",
-                erro="As senhas não são iguais.",
-                nome=nome,
-                email=email,
-                modo_admin=modo_admin
-            )
-
-        usuarios = carregar_usuarios()
-
-        # Verificar e-mail duplicado
-        if any(
-            usuario.get("email", "").lower() == email
-            for usuario in usuarios
+        if (
+            not any(c.isalpha() for c in senha)
+            or not any(c.isdigit() for c in senha)
         ):
-            return render_template(
-                "register.html",
-                erro="Este e-mail já está cadastrado.",
-                nome=nome,
-                email=email,
-                modo_admin=modo_admin
+            return retornar_erro(
+                "A senha deve conter pelo menos uma letra e um número."
             )
 
-        # Salvar foto de perfil
-        foto_perfil, erro_foto = salvar_foto_perfil(
-            request.files.get("foto_perfil")
-        )
+        if senha != confirmar_senha:
+            return retornar_erro("As senhas não são iguais.")
 
-        if erro_foto:
-            return render_template(
-                "register.html",
-                erro=erro_foto,
-                nome=nome,
-                email=email,
-                modo_admin=modo_admin
+        # CONVERTER E VALIDAR DADOS BIOMÉTRICOS
+        try:
+            idade = int(idade_texto)
+            sexo = int(sexo_texto)
+            altura = float(altura_texto.replace(",", "."))
+
+        except ValueError:
+            return retornar_erro(
+                "Confira os valores de idade, sexo e altura."
             )
 
-        # Definir função do usuário
-        funcao = "comum"
+        if not 1 <= idade <= 120:
+            return retornar_erro("Idade inválida.")
+
+        if sexo not in [0, 1]:
+            return retornar_erro("Selecione um sexo válido.")
+
+        if not 0.5 <= altura <= 2.5:
+            return retornar_erro("Altura inválida.")
+
+        # DEFINIR FUNÇÃO
+        role = "user"
 
         if modo_admin:
             funcao = request.form.get("funcao", "comum")
 
             if funcao not in ["comum", "admin"]:
-                return render_template(
-                    "register.html",
-                    erro="Função inválida.",
-                    nome=nome,
-                    email=email,
-                    modo_admin=True
+                return retornar_erro("Função inválida.")
+
+            if funcao == "admin":
+                role = "admin"
+
+        # SALVAR FOTO
+        foto_perfil, erro_foto = salvar_foto_perfil(
+            request.files.get("foto_perfil")
+        )
+
+        if erro_foto:
+            return retornar_erro(erro_foto)
+
+        # CADASTRAR NO FIRESTORE
+        try:
+            novo_usuario = criar_usuario(
+                nome=nome,
+                email=email,
+                senha=senha,
+                idade=idade,
+                sexo=sexo,
+                altura=altura,
+                role=role,
+                foto_perfil=foto_perfil or DEFAULT_AVATAR
+            )
+
+            if novo_usuario is None:
+
+                if foto_perfil:
+                    remover_foto_antiga(foto_perfil)
+
+                return retornar_erro(
+                    "Este e-mail já está cadastrado."
                 )
 
-        # Criar novo usuário
-        novo_usuario = {
-            "id": str(uuid.uuid4()),
-            "nome": nome,
-            "email": email,
-            "senha_hash": generate_password_hash(
-                senha,
-                method="pbkdf2:sha256"
-            ),
-            "foto_perfil": foto_perfil or DEFAULT_AVATAR,
-            "data_cadastro": datetime.now().strftime("%Y-%m-%d %H:%M:%S"),
-            "funcao": funcao,
-            "excluido": False
-        }
+        except Exception:
+            app.logger.exception(
+                "Erro ao cadastrar usuário no Firestore."
+            )
 
-        usuarios.append(novo_usuario)
-        salvar_usuarios(usuarios)
+            if foto_perfil:
+                remover_foto_antiga(foto_perfil)
 
+            return retornar_erro(
+                "Não foi possível concluir o cadastro. Tente novamente."
+            )
+
+        # FINALIZAR CADASTRO
         if modo_admin:
             return redirect(url_for("admin_dashboard"))
 
@@ -374,28 +392,22 @@ def dashboard():
 
 @app.route("/login", methods=["GET", "POST"])
 def login():
+
     if request.method == "POST":
+
         email = request.form.get("email", "").strip().lower()
         senha = request.form.get("senha", "")
 
-        usuarios = carregar_usuarios()
-
-        usuario = next(
-            (
-                u for u in usuarios
-                if u.get("email", "").lower() == email
-            ),
-            None
-        )
-
-        if usuario is None or usuario.get("excluido", False):
+        if not email or not senha:
             return render_template(
                 "login.html",
-                erro="E-mail ou senha incorretos.",
+                erro="Preencha o e-mail e a senha.",
                 email=email
             )
 
-        if not check_password_hash(usuario["senha_hash"], senha):
+        usuario = autenticar_usuario(email, senha)
+
+        if usuario is None:
             return render_template(
                 "login.html",
                 erro="E-mail ou senha incorretos.",
@@ -403,14 +415,15 @@ def login():
             )
 
         session.clear()
-        session["user_id"] = usuario["id"]
+        session["user_id"] = usuario["user_id"]
         session["email"] = usuario["email"]
-        session["funcao"] = usuario["funcao"]
+        session["funcao"] = (
+            "admin" if usuario.get("role") == "admin" else "comum"
+        )
 
         return redirect(url_for("inicio"))
 
     return render_template("login.html")
-
 
 # ==========================================
 # LOGOUT
@@ -455,83 +468,103 @@ def profile():
 @app.route("/editar_perfil", methods=["GET", "POST"])
 @login_required
 def editar_perfil():
-    usuarios = carregar_usuarios()
 
-    usuario = next(
-        (
-            u for u in usuarios
-            if u.get("id") == session.get("user_id")
-            and not u.get("excluido", False)
-        ),
-        None
-    )
+    usuario = buscar_usuario_logado()
 
     if usuario is None:
         session.clear()
         return redirect(url_for("login"))
 
     if request.method == "POST":
+
         nome = request.form.get("nome", "").strip()
         email = request.form.get("email", "").strip().lower()
         senha = request.form.get("senha", "")
 
+        def retornar_erro(mensagem):
+            return render_template(
+                "editar_perfil.html",
+                nome=nome,
+                email=email,
+                foto_perfil=usuario.get("foto_perfil", DEFAULT_AVATAR),
+                erro=mensagem
+            )
+
         if not nome or not email:
-            return render_template(
-                "editar_perfil.html",
-                nome=nome,
-                email=email,
-                foto_perfil=usuario.get("foto_perfil", DEFAULT_AVATAR),
-                erro="Preencha os campos obrigatórios."
+            return retornar_erro("Preencha os campos obrigatórios.")
+
+        if len(nome) < 2 or len(nome) > 100:
+            return retornar_erro(
+                "O nome deve ter entre 2 e 100 caracteres."
             )
 
-        email_em_uso = any(
-            u.get("email", "").lower() == email
-            and u.get("id") != usuario["id"]
-            for u in usuarios
-        )
+        if len(email) > 254 or not re.fullmatch(
+            r"[^@\s]+@[^@\s]+\.[^@\s]+", email
+        ):
+            return retornar_erro("Digite um e-mail válido.")
 
-        if email_em_uso:
-            return render_template(
-                "editar_perfil.html",
-                nome=nome,
-                email=email,
-                foto_perfil=usuario.get("foto_perfil", DEFAULT_AVATAR),
-                erro="Este e-mail já está cadastrado."
-            )
+        # Verificar se o e-mail pertence a outro usuário
+        usuario_email = buscar_usuario_por_email(email)
 
+        if usuario_email and usuario_email["user_id"] != usuario["user_id"]:
+            return retornar_erro("Este e-mail já está cadastrado.")
+
+        # Validar nova senha, caso tenha sido informada
+        if senha:
+            if len(senha) < 8 or len(senha) > 64:
+                return retornar_erro(
+                    "A senha deve ter entre 8 e 64 caracteres."
+                )
+
+            if (
+                not any(c.isalpha() for c in senha)
+                or not any(c.isdigit() for c in senha)
+            ):
+                return retornar_erro(
+                    "A senha deve conter pelo menos uma letra e um número."
+                )
+
+        # Salvar nova foto, se enviada
         novo_caminho_foto, erro_foto = salvar_foto_perfil(
             request.files.get("foto_perfil")
         )
 
         if erro_foto:
-            return render_template(
-                "editar_perfil.html",
-                nome=nome,
-                email=email,
-                foto_perfil=usuario.get("foto_perfil", DEFAULT_AVATAR),
-                erro=erro_foto
-            )
+            return retornar_erro(erro_foto)
 
         foto_antiga = usuario.get("foto_perfil", DEFAULT_AVATAR)
 
-        usuario["nome"] = nome
-        usuario["email"] = email
-
-        if senha:
-            usuario["senha_hash"] = generate_password_hash(
-                senha,
-                method="pbkdf2:sha256"
-            )
+        dados_atualizados = {
+            "nome": nome,
+            "email": email
+        }
 
         if novo_caminho_foto:
-            usuario["foto_perfil"] = novo_caminho_foto
+            dados_atualizados["foto_perfil"] = novo_caminho_foto
 
-        salvar_usuarios(usuarios)
+        try:
+            atualizar_usuario(usuario["user_id"], dados_atualizados)
+
+            if senha:
+                alterar_senha_usuario(usuario["user_id"], senha)
+
+        except Exception:
+            app.logger.exception(
+                "Erro ao atualizar perfil no Firestore."
+            )
+
+            if novo_caminho_foto:
+                remover_foto_antiga(novo_caminho_foto)
+
+            return retornar_erro(
+                "Não foi possível atualizar o perfil. Tente novamente."
+            )
 
         if novo_caminho_foto:
             remover_foto_antiga(foto_antiga)
 
         session["email"] = email
+
         return redirect(url_for("profile"))
 
     return render_template(
@@ -549,43 +582,42 @@ def editar_perfil():
 @app.route("/excluir_conta", methods=["POST"])
 @login_required
 def excluir_propria_conta():
-    usuarios = carregar_usuarios()
 
-    usuario = next(
-        (
-            u for u in usuarios
-            if u.get("id") == session.get("user_id")
-            and not u.get("excluido", False)
-        ),
-        None
-    )
+    usuario = buscar_usuario_logado()
 
     if usuario is None:
         session.clear()
         return redirect(url_for("login"))
 
     # Impede a desativação do último administrador ativo.
-    if usuario.get("funcao") == "admin":
-        outros_admins_ativos = sum(
-            1 for u in usuarios
-            if u.get("funcao") == "admin"
-            and not u.get("excluido", False)
-            and u.get("id") != usuario.get("id")
-        )
+    if usuario.get("role") == "admin":
 
-        if outros_admins_ativos == 0:
+        administradores_ativos = [
+            u for u in listar_usuarios()
+            if u.get("role") == "admin"
+            and u.get("ativo", True)
+        ]
+
+        if len(administradores_ativos) <= 1:
             return (
                 "Não é possível desativar o último administrador ativo.",
                 403
             )
 
-    usuario["excluido"] = True
-    salvar_usuarios(usuarios)
+    try:
+        desativar_usuario(usuario["user_id"])
+
+    except Exception:
+        app.logger.exception(
+            "Erro ao desativar conta no Firestore."
+        )
+        return "Não foi possível desativar sua conta.", 500
 
     # Encerra a sessão após a desativação.
     session.clear()
 
     return redirect(url_for("inicio"))
+
 
 # ==========================================
 # PAINEL ADMINISTRATIVO
@@ -594,26 +626,32 @@ def excluir_propria_conta():
 @app.route("/admin")
 @admin_required
 def admin_dashboard():
-    usuarios = carregar_usuarios()
+
+    usuarios = listar_usuarios()
 
     usuarios_visiveis = []
+
     for usuario in usuarios:
         usuarios_visiveis.append({
-            "id": usuario["id"],
-            "nome": usuario["nome"],
-            "email": usuario["email"],
-            "funcao": usuario["funcao"],
-            "data_cadastro": usuario["data_cadastro"],
+            "id": usuario["user_id"],
+            "nome": usuario.get("nome", ""),
+            "email": usuario.get("email", ""),
+            "funcao": (
+                "admin" if usuario.get("role") == "admin" else "comum"
+            ),
+            "data_cadastro": usuario.get("data_cadastro", ""),
             "foto_perfil": usuario.get("foto_perfil", DEFAULT_AVATAR),
-            "excluido": usuario.get("excluido", False)
+            "excluido": not usuario.get("ativo", True)
         })
 
     total_usuarios = len(usuarios)
+
     total_admins = sum(
-        1 for u in usuarios if u.get("funcao") == "admin"
+        1 for u in usuarios if u.get("role") == "admin"
     )
+
     total_comuns = sum(
-        1 for u in usuarios if u.get("funcao") == "comum"
+        1 for u in usuarios if u.get("role") == "user"
     )
 
     return render_template(
@@ -632,18 +670,9 @@ def admin_dashboard():
 @admin_required
 def redefinir_senha_usuario(user_id):
 
-    usuarios = carregar_usuarios()
+    usuario = buscar_usuario_por_id(user_id)
 
-    usuario = next(
-        (
-            u for u in usuarios
-            if u.get("id") == user_id
-            and not u.get("excluido", False)
-        ),
-        None
-    )
-
-    if usuario is None:
+    if usuario is None or not usuario.get("ativo", True):
         return "Usuário não encontrado ou conta desativada.", 404
 
     nova_senha = request.form.get("nova_senha", "")
@@ -656,17 +685,22 @@ def redefinir_senha_usuario(user_id):
         not any(c.isalpha() for c in nova_senha)
         or not any(c.isdigit() for c in nova_senha)
     ):
-        return "A senha deve conter pelo menos uma letra e um número.", 400
+        return (
+            "A senha deve conter pelo menos uma letra e um número.",
+            400
+        )
 
     if nova_senha != confirmar_senha:
         return "As senhas não são iguais.", 400
 
-    usuario["senha_hash"] = generate_password_hash(
-        nova_senha,
-        method="pbkdf2:sha256"
-    )
+    try:
+        alterar_senha_usuario(user_id, nova_senha)
 
-    salvar_usuarios(usuarios)
+    except Exception:
+        app.logger.exception(
+            "Erro ao redefinir senha no Firestore."
+        )
+        return "Não foi possível redefinir a senha.", 500
 
     return redirect(url_for("admin_dashboard"))
 
@@ -677,85 +711,114 @@ def redefinir_senha_usuario(user_id):
 @app.route("/admin/editar/<usuario_id>", methods=["GET", "POST"])
 @admin_required
 def editar_usuario(usuario_id):
-    usuarios = carregar_usuarios()
 
-    usuario = next(
-        (u for u in usuarios if u.get("id") == usuario_id),
-        None
-    )
+    usuario = buscar_usuario_por_id(usuario_id)
 
     if usuario is None:
         return "Usuário não encontrado.", 404
 
+    # Adaptar os campos para o HTML existente
+    usuario_template = {
+        **usuario,
+        "id": usuario["user_id"],
+        "funcao": "admin" if usuario.get("role") == "admin" else "comum",
+        "excluido": not usuario.get("ativo", True)
+    }
+
     if request.method == "POST":
+
         nome = request.form.get("nome", "").strip()
         email = request.form.get("email", "").strip().lower()
         funcao = request.form.get("funcao", "")
 
+        def retornar_erro(mensagem, status=200):
+            usuario_template.update({
+                "nome": nome,
+                "email": email,
+                "funcao": funcao
+            })
+
+            return render_template(
+                "editar_perfil.html",
+                usuario=usuario_template,
+                modo_admin=True,
+                erro=mensagem
+            ), status
+
         if not nome or not email or funcao not in ["comum", "admin"]:
-            return render_template(
-                "editar_perfil.html",
-                usuario=usuario,
-                modo_admin=True,
-                erro="Preencha os campos corretamente."
+            return retornar_erro(
+                "Preencha os campos corretamente."
             )
 
-        email_em_uso = any(
-            u.get("email", "").lower() == email
-            and u.get("id") != usuario_id
-            for u in usuarios
-        )
-
-        if email_em_uso:
-            return render_template(
-                "editar_perfil.html",
-                usuario=usuario,
-                modo_admin=True,
-                erro="Este e-mail já está cadastrado."
+        if len(nome) < 2 or len(nome) > 100:
+            return retornar_erro(
+                "O nome deve ter entre 2 e 100 caracteres."
             )
 
-        if (
-            usuario.get("funcao") == "admin"
-            and funcao == "comum"
-            and not usuario.get("excluido", False)
+        if len(email) > 254 or not re.fullmatch(
+            r"[^@\s]+@[^@\s]+\.[^@\s]+", email
         ):
-            outros_admins_ativos = sum(
-                1 for u in usuarios
-                if u.get("funcao") == "admin"
-                and not u.get("excluido", False)
-                and u.get("id") != usuario_id
+            return retornar_erro("Digite um e-mail válido.")
+
+        usuario_email = buscar_usuario_por_email(email)
+
+        if usuario_email and usuario_email["user_id"] != usuario_id:
+            return retornar_erro(
+                "Este e-mail já está cadastrado."
             )
 
-            if outros_admins_ativos == 0:
-                return render_template(
-                    "editar_perfil.html",
-                    usuario=usuario,
-                    modo_admin=True,
-                    erro="Não é possível rebaixar o último administrador ativo."
-                ), 403
+        # Impedir que o último administrador seja rebaixado
+        if (
+            usuario.get("role") == "admin"
+            and funcao == "comum"
+            and usuario.get("ativo", True)
+        ):
+
+            outros_admins = [
+                u for u in listar_usuarios()
+                if u.get("role") == "admin"
+                and u.get("ativo", True)
+                and u.get("user_id") != usuario_id
+            ]
+
+            if not outros_admins:
+                return retornar_erro(
+                    "Não é possível rebaixar o último administrador ativo.",
+                    403
+                )
 
         novo_caminho_foto, erro_foto = salvar_foto_perfil(
             request.files.get("foto_perfil")
         )
 
         if erro_foto:
-            return render_template(
-                "editar_perfil.html",
-                usuario=usuario,
-                modo_admin=True,
-                erro=erro_foto
-            )
+            return retornar_erro(erro_foto)
 
         foto_antiga = usuario.get("foto_perfil", DEFAULT_AVATAR)
 
-        usuario["nome"] = nome
-        usuario["email"] = email
-        usuario["funcao"] = funcao
+        dados_atualizados = {
+            "nome": nome,
+            "email": email,
+            "role": "admin" if funcao == "admin" else "user"
+        }
 
         if novo_caminho_foto:
-            usuario["foto_perfil"] = novo_caminho_foto
+            dados_atualizados["foto_perfil"] = novo_caminho_foto
 
-        salvar_usuarios(usuarios)
+        try:
+            atualizar_usuario(usuario_id, dados_atualizados)
+
+        except Exception:
+            app.logger.exception(
+                "Erro ao editar usuário no Firestore."
+            )
+
+            if novo_caminho_foto:
+                remover_foto_antiga(novo_caminho_foto)
+
+            return retornar_erro(
+                "Não foi possível atualizar o usuário."
+            )
 
         if novo_caminho_foto:
             remover_foto_antiga(foto_antiga)
@@ -771,7 +834,7 @@ def editar_usuario(usuario_id):
 
     return render_template(
         "editar_perfil.html",
-        usuario=usuario,
+        usuario=usuario_template,
         modo_admin=True
     )
 
@@ -783,38 +846,45 @@ def editar_usuario(usuario_id):
 @app.route("/admin/alternar-status/<usuario_id>", methods=["POST"])
 @admin_required
 def alternar_status_usuario(usuario_id):
-    usuarios = carregar_usuarios()
 
-    usuario = next(
-        (u for u in usuarios if u.get("id") == usuario_id),
-        None
-    )
+    usuario = buscar_usuario_por_id(usuario_id)
 
     if usuario is None:
         return "Usuário não encontrado.", 404
 
-    if (
-        usuario_id == session.get("user_id")
-        and not usuario.get("excluido", False)
-    ):
+    ativo = usuario.get("ativo", True)
+
+    # Impedir que o administrador desative a própria conta
+    if usuario_id == session.get("user_id") and ativo:
         return "Você não pode desativar sua própria conta.", 403
 
-    if (
-        usuario.get("funcao") == "admin"
-        and not usuario.get("excluido", False)
-    ):
-        outros_admins_ativos = sum(
-            1 for u in usuarios
-            if u.get("funcao") == "admin"
-            and not u.get("excluido", False)
-            and u.get("id") != usuario_id
+    # Impedir desativação do último administrador ativo
+    if usuario.get("role") == "admin" and ativo:
+
+        outros_admins = [
+            u for u in listar_usuarios()
+            if u.get("role") == "admin"
+            and u.get("ativo", True)
+            and u.get("user_id") != usuario_id
+        ]
+
+        if not outros_admins:
+            return (
+                "Não é possível desativar o último administrador ativo.",
+                403
+            )
+
+    try:
+        if ativo:
+            desativar_usuario(usuario_id)
+        else:
+            reativar_usuario(usuario_id)
+
+    except Exception:
+        app.logger.exception(
+            "Erro ao alterar status do usuário no Firestore."
         )
-
-        if outros_admins_ativos == 0:
-            return "Não é possível desativar o último administrador ativo.", 403
-
-    usuario["excluido"] = not usuario.get("excluido", False)
-    salvar_usuarios(usuarios)
+        return "Não foi possível alterar o status do usuário.", 500
 
     return redirect(url_for("admin_dashboard"))
 
@@ -825,11 +895,13 @@ def alternar_status_usuario(usuario_id):
 
 @app.route("/calcular-imc", methods=["POST"])
 def calcular_imc():
+
     try:
-        peso = float(request.form.get("peso", ""))
-        altura = float(request.form.get("altura", ""))
+        peso = float(request.form.get("peso", "").replace(",", "."))
+        altura = float(request.form.get("altura", "").replace(",", "."))
         idade = int(request.form.get("idade", ""))
         sexo = request.form.get("sexo", "")
+
     except (TypeError, ValueError):
         return "Informe valores numéricos válidos para calcular o IMC.", 400
 
@@ -848,23 +920,6 @@ def calcular_imc():
     if sexo not in ["masculino", "feminino"]:
         return "Selecione uma opção válida para sexo.", 400
 
-    # Se houver um usuário autenticado, salva os dados enviados
-    # para que possam ser exibidos posteriormente no perfil.
-    usuario_logado = buscar_usuario_logado()
-
-    if usuario_logado is not None:
-        usuarios = carregar_usuarios()
-
-        for usuario in usuarios:
-            if usuario.get("id") == usuario_logado.get("id"):
-                usuario["peso"] = peso
-                usuario["altura"] = altura
-                usuario["idade"] = idade
-                usuario["sexo"] = sexo
-                break
-
-        salvar_usuarios(usuarios)
-
     return redirect(
         url_for(
             "imc",
@@ -874,6 +929,7 @@ def calcular_imc():
             idade=idade
         )
     )
+
 
 # ==========================================
 # RESULTADO DO IMC
@@ -898,7 +954,7 @@ def imc(peso=None, altura=None):
         or not math.isfinite(altura)
         or peso <= 0
         or altura <= 0
-        or idade < 0
+        or idade < 1
         or idade > 120
     ):
         return "Dados inválidos para o cálculo do IMC.", 400
@@ -941,10 +997,13 @@ def imc(peso=None, altura=None):
 # ==========================================
 
 if __name__ == "__main__":
-    inicializar_administrador()
 
-    app.run(
-        host="0.0.0.0",
-        port=5002,
-        debug=False
-    )
+    try:
+        total = migrar_administradores_json()
+        print(f"Migração concluída: {total} administradores.")
+
+    except Exception:
+        app.logger.exception("Erro durante a migração dos administradores.")
+        raise
+
+    app.run( host="0.0.0.0", port=5002, debug=False )
