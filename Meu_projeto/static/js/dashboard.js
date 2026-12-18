@@ -1,21 +1,26 @@
 
-const formulario = document.getElementById("form-medicao");
-const campoFoto = document.getElementById("foto");
-const previewFoto = document.getElementById("preview-foto");
-const erroFoto = document.getElementById("erro-foto");
+document.addEventListener("DOMContentLoaded", function () {
 
-if (formulario && campoFoto && previewFoto && erroFoto) {
+    const formulario = document.getElementById("form-medicao");
+    const campoFoto = document.getElementById("foto");
+    const previewFoto = document.getElementById("preview-foto");
+    const erroFoto = document.getElementById("erro-foto");
 
-    // Seleção da imagem
+    if (!formulario || !campoFoto || !previewFoto || !erroFoto) {
+        return;
+    }
+
+    const tamanhoMaximo = 3 * 1024 * 1024;
+
     campoFoto.addEventListener("change", function () {
 
-        const arquivo = this.files[0];
+        const arquivo = campoFoto.files[0];
 
         erroFoto.hidden = true;
+        previewFoto.hidden = true;
+        previewFoto.removeAttribute("src");
 
         if (!arquivo) {
-            previewFoto.src = "";
-            previewFoto.hidden = true;
             return;
         }
 
@@ -26,24 +31,20 @@ if (formulario && campoFoto && previewFoto && erroFoto) {
         ];
 
         if (!tiposPermitidos.includes(arquivo.type)) {
-            alert("Selecione uma imagem JPG, PNG ou WEBP.");
+            erroFoto.textContent =
+                "Formato inválido. Selecione JPG, PNG ou WEBP.";
 
-            this.value = "";
-            previewFoto.src = "";
-            previewFoto.hidden = true;
-
+            erroFoto.hidden = false;
+            campoFoto.value = "";
             return;
         }
 
-        const tamanhoMaximo = 5 * 1024 * 1024;
-
         if (arquivo.size > tamanhoMaximo) {
-            alert("A imagem deve ter no máximo 5 MB.");
+            erroFoto.textContent =
+                "A imagem deve ter no máximo 3 MB.";
 
-            this.value = "";
-            previewFoto.src = "";
-            previewFoto.hidden = true;
-
+            erroFoto.hidden = false;
+            campoFoto.value = "";
             return;
         }
 
@@ -57,22 +58,19 @@ if (formulario && campoFoto && previewFoto && erroFoto) {
         leitor.readAsDataURL(arquivo);
     });
 
-    // Verificação antes do envio
     formulario.addEventListener("submit", function (evento) {
 
-        if (!campoFoto.files.length) {
+        const arquivo = campoFoto.files[0];
 
+        if (!arquivo) {
             evento.preventDefault();
 
+            erroFoto.textContent =
+                "Selecione uma foto para registrar a medição.";
+
             erroFoto.hidden = false;
-
-            campoFoto.focus();
-
-            return;
         }
-
-        erroFoto.hidden = true;
 
     });
 
-}
+});

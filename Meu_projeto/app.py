@@ -1,6 +1,5 @@
 from flask import (
-    Flask, render_template, request, redirect,
-    url_for, session
+    Flask, render_template, request, redirect, url_for, session
 )
 from werkzeug.security import generate_password_hash, check_password_hash
 from dotenv import load_dotenv
@@ -8,6 +7,7 @@ from flask_wtf.csrf import CSRFProtect
 from functools import wraps
 from pathlib import Path
 from datetime import datetime
+from werkzeug.utils import secure_filename
 import os
 import uuid
 import math
@@ -35,7 +35,15 @@ from services.saude_service import (
     calcular_posicao,
     gerar_recomendacoes
 )
-from services.tracking_service import registrar_medida
+from services.tracking_service import (
+    registrar_medida,
+    listar_historico_usuario,
+    criar_meta,
+    listar_metas_usuario,
+    buscar_meta_usuario,
+    atualizar_meta,
+    excluir_meta
+)
 
 # ==========================================
 # CONFIGURAÇÕES INICIAIS
@@ -58,6 +66,41 @@ UPLOAD_FOLDER = BASE_DIR / "static" / "uploads"
 DEFAULT_AVATAR = "images/default_avatar.png"
 EXTENSOES_PERMITIDAS = {"png", "jpg", "jpeg", "webp"}
 
+
+def validar_foto_medicao(foto):
+    if not foto or not foto.filename:
+        return False
+
+    extensao = Path(foto.filename).suffix.lower()
+
+    if extensao not in {".jpg", ".jpeg", ".png", ".webp"}:
+        return False
+
+    conteudo = foto.read()
+    foto.seek(0)
+
+    if not conteudo:
+        return False
+
+    # JPEG
+    if extensao in {".jpg", ".jpeg"}:
+        return conteudo.startswith(b"\xff\xd8\xff")
+
+    # PNG
+    if extensao == ".png":
+        return conteudo.startswith(
+            b"\x89PNG\r\n\x1a\n"
+        )
+
+    # WEBP
+    if extensao == ".webp":
+        return (
+            len(conteudo) >= 12
+            and conteudo.startswith(b"RIFF")
+            and conteudo[8:12] == b"WEBP"
+        )
+
+    return False
 
 # ==========================================
 # BANCO DE DADOS
@@ -374,17 +417,373 @@ def register():
 def novo_usuario_admin():
     return processar_cadastro(modo_admin=True)
 
+
+
 # ==========================================
 # DASHBOARD
 # ==========================================
+
 @app.route("/dashboard", methods=["GET", "POST"])
 @login_required
 def dashboard():
-    if request.method == "POST":
-        # Receber e processar os dados da medição
-        pass
 
-    return render_template("dashboard.html")
+    usuario = buscar_usuario_logado()
+
+    if usuario is None:
+        session.clear()
+        return redirect(url_for("login"))
+
+    user_id = session.get("user_id")
+
+    # ==========================================
+    # CADASTRAR META
+    # ==========================================
+
+    if (
+        request.method == "POST"
+        and request.form.get("acao") == "criar_meta"
+    ):
+
+        try:
+            titulo = request.form.get("titulo", "").strip()
+            valor_alvo = request.form.get("valor_alvo", "").strip()
+            prazo = request.form.get("prazo", "").strip()
+
+            if not titulo or not valor_alvo or not prazo:
+                raise ValueError(
+                    "Preencha todos os campos da meta."
+                )
+
+            if len(titulo) < 3 or len(titulo) > 100:
+                raise ValueError(
+                    "A descrição deve ter entre 3 e 100 caracteres."
+                )
+
+            if len(valor_alvo) > 100:
+                raise ValueError(
+                    "O valor desejado deve ter até 100 caracteres."
+                )
+
+            data_prazo = datetime.strptime(
+                prazo,
+                "%Y-%m-%d"
+            ).date()
+
+            if data_prazo < datetime.now().date():
+                raise ValueError(
+                    "O prazo não pode ser uma data passada."
+                )
+
+            criar_meta(
+                user_id=user_id,
+                titulo=titulo,
+                valor_alvo=valor_alvo,
+                prazo=prazo
+            )
+
+            return redirect(url_for("dashboard"))
+
+        except ValueError as erro:
+
+            historico = listar_historico_usuario(user_id)
+            metas = listar_metas_usuario(user_id)
+
+            return render_template(
+                "dashboard.html",
+                historico=historico,
+                metas=metas,
+                hoje=datetime.now().strftime("%Y-%m-%d"),
+                erro=str(erro)
+            )
+
+        except Exception:
+
+            app.logger.exception(
+                "Erro ao cadastrar meta."
+            )
+
+            historico = listar_historico_usuario(user_id)
+            metas = listar_metas_usuario(user_id)
+
+            return render_template(
+                "dashboard.html",
+                historico=historico,
+                metas=metas,
+                hoje=datetime.now().strftime("%Y-%m-%d"),
+                erro="Não foi possível cadastrar a meta."
+            )
+
+    # ==========================================
+    # REGISTRAR MEDIÇÃO
+    # ==========================================
+
+    if request.method == "POST":
+
+        try:
+            peso = float(
+                request.form.get("peso", "").replace(",", ".")
+            )
+
+            periodicidade = request.form.get(
+                "periodicidade", ""
+            ).strip()
+
+            observacoes = request.form.get(
+                "observacoes", ""
+            ).strip()
+
+            data_formulario = request.form.get(
+                "data", ""
+            ).strip()
+
+            foto = request.files.get("foto")
+
+            if peso <= 0 or peso > 500:
+                raise ValueError("Informe um peso válido.")
+
+            periodicidades_validas = {
+                "diario",
+                "semanal",
+                "quinzenal",
+                "mensal"
+            }
+
+            if periodicidade not in periodicidades_validas:
+                raise ValueError(
+                    "Selecione uma periodicidade válida."
+                )
+
+            idade = usuario.get("idade")
+            altura = usuario.get("altura")
+            sexo = usuario.get("sexo")
+
+            if idade is None or altura is None or sexo is None:
+                raise ValueError(
+                    "Complete seus dados de idade, altura e sexo no perfil."
+                )
+
+            idade = int(idade)
+            altura = float(altura)
+
+            if idade <= 0 or altura <= 0:
+                raise ValueError(
+                    "Os dados do perfil estão inválidos."
+                )
+
+            data_medicao = datetime.strptime(
+                data_formulario,
+                "%Y-%m-%d"
+            )
+
+            if data_medicao.date() > datetime.now().date():
+                raise ValueError(
+                    "A data não pode ser futura."
+                )
+
+            if not foto or not foto.filename:
+                raise ValueError(
+                    "Envie uma foto para registrar a medição."
+                )
+
+            if not validar_foto_medicao(foto):
+                raise ValueError(
+                    "Imagem inválida. Envie uma foto JPG, JPEG, PNG ou WEBP válida."
+                )
+
+            extensao = Path(
+                foto.filename
+            ).suffix.lower().lstrip(".")
+
+            historico_id = str(uuid.uuid4())
+
+            pasta_usuario = (
+                UPLOAD_FOLDER
+                / "evolucao"
+                / secure_filename(str(user_id))
+            )
+
+            pasta_usuario.mkdir(
+                parents=True,
+                exist_ok=True
+            )
+
+            nome_arquivo = f"{historico_id}.{extensao}"
+            caminho_foto = pasta_usuario / nome_arquivo
+
+            foto.save(caminho_foto)
+
+            url_foto = (
+                f"uploads/evolucao/"
+                f"{secure_filename(str(user_id))}/"
+                f"{nome_arquivo}"
+            )
+
+            registrar_medida(
+                user_id=user_id,
+                peso=peso,
+                altura=altura,
+                idade=idade,
+                sexo=sexo,
+                periodicidade=periodicidade,
+                url_foto=url_foto,
+                observacoes=observacoes,
+                historico_id=historico_id,
+                data_registro=data_medicao.strftime(
+                    "%Y-%m-%d %H:%M:%S"
+                )
+            )
+
+            return redirect(url_for("dashboard"))
+
+        except ValueError as erro:
+
+            mensagem_erro = str(erro)
+
+        except Exception:
+
+            app.logger.exception(
+                "Erro ao registrar medição."
+            )
+
+            mensagem_erro = (
+                "Não foi possível salvar a medição. Tente novamente."
+            )
+
+        historico = listar_historico_usuario(user_id)
+        metas = listar_metas_usuario(user_id)
+
+        return render_template(
+            "dashboard.html",
+            historico=historico,
+            metas=metas,
+            hoje=datetime.now().strftime("%Y-%m-%d"),
+            erro=mensagem_erro
+        )
+
+    # ==========================================
+    # CARREGAR DADOS DO DASHBOARD
+    # ==========================================
+
+    historico = listar_historico_usuario(user_id)
+    metas = listar_metas_usuario(user_id)
+
+    return render_template(
+        "dashboard.html",
+        historico=historico,
+        metas=metas,
+        hoje=datetime.now().strftime("%Y-%m-%d")
+    )
+
+
+# ==========================================
+# EDITAR META
+# ==========================================
+
+@app.route("/metas/editar/<meta_id>", methods=["POST"])
+@login_required
+def editar_meta(meta_id):
+
+    user_id = session.get("user_id")
+
+    meta = buscar_meta_usuario(meta_id, user_id)
+
+    if meta is None:
+        return "Meta não encontrada ou acesso não permitido.", 404
+
+    titulo = request.form.get("titulo", "").strip()
+    valor_alvo = request.form.get("valor_alvo", "").strip()
+    prazo = request.form.get("prazo", "").strip()
+
+    if not titulo or not valor_alvo or not prazo:
+        return "Preencha todos os campos da meta.", 400
+
+    if len(titulo) < 3 or len(titulo) > 100:
+        return "A descrição deve ter entre 3 e 100 caracteres.", 400
+
+    if len(valor_alvo) > 100:
+        return "O valor desejado deve ter até 100 caracteres.", 400
+
+    try:
+        data_prazo = datetime.strptime(
+            prazo,
+            "%Y-%m-%d"
+        ).date()
+
+        if data_prazo < datetime.now().date():
+            return "O prazo não pode ser uma data passada.", 400
+
+        atualizar_meta(
+            meta_id,
+            user_id,
+            {
+                "titulo": titulo,
+                "valor_alvo": valor_alvo,
+                "prazo": prazo
+            }
+        )
+
+        return redirect(url_for("dashboard"))
+
+    except ValueError:
+        return "Data inválida.", 400
+
+    except Exception:
+        app.logger.exception("Erro ao editar meta.")
+        return "Não foi possível editar a meta.", 500
+
+
+# ==========================================
+# CONCLUIR META
+# ==========================================
+
+@app.route("/metas/concluir/<meta_id>", methods=["POST"])
+@login_required
+def concluir_meta(meta_id):
+
+    user_id = session.get("user_id")
+
+    try:
+        sucesso = atualizar_meta(
+            meta_id,
+            user_id,
+            {"concluida": True}
+        )
+
+        if not sucesso:
+            return "Meta não encontrada ou acesso não permitido.", 404
+
+        return redirect(url_for("dashboard"))
+
+    except Exception:
+        app.logger.exception("Erro ao concluir meta.")
+        return "Não foi possível concluir a meta.", 500
+
+
+# ==========================================
+# EXCLUIR META
+# ==========================================
+
+@app.route("/metas/excluir/<meta_id>", methods=["POST"])
+@login_required
+def excluir_meta_rota(meta_id):
+
+    user_id = session.get("user_id")
+
+    try:
+        sucesso = excluir_meta(
+            meta_id,
+            user_id
+        )
+
+        if not sucesso:
+            return "Meta não encontrada ou acesso não permitido.", 404
+
+        return redirect(url_for("dashboard"))
+
+    except Exception:
+        app.logger.exception("Erro ao excluir meta.")
+        return "Não foi possível excluir a meta.", 500
+
 
 # ==========================================
 # LOGIN

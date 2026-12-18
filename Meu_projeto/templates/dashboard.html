@@ -11,151 +11,175 @@
         <p>Acompanhe suas medições e sua evolução.</p>
     </section>
 
+    <!-- Mensagens -->
+    {% if erro %}
+        <div class="mensagem-erro" role="alert">
+            {{ erro }}
+        </div>
+    {% endif %}
 
     <!-- Resumo -->
     <section class="dashboard-resumo">
 
         <div class="resumo-card">
             <h3>Última medição</h3>
-            <p class="resumo-valor">--</p>
-            <span>Dados ainda não disponíveis</span>
+
+            {% if historico %}
+                <p class="resumo-valor">
+                    {{ historico[0].peso }} kg
+                </p>
+                <span>{{ historico[0].data_registro }}</span>
+            {% else %}
+                <p class="resumo-valor">--</p>
+                <span>Dados ainda não disponíveis</span>
+            {% endif %}
         </div>
 
         <div class="resumo-card">
             <h3>IMC</h3>
-            <p class="resumo-valor">--</p>
-            <span>Índice de massa corporal</span>
+
+            {% if historico %}
+                <p class="resumo-valor">
+                    {{ historico[0].imc }}
+                </p>
+                <span>{{ historico[0].classificacao_imc }}</span>
+            {% else %}
+                <p class="resumo-valor">--</p>
+                <span>Índice de massa corporal</span>
+            {% endif %}
         </div>
 
         <div class="resumo-card">
             <h3>Gordura corporal</h3>
-            <p class="resumo-valor">--</p>
-            <span>Percentual registrado</span>
+
+            {% if historico %}
+                <p class="resumo-valor">
+                    {{ historico[0].percentual_gordura }}%
+                </p>
+                <span>{{ historico[0].classificacao_gordura }}</span>
+            {% else %}
+                <p class="resumo-valor">--</p>
+                <span>Percentual estimado</span>
+            {% endif %}
         </div>
 
     </section>
 
-
     <!-- Registro de medições -->
-    
-<section class="dashboard-section" id="registro-medicao">
+    <section class="dashboard-section" id="registro-medicao">
 
-    <h2>Registrar nova medição</h2>
+        <h2>Registrar nova medição</h2>
 
-    <p class="section-description">
-        Registre suas medições e acompanhe seu histórico.
-    </p>
+        <p class="section-description">
+            Registre suas medições e acompanhe seu histórico.
+        </p>
 
-    <form
-        id="form-medicao"
-        class="form-medicao"
-        method="POST"
-        enctype="multipart/form-data"
-    >
-
-        <div class="form-group">
-            <label for="data">Data da medição</label>
-            <input
-                type="date"
-                id="data"
-                name="data"
-                max="{{ hoje }}"
-                required
-            >
-        </div>
-
-        <div class="form-group">
-            <label for="periodicidade">Periodicidade</label>
-
-            <select id="filtro-grafico">
-              <option value="todos">Todo o histórico</option>
-              <option value="diaria">Diária</option>
-              <option value="semanal">Semanal</option>
-              <option value="quinzenal">Quinzenal</option>
-              <option value="mensal">Mensal</option>
-            </select>
-        </div>
-
-        <div class="form-group">
-            <label for="peso">Peso (kg)</label>
+        <form
+            id="form-medicao"
+            class="form-medicao"
+            method="POST"
+            enctype="multipart/form-data"
+        >
 
             <input
-                type="number"
-                id="peso"
-                name="peso"
-                step="0.1"
-                min="1"
-                max="500"
-                placeholder="Ex.: 60.5"
-                required
-            >
-        </div>
-
-        <div class="form-group">
-            <label for="gordura">% de gordura corporal</label>
-
-            <input
-                type="number"
-                id="gordura"
-                name="gordura"
-                step="0.1"
-                min="0"
-                max="100"
-                placeholder="Ex.: 20.5"
-                required
-            >
-        </div>
-
-        <div class="form-group foto-group">
-            <label for="foto">Foto da medição</label>
-
-            <input
-                type="file"
-                id="foto"
-                name="foto"
-                accept="image/jpeg,image/png,image/webp"
-                required
+                type="hidden"
+                name="csrf_token"
+                value="{{ csrf_token() }}"
             >
 
-            <small>
-                Selecione uma imagem em JPG, PNG ou WEBP.
-            </small>
+            <div class="form-group">
+                <label for="data">Data da medição</label>
 
-             <p id="erro-foto" class="erro-validacao" hidden>
-              É necessário selecionar uma foto para registrar a medição.
-             </p>
-        
-            <div class="preview-container">
-                <img
-                    id="preview-foto"
-                    alt="Pré-visualização da imagem selecionada"
-                    hidden
+                <input
+                    type="date"
+                    id="data"
+                    name="data"
+                    value="{{ hoje }}"
+                    max="{{ hoje }}"
+                    required
                 >
             </div>
-        </div>
 
-        <div class="form-group">
-            <label for="observacoes">Observações (opcional)</label>
+            <div class="form-group">
+                <label for="periodicidade">Periodicidade</label>
 
-            <textarea
-                id="observacoes"
-                name="observacoes"
-                rows="4"
-                placeholder="Adicione alguma observação..."
-            ></textarea>
-        </div>
+                <select
+                    id="periodicidade"
+                    name="periodicidade"
+                    required
+                >
+                    <option value="">Selecione</option>
+                    <option value="diario">Diária</option>
+                    <option value="semanal">Semanal</option>
+                    <option value="quinzenal">Quinzenal</option>
+                    <option value="mensal">Mensal</option>
+                </select>
+            </div>
 
-        <button type="submit" class="btn-dashboard">
-            Registrar medição
-        </button>
+            <div class="form-group">
+                <label for="peso">Peso (kg)</label>
 
-    </form>
+                <input
+                    type="number"
+                    id="peso"
+                    name="peso"
+                    step="0.1"
+                    min="1"
+                    max="500"
+                    placeholder="Ex.: 60.5"
+                    required
+                >
+            </div>
 
-</section>
+            <div class="form-group foto-group">
+                <label for="foto">Foto da medição</label>
 
+                <input
+                    type="file"
+                    id="foto"
+                    name="foto"
+                    accept="image/jpeg,image/png,image/webp"
+                    required
+                >
+
+                <small>
+                    Selecione uma imagem em JPG, PNG ou WEBP.
+                </small>
+
+                <p id="erro-foto" class="erro-validacao" hidden>
+                    É necessário selecionar uma foto para registrar a medição.
+                </p>
+
+                <div class="preview-container">
+                    <img
+                        id="preview-foto"
+                        alt="Pré-visualização da imagem selecionada"
+                        hidden
+                    >
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label for="observacoes">Observações (opcional)</label>
+
+                <textarea
+                    id="observacoes"
+                    name="observacoes"
+                    rows="4"
+                    placeholder="Adicione alguma observação..."
+                ></textarea>
+            </div>
+
+            <button type="submit" class="btn-dashboard">
+                Registrar medição
+            </button>
+
+        </form>
+
+    </section>
 
     <!-- Metas -->
-    <section class="dashboard-section">
+    <section class="dashboard-section" id="minhas-metas">
 
         <div class="section-header">
             <h2>Minhas metas</h2>
@@ -164,40 +188,240 @@
 
         <div class="dashboard-card">
 
-            <div class="meta-form">
+            <!-- Cadastro de metas -->
+            <form
+                class="meta-form"
+                method="POST"
+                action="{{ url_for('dashboard') }}"
+            >
+
+                <input
+                    type="hidden"
+                    name="csrf_token"
+                    value="{{ csrf_token() }}"
+                >
+
+                <input
+                    type="hidden"
+                    name="acao"
+                    value="criar_meta"
+                >
 
                 <div class="form-group">
                     <label for="nome-meta">Descrição da meta</label>
-                    <input type="text" id="nome-meta"
-                           placeholder="Ex: Acompanhar minhas medições">
+
+                    <input
+                        type="text"
+                        id="nome-meta"
+                        name="titulo"
+                        minlength="3"
+                        maxlength="100"
+                        placeholder="Descreva sua meta"
+                        required
+                    >
                 </div>
 
                 <div class="form-group">
                     <label for="valor-meta">Valor desejado</label>
-                    <input type="text" id="valor-meta"
-                           placeholder="Informe seu objetivo">
+
+                    <input
+                        type="text"
+                        id="valor-meta"
+                        name="valor_alvo"
+                        maxlength="100"
+                        placeholder="Informe seu objetivo"
+                        required
+                    >
                 </div>
 
-                <button type="button" class="btn-dashboard">
+                <div class="form-group">
+                    <label for="prazo-meta">Prazo</label>
+
+                    <input
+                        type="date"
+                        id="prazo-meta"
+                        name="prazo"
+                        min="{{ hoje }}"
+                        required
+                    >
+                </div>
+
+                <button type="submit" class="btn-dashboard">
                     Adicionar meta
                 </button>
 
-            </div>
+            </form>
 
+            <!-- Listagem das metas -->
             <div class="metas-lista">
 
                 <h3>Metas cadastradas</h3>
 
-                <p class="mensagem-vazia">
-                    Nenhuma meta cadastrada ainda.
-                </p>
+                {% if metas %}
+
+                    {% for meta in metas %}
+
+                        <div class="meta-item">
+
+                            <h4>{{ meta.titulo }}</h4>
+
+                            <p>
+                                <strong>Valor desejado:</strong>
+                                {{ meta.valor_alvo }}
+                            </p>
+
+                            <p>
+                                <strong>Prazo:</strong>
+                                {{ meta.prazo }}
+                            </p>
+
+                            <p>
+                                <strong>Status:</strong>
+
+                                {% if meta.concluida %}
+                                    Concluída
+                                {% else %}
+                                    Em andamento
+                                {% endif %}
+                            </p>
+
+                            <!-- Edição da meta -->
+                            {% if not meta.concluida %}
+
+                                <details>
+                                    <summary>Editar meta</summary>
+
+                                    <form
+                                        method="POST"
+                                        action="{{ url_for('editar_meta', meta_id=meta.meta_id) }}"
+                                    >
+
+                                        <input
+                                            type="hidden"
+                                            name="csrf_token"
+                                            value="{{ csrf_token() }}"
+                                        >
+
+                                        <div class="form-group">
+                                            <label for="titulo-{{ meta.meta_id }}">
+                                                Descrição
+                                            </label>
+
+                                            <input
+                                                type="text"
+                                                id="titulo-{{ meta.meta_id }}"
+                                                name="titulo"
+                                                value="{{ meta.titulo }}"
+                                                minlength="3"
+                                                maxlength="100"
+                                                required
+                                            >
+                                        </div>
+
+                                        <div class="form-group">
+                                            <label for="valor-{{ meta.meta_id }}">
+                                                Valor desejado
+                                            </label>
+
+                                            <input
+                                                type="text"
+                                                id="valor-{{ meta.meta_id }}"
+                                                name="valor_alvo"
+                                                value="{{ meta.valor_alvo }}"
+                                                maxlength="100"
+                                                required
+                                            >
+                                        </div>
+
+                                        <div class="form-group">
+                                            <label for="prazo-{{ meta.meta_id }}">
+                                                Prazo
+                                            </label>
+
+                                            <input
+                                                type="date"
+                                                id="prazo-{{ meta.meta_id }}"
+                                                name="prazo"
+                                                value="{{ meta.prazo }}"
+                                                min="{{ hoje }}"
+                                                required
+                                            >
+                                        </div>
+
+                                        <button
+                                            type="submit"
+                                            class="btn-dashboard"
+                                        >
+                                            Salvar alterações
+                                        </button>
+
+                                    </form>
+
+                                </details>
+
+                                <!-- Concluir meta -->
+                                <form
+                                    method="POST"
+                                    action="{{ url_for('concluir_meta', meta_id=meta.meta_id) }}"
+                                >
+
+                                    <input
+                                        type="hidden"
+                                        name="csrf_token"
+                                        value="{{ csrf_token() }}"
+                                    >
+
+                                    <button
+                                        type="submit"
+                                        class="btn-dashboard"
+                                    >
+                                        Marcar como concluída
+                                    </button>
+
+                                </form>
+
+                            {% endif %}
+
+                            <!-- Excluir meta -->
+                            <form
+                                method="POST"
+                                action="{{ url_for('excluir_meta_rota', meta_id=meta.meta_id) }}"
+                            >
+
+                                <input
+                                    type="hidden"
+                                    name="csrf_token"
+                                    value="{{ csrf_token() }}"
+                                >
+
+                                <button
+                                    type="submit"
+                                    class="btn-dashboard"
+                                >
+                                    Excluir meta
+                                </button>
+
+                            </form>
+
+                        </div>
+
+                        <hr>
+
+                    {% endfor %}
+
+                {% else %}
+
+                    <p class="mensagem-vazia">
+                        Nenhuma meta cadastrada ainda.
+                    </p>
+
+                {% endif %}
 
             </div>
 
         </div>
 
     </section>
-
 
     <!-- Gráficos -->
     <section class="dashboard-section">
@@ -210,27 +434,39 @@
         <div class="dashboard-card">
 
             <div class="grafico-filtros">
-                <label for="filtro-grafico">Período:</label>
 
-                <select id="filtro-grafico">
+                <label for="filtro-periodo">Período:</label>
+
+                <select id="filtro-periodo">
                     <option value="todos">Todo o histórico</option>
-                    <option value="mensal">Mensal</option>
+                    <option value="diario">Diária</option>
                     <option value="semanal">Semanal</option>
+                    <option value="quinzenal">Quinzenal</option>
+                    <option value="mensal">Mensal</option>
                 </select>
+
             </div>
 
             <div class="grafico-container">
-                <canvas id="grafico-evolucao"></canvas>
+
+                <canvas
+                    id="grafico-evolucao"
+                    data-historico="{{ historico | tojson | forceescape }}"
+                    data-metas="{{ metas | tojson | forceescape }}"
+                ></canvas>
+
             </div>
 
-            <p class="mensagem-vazia">
-                O gráfico será apresentado após o registro das medições.
+            <p
+                class="mensagem-vazia grafico-card-mensagem"
+                {% if historico %}hidden{% endif %}
+            >
+                Não existem medições para a periodicidade selecionada.
             </p>
 
         </div>
 
     </section>
-
 
     <!-- Histórico fotográfico -->
     <section class="dashboard-section">
@@ -244,20 +480,75 @@
 
             <div class="historico-lista">
 
-              <p class="mensagem-vazia">
-                Você ainda não possui medições registradas.
-              </p>
+                {% if historico %}
 
-             <!--
-             O backend preencherá esta área com os registros.
+                    {% for registro in historico %}
 
-             Cada registro deverá apresentar:
-             - Foto da medição
-             - Data
-             - Peso
-             - IMC
-             - Percentual de gordura
-             -->
+                        <div class="historico-item">
+
+                            <div class="historico-foto">
+
+                                {% if registro.url_foto %}
+                                    <img
+                                        src="{{ url_for('static', filename=registro.url_foto) }}"
+                                        alt="Foto do registro de medição"
+                                        loading="lazy"
+                                    >
+                                {% endif %}
+
+                            </div>
+
+                            <div class="historico-informacoes">
+
+                                <h3>
+                                    Medição de {{ registro.data_registro }}
+                                </h3>
+
+                                <p>
+                                    <strong>Peso:</strong>
+                                    {{ registro.peso }} kg
+                                </p>
+
+                                <p>
+                                    <strong>IMC:</strong>
+                                    {{ registro.imc }}
+                                </p>
+
+                                <p>
+                                    <strong>Classificação do IMC:</strong>
+                                    {{ registro.classificacao_imc }}
+                                </p>
+
+                                <p>
+                                    <strong>Gordura corporal estimada:</strong>
+                                    {{ registro.percentual_gordura }}%
+                                </p>
+
+                                <p>
+                                    <strong>Periodicidade:</strong>
+                                    {{ registro.periodicidade }}
+                                </p>
+
+                                {% if registro.observacoes %}
+                                    <p>
+                                        <strong>Observações:</strong>
+                                        {{ registro.observacoes }}
+                                    </p>
+                                {% endif %}
+
+                            </div>
+
+                        </div>
+
+                    {% endfor %}
+
+                {% else %}
+
+                    <p class="mensagem-vazia">
+                        Você ainda não possui medições registradas.
+                    </p>
+
+                {% endif %}
 
             </div>
 
@@ -267,8 +558,11 @@
 
 </div>
 
-<script src="{{ url_for('static', filename='js/dashboard.js') }}"></script>
+<!-- Scripts -->
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
 
-//dashboard//
+<script src="{{ url_for('static', filename='js/charts.js') }}"></script>
+
+<script src="{{ url_for('static', filename='js/dashboard.js') }}"></script>
 
 {% endblock %}
