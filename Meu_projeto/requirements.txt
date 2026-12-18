@@ -1,0 +1,6 @@
+Flask>=3.0
+Flask-WTF>=1.2
+Werkzeug>=3.0
+python-dotenv>=1.0
+firebase-admin>=6.0
+gunicorn>=21.0

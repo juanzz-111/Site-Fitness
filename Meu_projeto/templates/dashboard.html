@@ -1,6 +1,8 @@
 
 {% extends "base.html" %}
 
+{% block title %}Meu Dashboard - Saúde & Bem-Estar{% endblock %}
+
 {% block content %}
 
 <div class="dashboard-container">
@@ -78,6 +80,7 @@
             id="form-medicao"
             class="form-medicao"
             method="POST"
+            action="{{ url_for('user.dashboard') }}"
             enctype="multipart/form-data"
         >
 
@@ -192,7 +195,7 @@
             <form
                 class="meta-form"
                 method="POST"
-                action="{{ url_for('dashboard') }}"
+                action="{{ url_for('user.dashboard') }}"
             >
 
                 <input
@@ -293,7 +296,7 @@
 
                                     <form
                                         method="POST"
-                                        action="{{ url_for('editar_meta', meta_id=meta.meta_id) }}"
+                                        action="{{ url_for('user.editar_meta', meta_id=meta.meta_id) }}"
                                     >
 
                                         <input
@@ -362,7 +365,7 @@
                                 <!-- Concluir meta -->
                                 <form
                                     method="POST"
-                                    action="{{ url_for('concluir_meta', meta_id=meta.meta_id) }}"
+                                    action="{{ url_for('user.concluir_meta', meta_id=meta.meta_id) }}"
                                 >
 
                                     <input
@@ -385,7 +388,7 @@
                             <!-- Excluir meta -->
                             <form
                                 method="POST"
-                                action="{{ url_for('excluir_meta_rota', meta_id=meta.meta_id) }}"
+                                action="{{ url_for('user.excluir_meta_rota', meta_id=meta.meta_id) }}"
                             >
 
                                 <input

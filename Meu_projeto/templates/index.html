@@ -26,7 +26,7 @@ Início - Saúde & Bem-Estar
             Descubra seu Índice de Massa Corporal em segundos.
         </p>
 
-        <form action="{{ url_for('calcular_imc') }}" method="POST">
+        <form action="{{ url_for('public.calcular_imc') }}" method="POST">
 
             <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
 
@@ -78,9 +78,11 @@ Início - Saúde & Bem-Estar
     </section>
 
 </div>
+
 <div>
-    <a href="{{ url_for('dashboard') }}" class="btn-dashboard">
-    Acessar meu Dashboard</a>
+    <a href="{{ url_for('user.dashboard') }}" class="btn-dashboard">
+        Acessar meu Dashboard
+    </a>
 </div>
 
 {% endblock %}

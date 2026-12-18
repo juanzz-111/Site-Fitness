@@ -1,10 +1,30 @@
+
+# Variáveis e credenciais
 .env
+.env.*
+!.env.example
+firebase-key.json
+*firebase*adminsdk*.json
+
+# Python
 venv/
 .venv/
 __pycache__/
-*.pyc
-firebase-key.json
-*firebase*adminsdk*.json
+*.py[cod]
+
+# Dados locais
+data/database.json
+
+# Uploads dos usuários
+static/uploads/*
+!static/uploads/.gitkeep
+!static/uploads/evolucao/
 static/uploads/evolucao/*
 !static/uploads/evolucao/.gitkeep
+
+# Editor
 .vscode/
+
+# Sistema
+.DS_Store
+Thumbs.db

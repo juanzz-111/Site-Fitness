@@ -1,3 +1,4 @@
+
 {% extends "base.html" %}
 
 {% block title %}Sobre - Saúde & Bem-Estar{% endblock %}
@@ -6,17 +7,23 @@
 
 <div class="sobre-container">
 
-    <!-- Nossa Missão -->
+    <!-- Apresentação e missão -->
     <section class="sobre-card missao">
         <h2>Nossa Missão</h2>
-        <p>
-            Nossa missão é promover a saúde e o bem-estar por meio de ferramentas digitais simples e acessíveis, que auxiliem os usuários a compreender o IMC, acompanhar suas informações e desenvolver hábitos saudáveis. Buscamos incentivar o autocuidado, a conscientização e a qualidade de vida, oferecendo recursos que contribuam para uma rotina mais equilibrada.
 
+        <p>
+            Nossa missão é promover a saúde e o bem-estar por meio
+            de ferramentas digitais simples e acessíveis, que auxiliem
+            os usuários a compreender informações relacionadas à saúde,
+            acompanhar seus registros e desenvolver hábitos saudáveis.
+            Buscamos incentivar o autocuidado, a conscientização e
+            a qualidade de vida.
         </p>
     </section>
 
-    <!-- Nossa Equipe -->
+    <!-- Nossa equipe -->
     <section class="sobre-card equipe">
+
         <h2>Nossa Equipe</h2>
 
         <div class="equipe-container">
@@ -34,62 +41,167 @@
             </div>
 
         </div>
+
     </section>
 
-    <!-- Recursos Oferecidos -->
+    <!-- Calculadora pública -->
+    <section class="sobre-card calculadora-publica">
+
+        <h2>Calculadora de Saúde</h2>
+
+        <p>
+            Informe seus dados para obter uma estimativa de IMC
+            e, quando aplicável, de percentual de gordura corporal.
+        </p>
+
+        <form
+            method="POST"
+            action="{{ url_for('public.calcular_imc') }}"
+        >
+
+            <input
+                type="hidden"
+                name="csrf_token"
+                value="{{ csrf_token() }}"
+            >
+
+            <label for="peso-sobre">Peso (kg)</label>
+
+            <input
+                type="number"
+                id="peso-sobre"
+                name="peso"
+                step="0.1"
+                min="1"
+                max="500"
+                placeholder="Ex.: 70"
+                required
+            >
+
+            <label for="altura-sobre">Altura (m)</label>
+
+            <input
+                type="number"
+                id="altura-sobre"
+                name="altura"
+                step="0.01"
+                min="0.5"
+                max="3"
+                placeholder="Ex.: 1.70"
+                required
+            >
+
+            <label for="sexo-sobre">Sexo</label>
+
+            <select
+                id="sexo-sobre"
+                name="sexo"
+                required
+            >
+                <option value="">Selecione</option>
+
+                <option value="masculino">
+                    Masculino
+                </option>
+
+                <option value="feminino">
+                    Feminino
+                </option>
+            </select>
+
+            <label for="idade-sobre">Idade</label>
+
+            <input
+                type="number"
+                id="idade-sobre"
+                name="idade"
+                min="1"
+                max="120"
+                placeholder="Informe sua idade"
+                required
+            >
+
+            <button type="submit">
+                Calcular
+            </button>
+
+        </form>
+
+        <p class="descricao-gordura">
+            O cálculo é realizado sem salvar os dados no banco
+            de dados. Os resultados são estimativas e não substituem
+            uma avaliação profissional.
+        </p>
+
+    </section>
+
+    <!-- Recursos oferecidos -->
     <section class="sobre-card recursos">
+
         <h2>Recursos Oferecidos</h2>
 
         <div class="recurso">
+
             <span class="icone">⚖️</span>
+
             <div>
-                <h3>Calculadora de IMC</h3>
+                <h3>Calculadora de IMC e Gordura Corporal</h3>
+
                 <p>
-                    Calcule o Índice de Massa Corporal a partir
-                    do peso e da altura informados. O resultado
-                    é uma referência inicial e não substitui
-                    uma avaliação profissional.
+                    Permite calcular o Índice de Massa Corporal
+                    e estimar o percentual de gordura corporal
+                    por meio dos dados informados.
                 </p>
             </div>
+
         </div>
 
         <div class="recurso">
-            <span class="icone">➗</span>
-            <div>
-                <h3>Operações Matemáticas</h3>
-                <p>
-                    Permite realizar somas, subtrações,
-                    multiplicações e divisões diretamente
-                    pelo site, exibindo os resultados
-                    de forma clara e organizada.
-                </p>
-            </div>
-        </div>
 
-        <div class="recurso">
             <span class="icone">👤</span>
+
             <div>
                 <h3>Painel de Perfil Personalizado</h3>
+
                 <p>
-                    Reúne os principais dados do usuário
-                    em um único painel, facilitando
-                    o acompanhamento das informações
-                    pessoais cadastradas.
+                    Reúne os principais dados do usuário em
+                    um único painel, facilitando o acesso
+                    às informações pessoais cadastradas.
                 </p>
             </div>
+
         </div>
 
         <div class="recurso">
+
             <span class="icone">🎯</span>
+
             <div>
                 <h3>Acompanhamento de Metas</h3>
+
                 <p>
-                    Permite registrar objetivos relacionados
-                    ao bem-estar, incentivando hábitos
-                    saudáveis, como atividade física adequada,
-                    descanso e alimentação equilibrada.
+                    Permite registrar e acompanhar objetivos
+                    relacionados ao bem-estar e à construção
+                    de hábitos saudáveis.
                 </p>
             </div>
+
+        </div>
+
+        <div class="recurso">
+
+            <span class="icone">📊</span>
+
+            <div>
+                <h3>Histórico de Medições</h3>
+
+                <p>
+                    Permite acompanhar registros de medições
+                    e visualizar a evolução das informações
+                    ao longo do tempo.
+                </p>
+            </div>
+
         </div>
 
     </section>

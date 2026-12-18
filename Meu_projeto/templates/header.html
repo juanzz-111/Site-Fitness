@@ -1,28 +1,32 @@
-<html>
+
+<html lang="pt-BR">
     <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
         <link rel="stylesheet" href="{{ url_for('static', filename='css/header.css') }}">
         <title>Site Fitness</title>
     </head>
 
-    <header>
-        <img class="logo" src="{{ url_for('static', filename='images/logo.png') }}" alt="logo">
-        <h1>Lara & Juan Saúde</h1>
+    <body>
+        <header>
+            <img class="logo" src="{{ url_for('static', filename='images/logo.png') }}" alt="logo">
+            <h1>Lara & Juan Saúde</h1>
 
-        <nav>
-            <a href="{{ url_for('inicio') }}">Início</a>
-            <a href="{{ url_for('about') }}">Sobre</a>
+            <nav>
+                <a href="{{ url_for('public.inicio') }}">Início</a>
+                <a href="{{ url_for('public.about') }}">Sobre</a>
 
-            {% if session.get('user_id') %}
-                <a href="{{ url_for('profile') }}">Perfil</a>
+                {% if session.get('user_id') %}
+                    <a href="{{ url_for('user.profile') }}">Perfil</a>
 
-                <form action="{{ url_for('logout') }}" method="POST">
-                    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
-                    <button type="submit">Sair</button>
-                </form>
-            {% else %}
-                <a href="{{ url_for('login') }}">Login</a>
-            {% endif %}
-            
-        </nav>
-    </header>
+                    <form action="{{ url_for('auth.logout') }}" method="POST">
+                        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                        <button type="submit">Sair</button>
+                    </form>
+                {% else %}
+                    <a href="{{ url_for('auth.login') }}">Login</a>
+                {% endif %}
+            </nav>
+        </header>
+    </body>
 </html>

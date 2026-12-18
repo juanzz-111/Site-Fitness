@@ -11,6 +11,10 @@ from services.saude_service import (
 )
 
 
+# ==========================================
+# GERENCIAMENTO DE MEDIÇÕES
+# ==========================================
+
 def registrar_medida(
     user_id,
     peso,
@@ -29,8 +33,6 @@ def registrar_medida(
     imc = calcular_imc(peso, altura)
     classificacao = classificar_imc(imc)
 
-    # O cadastro armazena sexo como 0 ou 1.
-    # Convertemos para o formato esperado pelo cálculo.
     sexo_normalizado = (
         "masculino"
         if sexo in (1, "1", "masculino", "Masculino")
@@ -40,6 +42,8 @@ def registrar_medida(
     percentual_gordura, classificacao_gordura = calcular_gordura(
         imc, idade, sexo_normalizado
     )
+
+    criado_em = datetime.now().isoformat(timespec="microseconds")
 
     dados = {
         "historico_id": historico_id,
@@ -55,7 +59,8 @@ def registrar_medida(
         "observacoes": observacoes,
         "data_registro": data_registro or datetime.now().strftime(
             "%Y-%m-%d %H:%M:%S"
-        )
+        ),
+        "criado_em": criado_em
     }
 
     db.collection("historico_medidas").document(historico_id).set(dados)
@@ -64,20 +69,27 @@ def registrar_medida(
 
 
 def listar_historico_usuario(user_id):
-
     documentos = (
         db.collection("historico_medidas")
         .where("user_id", "==", user_id)
         .stream()
     )
 
-    historico = [
-        documento.to_dict()
-        for documento in documentos
-    ]
+    historico = []
 
+    for documento in documentos:
+        registro = documento.to_dict()
+        registro["historico_id"] = documento.id
+        historico.append(registro)
+
+    # Prioriza o momento em que a medição foi cadastrada.
+    # Registros antigos sem criado_em usam data_registro.
     historico.sort(
-        key=lambda registro: registro.get("data_registro", ""),
+        key=lambda registro: (
+            registro.get("criado_em")
+            or registro.get("data_registro")
+            or ""
+        ),
         reverse=True
     )
 

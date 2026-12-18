@@ -1,3 +1,4 @@
+
 {% extends "base.html" %}
 
 {% block title %}
@@ -20,26 +21,18 @@ Calculadora de IMC - Saúde & Bem-Estar
     </h1>
 
     <div class="explicacao">
-
         O IMC é calculado dividindo o peso (kg)
         pela altura ao quadrado (m).
 
         <br><br>
 
-        Classificação:
-
-        Magreza (&lt; 18,5),
-        Normal (18,5–24,9),
-        Sobrepeso (25–29,9)
-        e Obesidade (≥ 30).
-
+        É um indicador geral e não avalia sozinho
+        as condições de saúde de uma pessoa.
     </div>
 
     {% if imc is defined %}
 
-        <!-- DADOS INFORMADOS -->
         <p class="dados">
-
             Peso:
             <strong>{{ "%.1f"|format(peso) }} kg</strong>
 
@@ -52,7 +45,6 @@ Calculadora de IMC - Saúde & Bem-Estar
 
             Sexo:
             <strong>
-
                 {% if sexo == 'masculino' %}
                     Masculino
                 {% elif sexo == 'feminino' %}
@@ -60,180 +52,168 @@ Calculadora de IMC - Saúde & Bem-Estar
                 {% else %}
                     Não informado
                 {% endif %}
-
             </strong>
 
             &nbsp;|&nbsp;
 
             Idade:
             <strong>{{ idade }} anos</strong>
-
         </p>
 
-        <!-- VALOR DO IMC -->
         <div class="valor-imc">
             {{ "%.2f"|format(imc) }}
         </div>
 
-        <!-- CLASSIFICAÇÃO -->
-        <div
-            class="
-                badge
+        {% if idade >= 18 %}
 
-                {% if classificacao == 'Magreza' %}
-                    badge-magreza
-                {% elif classificacao == 'Normal' %}
-                    badge-normal
-                {% elif classificacao == 'Sobrepeso' %}
-                    badge-sobrepeso
-                {% else %}
-                    badge-obesidade
-                {% endif %}
-            "
-        >
+            <div
+                class="
+                    badge
+                    {% if classificacao == 'Magreza' %}
+                        badge-magreza
+                    {% elif classificacao == 'Normal' %}
+                        badge-normal
+                    {% elif classificacao == 'Sobrepeso' %}
+                        badge-sobrepeso
+                    {% else %}
+                        badge-obesidade
+                    {% endif %}
+                "
+            >
+                {{ classificacao }}
+            </div>
 
-            {{ classificacao }}
+            <div class="peso-ideal">
+                <p>PESO DE REFERÊNCIA ESTIMADO</p>
 
-        </div>
+                <strong>
+                    {{ "%.2f"|format(peso_ideal) }} kg
+                </strong>
+            </div>
 
-        <!-- PESO IDEAL -->
-        <div class="peso-ideal">
+            <div class="regua-container">
 
-            <p>PESO IDEAL</p>
+                <div class="regua">
+                    <div class="faixa faixa-magreza"></div>
+                    <div class="faixa faixa-normal"></div>
+                    <div class="faixa faixa-sobrepeso"></div>
+                    <div class="faixa faixa-obesidade"></div>
 
-            <strong>
-                {{ "%.2f"|format(peso_ideal) }} kg
-            </strong>
+                    <div
+                        class="marcador"
+                        data-posicao="{{ posicao }}"
+                    ></div>
+                </div>
 
-        </div>
-
-        <!-- RÉGUA -->
-        <div class="regua-container">
-
-            <div class="regua">
-
-                <div class="faixa faixa-magreza"></div>
-                <div class="faixa faixa-normal"></div>
-                <div class="faixa faixa-sobrepeso"></div>
-                <div class="faixa faixa-obesidade"></div>
-
-                <div
-                    class="marcador"
-                    data-posicao="{{ posicao }}"
-                >
+                <div class="legendas">
+                    <span>Magreza</span>
+                    <span>Normal</span>
+                    <span>Sobrepeso</span>
+                    <span>Obesidade</span>
                 </div>
 
             </div>
 
-            <div class="legendas">
+            <section class="gordura">
 
-                <span>Magreza</span>
-                <span>Normal</span>
-                <span>Sobrepeso</span>
-                <span>Obesidade</span>
+                <h2>
+                    PERCENTUAL DE GORDURA CORPORAL (ESTIMADO)
 
-            </div>
+                    <span
+                        class="ajuda"
+                        title="Estimativa realizada pela fórmula de Deurenberg, utilizando IMC, idade e sexo."
+                    >
+                        ?
+                    </span>
+                </h2>
 
-        </div>
+                <div class="explicacao-gordura">
+                    Estimativa pela fórmula de Deurenberg:
 
-        <!-- GORDURA CORPORAL -->
-        <section class="gordura">
+                    <br>
 
-            <h2>
-                PERCENTUAL DE GORDURA CORPORAL (ESTIMADO)
+                    % gordura =
+                    1,20 × IMC +
+                    0,23 × idade -
+                    10,8 × sexo -
+                    5,4
 
-                <span
-                    class="ajuda"
-                    title="Estimativa realizada pela fórmula de Deurenberg, utilizando IMC, idade e sexo."
-                >
-                    ?
-                </span>
-            </h2>
+                    <br><br>
 
-            <div class="explicacao-gordura">
+                    Sexo = 1 para homens
+                    e 0 para mulheres.
+                </div>
 
-                Estimativa pela fórmula de Deurenberg:
+                <p class="descricao-gordura">
+                    Estimativa baseada no IMC, idade e sexo.
+                </p>
 
-                <br>
+                <div class="percentual-gordura">
+                    {{ "%.1f"|format(percentual_gordura) }}%
+                </div>
 
-                % gordura =
-                1,20 × IMC +
-                0,23 × idade -
-                10,8 × sexo -
-                5,4
+                <div class="
+                    badge-gordura
+                    {% if classificacao_gordura == 'Essencial' %}
+                        gordura-essencial
+                    {% elif classificacao_gordura == 'Atlético' %}
+                        gordura-atletico
+                    {% elif classificacao_gordura == 'Fitness' %}
+                        gordura-fitness
+                    {% elif classificacao_gordura == 'Aceitável' %}
+                        gordura-aceitavel
+                    {% else %}
+                        gordura-obesidade
+                    {% endif %}
+                ">
+                    {{ classificacao_gordura }}
+                </div>
+
+            </section>
+
+            <section class="recomendacoes">
+
+                <h2>Recomendações gerais</h2>
+
+                {% for recomendacao in recomendacoes %}
+                    <p>✓ {{ recomendacao }}</p>
+                {% endfor %}
+
+            </section>
+
+        {% else %}
+
+            <div class="explicacao">
+                Para pessoas menores de 18 anos, o IMC precisa
+                ser interpretado considerando fatores como idade
+                e desenvolvimento. As classificações e estimativas
+                destinadas a adultos não são aplicáveis diretamente.
 
                 <br><br>
 
-                Sexo = 1 para homens
-                e 0 para mulheres.
-
+                Por isso, esta página não apresenta classificação
+                adulta, peso de referência ou percentual de gordura
+                para essa faixa etária.
             </div>
 
-            <p class="descricao-gordura">
+        {% endif %}
 
-                Estimativa baseada no IMC, idade e sexo.
-
-            </p>
-
-            <div class="percentual-gordura">
-
-                {{ "%.1f"|format(percentual_gordura) }}%
-
-            </div>
-
-            <div class="
-                badge-gordura
-
-                {% if classificacao_gordura == 'Essencial' %}
-                    gordura-essencial
-                {% elif classificacao_gordura == 'Atlético' %}
-                    gordura-atletico
-                {% elif classificacao_gordura == 'Fitness' %}
-                    gordura-fitness
-                {% elif classificacao_gordura == 'Aceitável' %}
-                    gordura-aceitavel
-                {% else %}
-                    gordura-obesidade
-                {% endif %}
-            ">
-
-                {{ classificacao_gordura }}
-
-            </div>
-
-        </section>
-
-        <!-- RECOMENDAÇÕES -->
-        <section class="recomendacoes">
-
-            <h2>
-                Recomendações
-            </h2>
-
-            {% for recomendacao in recomendacoes %}
-
-                <p>
-                    ✓ {{ recomendacao }}
-                </p>
-
-            {% endfor %}
-
-        </section>
-
-        <!-- CALCULAR NOVAMENTE -->
         <section class="novo-calculo">
 
-            <h2>
-                Calcular Novamente
-            </h2>
+            <h2>Calcular Novamente</h2>
 
-            <form method="POST" action="{{ url_for('calcular_imc') }}">
+            <form
+                method="POST"
+                action="{{ url_for('public.calcular_imc') }}"
+            >
 
-                <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                <input
+                    type="hidden"
+                    name="csrf_token"
+                    value="{{ csrf_token() }}"
+                >
 
-                <label for="peso-novo">
-                    Peso (kg)
-                </label>
+                <label for="peso-novo">Peso (kg)</label>
 
                 <input
                     type="number"
@@ -241,13 +221,12 @@ Calculadora de IMC - Saúde & Bem-Estar
                     name="peso"
                     step="0.1"
                     min="1"
+                    max="500"
                     value="{{ peso }}"
                     required
                 >
 
-                <label for="altura-nova">
-                    Altura (m)
-                </label>
+                <label for="altura-nova">Altura (m)</label>
 
                 <input
                     type="number"
@@ -255,13 +234,12 @@ Calculadora de IMC - Saúde & Bem-Estar
                     name="altura"
                     step="0.01"
                     min="0.5"
+                    max="3"
                     value="{{ altura }}"
                     required
                 >
 
-                <label for="sexo-novo">
-                    Sexo
-                </label>
+                <label for="sexo-novo">Sexo</label>
 
                 <select
                     id="sexo-novo"
@@ -271,33 +249,28 @@ Calculadora de IMC - Saúde & Bem-Estar
 
                     <option
                         value="masculino"
-                        {% if sexo == 'masculino' %}
-                            selected
-                        {% endif %}
+                        {% if sexo == 'masculino' %}selected{% endif %}
                     >
                         Masculino
                     </option>
 
                     <option
                         value="feminino"
-                        {% if sexo == 'feminino' %}
-                            selected
-                        {% endif %}
+                        {% if sexo == 'feminino' %}selected{% endif %}
                     >
                         Feminino
                     </option>
 
                 </select>
 
-                <label for="idade-nova">
-                    Idade
-                </label>
+                <label for="idade-nova">Idade</label>
 
                 <input
                     type="number"
                     id="idade-nova"
                     name="idade"
                     min="1"
+                    max="120"
                     value="{{ idade }}"
                     required
                 >
@@ -313,14 +286,12 @@ Calculadora de IMC - Saúde & Bem-Estar
     {% else %}
 
         <p class="sem-resultado">
-
             Informe seus dados na página inicial
             para calcular seu IMC.
-
         </p>
 
         <a
-            href="{{ url_for('inicio') }}"
+            href="{{ url_for('public.inicio') }}"
             class="botao-novo-calculo"
         >
             Voltar para o início
@@ -331,17 +302,15 @@ Calculadora de IMC - Saúde & Bem-Estar
 </section>
 
 <script>
-
     const marcador = document.querySelector(".marcador");
 
     if (marcador) {
+        const posicao = Number(marcador.dataset.posicao);
 
-        const posicao = marcador.dataset.posicao;
-
-        marcador.style.left = posicao + "%";
-
+        if (Number.isFinite(posicao)) {
+            marcador.style.left = Math.max(0, Math.min(100, posicao)) + "%";
+        }
     }
-
 </script>
 
 {% endblock %}
