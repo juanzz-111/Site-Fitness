@@ -22,7 +22,7 @@ MAX_CONTENT_LENGTH = 3 * 1024 * 1024
 ALLOWED_EXTENSIONS = {"png", "jpg", "jpeg", "webp"}
 
 # Imagem padrão do perfil
-DEFAULT_AVATAR = "img/default_avatar.png"
+DEFAULT_AVATAR = "images/default_avatar.png"
 
 # Credenciais do Firebase
 FIREBASE_CREDENTIALS_PATH = os.getenv(
