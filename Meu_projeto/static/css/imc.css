@@ -1,393 +1,680 @@
-.imc-resultado {
-    width: 90%;
-    max-width: 700px;
-    margin: 30px auto;
-    padding: 30px;
-    background: white;
-    border-radius: 10px;
-    text-align: center;
-    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.08);
-}
+/* ==========================================
+   CALCULADORA DE IMC
+   SAÚDE & BEM-ESTAR
+========================================== */
 
+.imc-resultado {
+    width: calc(100% - 40px);
+    max-width: 850px;
+    margin: 45px auto;
+    padding: 38px;
+    background: #ffffff;
+    border: 1px solid #dfe9ef;
+    border-radius: 20px;
+    text-align: center;
+    box-shadow: 0 12px 35px rgba(18, 59, 74, 0.08);
+    box-sizing: border-box;
+}
 
 /* ==========================================
    TÍTULO
 ========================================== */
 
 .titulo-imc {
-    font-size: 20px;
-    margin-bottom: 15px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    flex-wrap: wrap;
+    color: #123b4a;
+    font-size: 25px;
+    font-weight: 700;
+    line-height: 1.4;
+    margin: 0 0 25px;
 }
+
+/* AJUDA */
 
 .ajuda {
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    width: 18px;
-    height: 18px;
+    width: 24px;
+    height: 24px;
+    background: #e0f5f0;
+    color: #14796c;
+    border: 1px solid #bde6db;
     border-radius: 50%;
-    font-size: 12px;
+    font-size: 13px;
+    font-weight: 700;
     cursor: help;
+    flex-shrink: 0;
 }
-
 
 /* ==========================================
    EXPLICAÇÃO
 ========================================== */
 
 .explicacao {
-    max-width: 520px;
-    margin: 0 auto 20px;
-    padding: 12px;
-    border-radius: 6px;
-    font-size: 12px;
+    max-width: 650px;
+    margin: 0 auto 25px;
+    padding: 18px 22px;
+    background: #edf5f8;
+    border: 1px solid #d8e8ef;
+    border-radius: 12px;
+    color: #456271;
+    font-size: 14px;
+    line-height: 1.8;
 }
 
-
 /* ==========================================
-   DADOS
+   DADOS INFORMADOS
 ========================================== */
 
 .dados {
-    font-size: 13px;
-    margin: 20px 0;
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 10px 18px;
+    font-size: 14px;
+    line-height: 1.8;
+    color: #718493;
+    margin: 25px 0;
+    padding: 18px;
+    background: #f5f8fa;
+    border: 1px solid #e2ebf0;
+    border-radius: 12px;
 }
 
+.dados strong {
+    color: #123b4a;
+    font-weight: 700;
+}
 
 /* ==========================================
-   IMC
+   VALOR IMC
 ========================================== */
 
 .valor-imc {
-    font-size: 42px;
-    font-weight: bold;
-    margin: 10px 0;
+    color: #123b4a;
+    font-size: 54px;
+    font-weight: 800;
+    letter-spacing: -1px;
+    margin: 25px 0 15px;
 }
 
-
 /* ==========================================
-   BADGE DO IMC
+   CLASSIFICAÇÃO
 ========================================== */
 
 .badge {
     display: inline-block;
-    padding: 6px 15px;
-    border-radius: 20px;
-    font-size: 13px;
-    font-weight: bold;
+    padding: 9px 20px;
+    border-radius: 30px;
+    font-size: 14px;
+    font-weight: 700;
+    border: 1px solid transparent;
 }
 
 .badge-magreza {
-    background: #dbeafe;
+    background: #e0edf8;
+    color: #315f87;
+    border-color: #c6dced;
 }
 
 .badge-normal {
-    background: #bbf7d0;
+    background: #d9f3eb;
+    color: #14796c;
+    border-color: #bde6db;
 }
 
 .badge-sobrepeso {
-    background: #fef08a;
+    background: #fff2d6;
+    color: #936b1c;
+    border-color: #f1dfb4;
 }
 
 .badge-obesidade {
-    background: #fecaca;
+    background: #fde8e7;
+    color: #a33b3b;
+    border-color: #f3cecb;
 }
 
-
 /* ==========================================
-   PESO IDEAL
+   PESO DE REFERÊNCIA
 ========================================== */
 
 .peso-ideal {
-    margin: 25px 0;
+    margin: 30px 0;
+    padding: 22px;
+    background: #f5f8fa;
+    border: 1px solid #e2ebf0;
+    border-radius: 12px;
 }
 
 .peso-ideal p {
-    margin: 0 0 5px;
+    margin: 0 0 10px;
+    color: #718493;
     font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.5px;
 }
 
 .peso-ideal strong {
-    font-size: 18px;
+    color: #123b4a;
+    font-size: 24px;
+    font-weight: 700;
 }
 
-
 /* ==========================================
-   RÉGUA
+   RÉGUA VISUAL
 ========================================== */
 
 .regua-container {
-    width: 90%;
-    margin: 30px auto;
+    width: 100%;
+    max-width: 650px;
+    margin: 35px auto;
+    padding: 0 5px;
+    box-sizing: border-box;
 }
 
 .regua {
     position: relative;
     display: flex;
-    height: 8px;
-    border-radius: 5px;
+    height: 12px;
+    border-radius: 20px;
+    overflow: visible;
+    background: #e5edf2;
 }
 
 .faixa {
     flex: 1;
 }
 
+.faixa:first-child {
+    border-radius: 20px 0 0 20px;
+}
+
+.faixa:last-child {
+    border-radius: 0 20px 20px 0;
+}
+
 .faixa-magreza {
-    background: #22c55e;
+    background: #5b9bc8;
 }
 
 .faixa-normal {
-    background: #86efac;
+    background: #16a895;
 }
 
 .faixa-sobrepeso {
-    background: #facc15;
+    background: #e8bd51;
 }
 
 .faixa-obesidade {
-    background: #ef4444;
+    background: #df7777;
 }
+
+/* MARCADOR */
 
 .marcador {
     position: absolute;
     top: 50%;
-    width: 12px;
-    height: 12px;
-    background: white;
-    border: 2px solid #555;
+    width: 20px;
+    height: 20px;
+    background: #ffffff;
+    border: 4px solid #123b4a;
     border-radius: 50%;
     transform: translate(-50%, -50%);
+    box-shadow: 0 2px 8px rgba(18, 59, 74, 0.2);
+    box-sizing: border-box;
+    z-index: 2;
 }
+
+/* LEGENDAS */
 
 .legendas {
     display: flex;
     justify-content: space-between;
-    margin-top: 8px;
-    font-size: 10px;
+    gap: 8px;
+    margin-top: 14px;
+    color: #718493;
+    font-size: 11px;
+    font-weight: 600;
 }
-
 
 /* ==========================================
    GORDURA CORPORAL
 ========================================== */
 
 .gordura {
-    margin-top: 40px;
-    padding-top: 25px;
-    border-top: 1px solid #ddd;
+    margin-top: 45px;
+    padding-top: 35px;
+    border-top: 1px solid #e2ebf0;
 }
 
 .gordura h2 {
-    font-size: 18px;
-    margin-bottom: 15px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    color: #123b4a;
+    font-size: 20px;
+    font-weight: 700;
+    line-height: 1.5;
+    margin: 0 0 20px;
 }
 
 .explicacao-gordura {
-    max-width: 550px;
+    max-width: 650px;
     margin: 0 auto;
-    padding: 12px;
-    border-radius: 6px;
-    font-size: 12px;
+    padding: 18px 22px;
+    background: #edf5f8;
+    border: 1px solid #d8e8ef;
+    border-radius: 12px;
+    color: #456271;
+    font-size: 14px;
+    line-height: 1.8;
 }
 
 .descricao-gordura {
-    margin-top: 20px;
-    font-size: 13px;
+    margin-top: 25px;
+    color: #718493;
+    font-size: 14px;
+    line-height: 1.7;
 }
 
 .percentual-gordura {
-    margin: 15px 0 10px;
-    font-size: 38px;
-    font-weight: bold;
+    color: #123b4a;
+    margin: 20px 0 15px;
+    font-size: 48px;
+    font-weight: 800;
 }
+
+/* CLASSIFICAÇÃO DE GORDURA */
 
 .badge-gordura {
     display: inline-block;
-    padding: 6px 16px;
-    border-radius: 20px;
-    font-size: 13px;
-    font-weight: bold;
+    padding: 9px 20px;
+    border-radius: 30px;
+    font-size: 14px;
+    font-weight: 700;
+    border: 1px solid transparent;
 }
 
 .gordura-essencial {
-    background: #dbeafe;
+    background: #e0edf8;
+    color: #315f87;
+    border-color: #c6dced;
 }
 
 .gordura-atletico {
-    background: #bfdbfe;
+    background: #e3effa;
+    color: #315f87;
+    border-color: #c6dced;
 }
 
 .gordura-fitness {
-    background: #bbf7d0;
+    background: #d9f3eb;
+    color: #14796c;
+    border-color: #bde6db;
 }
 
 .gordura-aceitavel {
-    background: #fef08a;
+    background: #fff2d6;
+    color: #936b1c;
+    border-color: #f1dfb4;
 }
 
 .gordura-obesidade {
-    background: #fecaca;
+    background: #fde8e7;
+    color: #a33b3b;
+    border-color: #f3cecb;
 }
-
 
 /* ==========================================
    RECOMENDAÇÕES
 ========================================== */
 
 .recomendacoes {
-    margin-top: 30px;
-    padding: 20px;
+    margin-top: 35px;
+    padding: 25px;
     text-align: left;
-    background: #fff;
-    border-radius: 8px;
-    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+    background: #f5f8fa;
+    border: 1px solid #e2ebf0;
+    border-radius: 14px;
 }
 
 .recomendacoes h2 {
-    margin-bottom: 15px;
-    font-size: 18px;
+    margin: 0 0 20px;
+    color: #123b4a;
+    font-size: 20px;
+    font-weight: 700;
 }
 
 .recomendacoes p {
-    padding: 8px 0;
+    padding: 13px 0;
     margin: 0;
-    border-bottom: 1px solid #eee;
-    font-size: 13px;
+    color: #456271;
+    border-bottom: 1px solid #e1eaf0;
+    font-size: 14px;
+    line-height: 1.7;
 }
 
 .recomendacoes p:last-child {
     border-bottom: none;
 }
 
-
 /* ==========================================
    CALCULAR NOVAMENTE
 ========================================== */
 
 .novo-calculo {
-    margin-top: 30px;
-    padding: 20px;
+    margin-top: 35px;
+    padding: 28px;
     text-align: left;
-    background: #fff;
-    border-radius: 8px;
-    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+    background: #f5f8fa;
+    border: 1px solid #e2ebf0;
+    border-radius: 14px;
 }
 
 .novo-calculo h2 {
-    margin-bottom: 20px;
-    font-size: 18px;
+    margin: 0 0 22px;
+    color: #123b4a;
+    font-size: 21px;
+    font-weight: 700;
 }
 
 .novo-calculo form {
     display: flex;
     flex-direction: column;
+    gap: 8px;
 }
 
 .novo-calculo label {
-    margin-top: 10px;
-    margin-bottom: 5px;
+    margin-top: 12px;
+    margin-bottom: 4px;
+    color: #345363;
     font-size: 13px;
-    font-weight: bold;
+    font-weight: 700;
 }
 
 .novo-calculo input,
 .novo-calculo select {
-    padding: 9px;
-    border: 1px solid #ccc;
-    border-radius: 5px;
+    width: 100%;
+    padding: 13px 15px;
+    background: #ffffff;
+    color: #123b4a;
+    border: 1px solid #d6e2e9;
+    border-radius: 9px;
     font-size: 14px;
+    outline: none;
+    box-sizing: border-box;
+    transition: border-color 0.2s ease,
+                box-shadow 0.2s ease;
 }
+
+.novo-calculo input:focus,
+.novo-calculo select:focus {
+    border-color: #16a895;
+    box-shadow: 0 0 0 3px rgba(22, 168, 149, 0.12);
+}
+
+/* BOTÃO RECALCULAR */
 
 .novo-calculo button {
-    width: fit-content;
-    margin-top: 15px;
-    padding: 10px 18px;
-    border: none;
-    border-radius: 5px;
+    width: 100%;
+    margin-top: 20px;
+    padding: 14px 20px;
+    background: linear-gradient(135deg, #14796c, #16a895);
+    color: #ffffff;
+    border: 1px solid #14796c;
+    border-radius: 10px;
+    font-size: 14px;
+    font-weight: 700;
     cursor: pointer;
+    transition: background 0.25s ease,
+                transform 0.25s ease,
+                box-shadow 0.25s ease;
 }
 
+.novo-calculo button:hover {
+    background: linear-gradient(135deg, #105f56, #128d7d);
+    transform: translateY(-2px);
+    box-shadow: 0 6px 15px rgba(20, 121, 108, 0.2);
+}
 
 /* ==========================================
-   BOTÕES
+   MENSAGEM SEM RESULTADO
+========================================== */
+
+.sem-resultado {
+    text-align: center;
+    color: #456271;
+    font-size: 15px;
+    line-height: 1.8;
+    background: #edf5f8;
+    border: 1px solid #d8e8ef;
+    border-radius: 12px;
+    padding: 25px;
+    margin: 30px 0 25px;
+}
+
+/* ==========================================
+   BOTÃO VOLTAR AO INÍCIO
 ========================================== */
 
 .botao-novo-calculo {
     display: inline-block;
-    margin-top: 15px;
-    padding: 10px 18px;
-    border-radius: 5px;
-    text-decoration: none;
-}
-
-
-/* =================================
-   MENSAGEM SEM RESULTADO DE IMC
-================================= */
-
-.sem-resultado {
-    text-align: center;
-    color: #65746a;
-    font-size: 16px;
-    line-height: 1.7;
-
-    background: #f3f8f4;
-    border: 1px solid #e0eee3;
-    border-radius: 10px;
-
-    padding: 22px 20px;
-    margin: 30px 0 25px;
-}
-
-/* =================================
-   BOTÃO VOLTAR AO INÍCIO
-================================= */
-
-.botao-novo-calculo {
-    display: block;
     width: fit-content;
-
     margin: 25px auto 0;
-    padding: 13px 28px;
-
-    background: #2e8038;
+    padding: 14px 28px;
+    background: linear-gradient(135deg, #14796c, #16a895);
     color: #ffffff;
-
     text-decoration: none;
     text-align: center;
-
     font-size: 14px;
-    font-weight: 600;
-
-    border-radius: 8px;
-    border: 1px solid #2e8038;
-
-    transition: all 0.3s ease;
+    font-weight: 700;
+    border-radius: 10px;
+    border: 1px solid #14796c;
+    transition: background 0.25s ease,
+                transform 0.25s ease,
+                box-shadow 0.25s ease;
 }
-
-/* EFEITO AO PASSAR O MOUSE */
 
 .botao-novo-calculo:hover {
-    background: #24672e;
-    border-color: #24672e;
-
+    background: linear-gradient(135deg, #105f56, #128d7d);
+    border-color: #105f56;
     transform: translateY(-2px);
-
-    box-shadow: 0 5px 12px rgba(46, 128, 56, 0.2);
+    box-shadow: 0 6px 15px rgba(20, 121, 108, 0.2);
 }
 
-/* RESPONSIVIDADE */
+/* ==========================================
+   ACESSIBILIDADE
+========================================== */
 
-@media (max-width: 600px) {
+.imc-resultado button:focus-visible,
+.imc-resultado a:focus-visible,
+.imc-resultado input:focus-visible,
+.imc-resultado select:focus-visible {
+    outline: 3px solid #65cbb9;
+    outline-offset: 3px;
+}
+
+/* ==========================================
+   RESPONSIVIDADE
+========================================== */
+
+@media (max-width: 700px) {
+
+    .imc-resultado {
+        width: calc(100% - 30px);
+        margin: 25px auto;
+        padding: 25px 20px;
+        border-radius: 16px;
+    }
+
+    .titulo-imc {
+        font-size: 21px;
+    }
+
+    .valor-imc {
+        font-size: 46px;
+    }
+
+    .dados {
+        flex-direction: column;
+        align-items: center;
+        gap: 8px;
+        font-size: 13px;
+    }
+
+    .legendas {
+        font-size: 9px;
+        gap: 4px;
+    }
+
+    .gordura h2 {
+        font-size: 18px;
+    }
+
+    .percentual-gordura {
+        font-size: 42px;
+    }
+
+    .recomendacoes,
+    .novo-calculo {
+        padding: 20px;
+    }
+
+    .explicacao,
+    .explicacao-gordura {
+        padding: 16px;
+        font-size: 13px;
+    }
 
     .sem-resultado {
         font-size: 14px;
-        padding: 18px 15px;
+        padding: 20px 16px;
     }
 
     .botao-novo-calculo {
         width: 100%;
         box-sizing: border-box;
     }
+}
 
+@media (max-width: 380px) {
+
+    .imc-resultado {
+        padding: 22px 15px;
+    }
+
+    .titulo-imc {
+        font-size: 19px;
+    }
+
+    .valor-imc {
+        font-size: 40px;
+    }
+
+    .legendas {
+        font-size: 8px;
+    }
+}
+
+/* ==========================================
+   REDUÇÃO DE MOVIMENTO
+========================================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+    }
+}
+/* ==========================================
+   RÉGUA VISUAL DO IMC - RESTAURADA
+========================================== */
+
+.regua-container {
+    width: 90%;
+    max-width: 550px;
+    margin: 35px auto;
+}
+
+.regua {
+    position: relative;
+    display: flex;
+    height: 12px;
+    border-radius: 10px;
+    overflow: visible;
+    box-shadow: 0 2px 5px rgba(18, 59, 74, 0.12);
+}
+
+.faixa {
+    flex: 1;
+}
+
+.faixa:first-child {
+    border-radius: 10px 0 0 10px;
+}
+
+.faixa:last-child {
+    border-radius: 0 10px 10px 0;
+}
+
+.faixa-magreza {
+    background: #5b9bd5;
+}
+
+.faixa-normal {
+    background: #16b8a6;
+}
+
+.faixa-sobrepeso {
+    background: #e8b84b;
+}
+
+.faixa-obesidade {
+    background: #df6b72;
+}
+
+.marcador {
+    position: absolute;
+    top: 50%;
+    width: 18px;
+    height: 18px;
+    background: #ffffff;
+    border: 3px solid #123b4a;
+    border-radius: 50%;
+    transform: translate(-50%, -50%);
+    box-shadow: 0 2px 6px rgba(18, 59, 74, 0.3);
+    z-index: 2;
+    transition: left 0.4s ease;
+}
+
+.legendas {
+    display: flex;
+    justify-content: space-between;
+    gap: 5px;
+    margin-top: 12px;
+    font-size: 11px;
+    color: #526875;
+    font-weight: 600;
+}
+
+@media (max-width: 600px) {
+    .regua-container {
+        width: 95%;
+    }
+
+    .legendas {
+        font-size: 9px;
+    }
 }

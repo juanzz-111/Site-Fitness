@@ -1,97 +1,228 @@
 
-/* ==========================================
-   PÁGINA INICIAL - SAÚDE & BEM-ESTAR
-========================================== */
+/* =====================================================
+   PÁGINA INICIAL - PORTAL SAÚDE & BEM-ESTAR
+   Design moderno e profissional
+===================================================== */
 
-/* BANNER PRINCIPAL */
+:root {
+    --home-primary: #123b4a;
+    --home-secondary: #1c6072;
+    --home-accent: #16b8a6;
+    --home-accent-dark: #109487;
+
+    --home-bg: #f0f5f8;
+    --home-card: #ffffff;
+
+    --home-text: #263746;
+    --home-muted: #718391;
+
+    --home-border: #dfe9ef;
+
+    --home-shadow:
+        0 12px 35px rgba(18, 59, 74, 0.09);
+}
+
+/* =====================================================
+   FUNDO E ORGANIZAÇÃO GERAL
+===================================================== */
+
+.banner,
+.calculadoras,
+.dashboard-link {
+    box-sizing: border-box;
+}
+
+/* =====================================================
+   BANNER PRINCIPAL
+===================================================== */
 
 .banner {
-    width: calc(100% - 40px);
-    max-width: 1300px;
-    margin: 32px auto 36px;
-    padding: 65px 25px;
-    background: #1B5E20;
-    color: #FFFFFF;
-    text-align: center;
-    border-radius: 14px;
+    position: relative;
+    overflow: hidden;
+
+    width: calc(100% - 48px);
+    max-width: 1250px;
+
+    margin: 38px auto 42px;
+
+    padding: 75px 45px;
+
+    background:
+        radial-gradient(
+            circle at 85% 20%,
+            rgba(22, 184, 166, 0.25),
+            transparent 30%
+        ),
+        linear-gradient(
+            125deg,
+            #123b4a,
+            #1c6072
+        );
+
+    color: #ffffff;
+
+    text-align: left;
+
+    border-radius: 25px;
+
+    box-shadow:
+        0 18px 40px rgba(18, 59, 74, 0.18);
+}
+
+.banner::after {
+    content: "";
+
+    position: absolute;
+
+    width: 270px;
+    height: 270px;
+
+    right: -75px;
+    bottom: -135px;
+
+    border: 40px solid rgba(255, 255, 255, 0.07);
+
+    border-radius: 50%;
+
+    pointer-events: none;
 }
 
 .banner h1 {
-    font-size: 34px;
-    margin: 0 0 18px;
-    font-weight: bold;
+    position: relative;
+    z-index: 1;
+
+    max-width: 800px;
+
+    font-size: clamp(30px, 4vw, 44px);
+    line-height: 1.2;
+
+    letter-spacing: -1px;
+
+    margin: 0 0 22px;
+
+    color: #ffffff;
+
+    font-weight: 800;
 }
 
 .banner p {
-    font-size: 18px;
-    line-height: 1.6;
+    position: relative;
+    z-index: 1;
+
+    max-width: 650px;
+
+    font-size: 17px;
+    line-height: 1.8;
+
     margin: 0;
+
+    color: #d9eaf0;
 }
 
-/* ÁREA DAS CALCULADORAS */
+/* =====================================================
+   ÁREA DA CALCULADORA
+===================================================== */
 
 .calculadoras {
-    width: calc(100% - 40px);
-    max-width: 1100px;
-    margin: 36px auto;
-    display: flex;
-    justify-content: center;
-    align-items: stretch;
+    width: calc(100% - 48px);
+    max-width: 1250px;
+
+    margin: 0 auto 42px;
+
+    display: grid;
+
+    grid-template-columns: minmax(0, 1fr);
+
+    justify-items: center;
+
     gap: 28px;
 }
 
-/* CARTÕES */
+/* =====================================================
+   CARTÃO DA CALCULADORA
+===================================================== */
 
 .card {
-    flex: 1;
-    min-width: 0;
-    max-width: 550px;
-    padding: 32px 30px;
-    background: #FFFFFF;
-    border-radius: 15px;
-    box-shadow: 0 4px 14px rgba(27, 94, 32, 0.13);
-    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    position: relative;
+
+    width: 100%;
+    max-width: 650px;
+
+    box-sizing: border-box;
+
+    padding: 38px 42px;
+
+    background: var(--home-card);
+
+    border: 1px solid var(--home-border);
+
+    border-radius: 23px;
+
+    box-shadow: var(--home-shadow);
+
+    transition:
+        transform 0.25s ease,
+        box-shadow 0.25s ease,
+        border-color 0.25s ease;
 }
 
 .card:hover {
     transform: translateY(-4px);
-    box-shadow: 0 8px 22px rgba(27, 94, 32, 0.18);
+
+    border-color: #c7e5e3;
+
+    box-shadow:
+        0 18px 42px rgba(18, 59, 74, 0.13);
 }
 
-/* TÍTULOS */
+/* =====================================================
+   TÍTULO E DESCRIÇÃO
+===================================================== */
 
 .card h2 {
-    color: #1B5E20;
-    text-align: center;
-    font-size: 27px;
-    margin: 15px 0 24px;
-}
+    color: var(--home-primary);
 
-/* DESCRIÇÕES */
+    text-align: left;
+
+    font-size: 27px;
+    font-weight: 800;
+
+    letter-spacing: -0.5px;
+
+    margin: 0 0 12px;
+}
 
 .card p {
-    color: #2E7D32;
-    text-align: center;
-    font-size: 17px;
-    line-height: 1.6;
-    margin-bottom: 25px;
+    color: var(--home-muted);
+
+    text-align: left;
+
+    font-size: 15px;
+    line-height: 1.7;
+
+    margin: 0 0 28px;
 }
 
-/* FORMULÁRIOS */
+/* =====================================================
+   FORMULÁRIO
+===================================================== */
 
 .card form {
     display: flex;
     flex-direction: column;
-    gap: 10px;
+
+    gap: 11px;
 }
 
 /* RÓTULOS */
 
 .card label {
-    color: #1B5E20;
-    font-weight: bold;
-    font-size: 16px;
-    margin-top: 5px;
+    color: var(--home-primary);
+
+    font-size: 14px;
+    font-weight: 700;
+
+    margin-top: 10px;
 }
 
 /* CAMPOS */
@@ -99,113 +230,201 @@
 .card input,
 .card select {
     width: 100%;
+
+    box-sizing: border-box;
+
     padding: 14px 16px;
-    border: 1px solid #B8CDBB;
-    border-radius: 9px;
-    background: #F0F5F3;
-    color: #1B5E20;
-    font-size: 16px;
-    transition: border 0.2s ease, box-shadow 0.2s ease;
+
+    border: 1px solid #d5e1e8;
+
+    border-radius: 12px;
+
+    background: #f7fafc;
+
+    color: var(--home-text);
+
+    font-family: inherit;
+    font-size: 15px;
+
+    transition:
+        border-color 0.2s ease,
+        background-color 0.2s ease,
+        box-shadow 0.2s ease;
+}
+
+.card input:hover,
+.card select:hover {
+    border-color: #a8c8d3;
 }
 
 .card input:focus,
 .card select:focus {
     outline: none;
-    border: 2px solid #2E7D32;
-    box-shadow: 0 0 0 3px rgba(46, 125, 50, 0.10);
+
+    border-color: var(--home-accent);
+
+    background: #ffffff;
+
+    box-shadow:
+        0 0 0 4px rgba(22, 184, 166, 0.12);
 }
 
-/* BOTÕES */
+/* =====================================================
+   BOTÃO DA CALCULADORA
+===================================================== */
 
 .card button {
     width: 100%;
-    margin-top: 18px;
-    padding: 14px;
-    background: #2E7D32;
-    color: #FFFFFF;
+
+    margin-top: 22px;
+
+    padding: 16px 20px;
+
+    background:
+        linear-gradient(
+            135deg,
+            var(--home-secondary),
+            var(--home-primary)
+        );
+
+    color: #ffffff !important;
+
     border: none;
-    border-radius: 9px;
-    font-size: 16px;
-    font-weight: bold;
+    border-radius: 12px;
+
+    font-family: inherit;
+    font-size: 15px;
+    font-weight: 750;
+
     cursor: pointer;
-    transition: background 0.3s ease, transform 0.2s ease;
+
+    box-shadow:
+        0 6px 16px rgba(18, 59, 74, 0.16);
+
+    transition:
+        background 0.25s ease,
+        transform 0.2s ease,
+        box-shadow 0.25s ease;
 }
 
 .card button:hover {
-    background: #1B5E20;
+    background:
+        linear-gradient(
+            135deg,
+            var(--home-accent-dark),
+            var(--home-secondary)
+        );
+
+    color: #ffffff !important;
+
     transform: translateY(-2px);
+
+    box-shadow:
+        0 10px 22px rgba(22, 184, 166, 0.23);
 }
 
-/* TABLETS E CELULARES */
-
-@media (max-width: 768px) {
-    .banner {
-        margin: 22px auto;
-        padding: 45px 20px;
-    }
-
-    .banner h1 {
-        font-size: 26px;
-    }
-
-    .banner p {
-        font-size: 16px;
-    }
-
-    .calculadoras {
-        flex-direction: column;
-        align-items: center;
-        gap: 22px;
-    }
-
-    .card {
-        width: 100%;
-        max-width: 550px;
-        padding: 25px 22px;
-    }
-
-    .card h2 {
-        font-size: 23px;
-    }
+.card button:active {
+    transform: translateY(0);
 }
 
-@media (max-width: 480px) {
-    .banner {
-        width: calc(100% - 24px);
-        padding: 35px 16px;
-    }
-
-    .banner h1 {
-        font-size: 23px;
-    }
-
-    .calculadoras {
-        width: calc(100% - 24px);
-    }
-
-    .card {
-        padding: 22px 17px;
-    }
+.card button:focus-visible {
+    outline: 3px solid rgba(22, 184, 166, 0.35);
+    outline-offset: 3px;
 }
 
-/* Botão de acesso ao Dashboard */
+/* =====================================================
+   ACESSO AO DASHBOARD
+===================================================== */
+
+.dashboard-link {
+    width: calc(100% - 48px);
+    max-width: 1250px;
+
+    margin: 0 auto 65px;
+
+    display: flex;
+    justify-content: center;
+}
+
 .btn-dashboard {
-    display: inline-block;
-    background-color: #245d35;
-    color: #ffffff;
-    padding: 12px 24px;
-    border-radius: 8px;
-    text-decoration: none;
+    display: inline-flex;
+
+    align-items: center;
+    justify-content: center;
+
+    padding: 16px 32px;
+
+    background: linear-gradient(
+        135deg,
+        #176477,
+        #123b4a
+    );
+
+    color: #ffffff !important;
+
+    border: 1px solid #176477;
+    border-radius: 13px;
+
+    text-decoration: none !important;
+
+    font-family: inherit;
     font-size: 15px;
-    font-weight: 600;
-    border: 2px solid #245d35;
-    transition: all 0.3s ease;
-    margin-top: 15px;
+    font-weight: 750;
+
+    box-shadow:
+        0 7px 18px rgba(18, 59, 74, 0.20);
+
+    transition:
+        background 0.25s ease,
+        border-color 0.25s ease,
+        transform 0.2s ease,
+        box-shadow 0.25s ease;
 }
 
 .btn-dashboard:hover {
-    background-color: #ffffff;
-    color: #245d35;
+    background: linear-gradient(
+        135deg,
+        #1c7280,
+        #176477
+    );
+
+    color: #ffffff !important;
+
+    border-color: #1c7280;
+
     transform: translateY(-2px);
-    box-shadow: 0 4px 10px rgba(36, 93, 53, 0.15);
+
+    box-shadow:
+        0 10px 24px rgba(18, 59, 74, 0.25);
+}
+
+.btn-dashboard:active {
+    transform: translateY(0);
+
+    box-shadow:
+        0 4px 12px rgba(18, 59, 74, 0.18);
+}
+
+.btn-dashboard:focus-visible {
+    outline: 3px solid rgba(22, 184, 166, 0.45);
+    outline-offset: 4px;
+}
+
+/* =====================================================
+   ACESSIBILIDADE
+===================================================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .banner *,
+    .card *,
+    .btn-dashboard {
+        transition: none !important;
+        animation: none !important;
+    }
+
+    .card:hover,
+    .btn-dashboard:hover {
+        transform: none;
+    }
 }

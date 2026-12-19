@@ -1,113 +1,150 @@
-
 /* ======================================
    MODAL DE REDEFINIÇÃO DE SENHA
+   SAÚDE & BEM-ESTAR
 ====================================== */
 
 .modal-senha {
     display: none;
     position: fixed;
     inset: 0;
-    background: rgba(0, 0, 0, 0.60);
+    background: rgba(10, 35, 45, 0.68);
 
     justify-content: center;
     align-items: center;
 
     z-index: 9999;
     padding: 15px;
+    backdrop-filter: blur(4px);
 }
 
-
-/* JANELA DO MODAL */
+/* ======================================
+   JANELA DO MODAL
+====================================== */
 
 .modal-conteudo {
     position: relative;
-
-    background: white;
+    background: #ffffff;
 
     width: 100%;
-    max-width: 400px;
+    max-width: 420px;
 
-    padding: 30px;
+    padding: 32px;
+    border: 1px solid #e1ebef;
+    border-radius: 16px;
 
-    border-radius: 14px;
+    box-shadow: 0 15px 45px rgba(18, 59, 74, 0.22);
 
-    box-shadow: 0 10px 35px rgba(0, 0, 0, 0.20);
+    box-sizing: border-box;
+    animation: aparecerModal 0.25s ease;
 }
 
+@keyframes aparecerModal {
+    from {
+        opacity: 0;
+        transform: translateY(12px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* ======================================
+   TÍTULOS E TEXTOS
+====================================== */
 
 .modal-conteudo h2 {
-    margin-bottom: 8px;
+    margin: 0 0 10px;
     font-size: 23px;
-    color: #263b35;
+    color: #123b4a;
+    font-weight: 700;
 }
 
-
 .modal-conteudo p {
-    color: #666;
+    color: #657781;
+    font-size: 14px;
+    line-height: 1.6;
     margin-bottom: 22px;
 }
 
-
-/* BOTÃO FECHAR */
+/* ======================================
+   BOTÃO FECHAR
+====================================== */
 
 .fechar-modal {
     position: absolute;
-
     top: 10px;
     right: 15px;
 
+    width: 35px;
+    height: 35px;
+
     border: none;
+    border-radius: 7px;
     background: transparent;
 
-    font-size: 28px;
-    color: #555;
+    font-size: 27px;
+    color: #71848d;
 
     cursor: pointer;
+    transition: 0.2s ease;
 }
 
+.fechar-modal:hover {
+    background: #edf4f6;
+    color: #123b4a;
+}
 
-/* LABELS */
+/* ======================================
+   LABELS
+====================================== */
 
 .modal-conteudo label {
     display: block;
+    margin: 16px 0 8px;
 
-    margin: 15px 0 7px;
-
+    font-size: 14px;
     font-weight: 600;
-    color: #333;
+    color: #304b57;
 }
 
-
-/* CAMPOS DE SENHA */
+/* ======================================
+   CAMPOS DE SENHA
+====================================== */
 
 .campo-senha {
     display: flex;
     align-items: center;
 
-    border: 1px solid #ccc;
+    border: 1px solid #d5e1e7;
     border-radius: 8px;
 
     overflow: hidden;
+    transition: 0.25s ease;
 }
-
 
 .campo-senha:focus-within {
-    border-color: #287a65;
+    border-color: #16b8a6;
+    box-shadow: 0 0 0 3px rgba(22, 184, 166, 0.12);
 }
-
 
 .campo-senha input {
     flex: 1;
     min-width: 0;
 
     padding: 12px;
-
     border: none;
     outline: none;
 
     font-size: 14px;
+    color: #263b45;
+    background: #ffffff;
 }
 
+/* ======================================
+   VISUALIZAR SENHA
+====================================== */
 
 .btn-visualizar {
     padding: 11px;
@@ -115,83 +152,96 @@
     border: none;
     background: transparent;
 
-    color: #287a65;
+    color: #1c6072;
     font-weight: 600;
 
     cursor: pointer;
+    transition: 0.2s ease;
 }
-
 
 .btn-visualizar:hover {
-    color: #174f41;
+    color: #16a99c;
 }
 
-
-/* AVISO */
+/* ======================================
+   AVISO
+====================================== */
 
 .modal-conteudo small {
     display: block;
+    color: #758892;
 
-    color: #777;
+    margin-top: 13px;
 
-    margin-top: 12px;
-
-    line-height: 1.5;
+    font-size: 12px;
+    line-height: 1.6;
 }
 
-
-/* BOTÃO SALVAR */
+/* ======================================
+   BOTÃO SALVAR SENHA
+====================================== */
 
 .btn-salvar-senha {
     width: 100%;
 
-    margin-top: 22px;
+    margin-top: 24px;
     padding: 13px;
 
     border: none;
     border-radius: 8px;
 
-    background: #287a65;
-    color: white;
+    background: linear-gradient(135deg, #123b4a, #1c6072);
+    color: #ffffff;
 
-    font-weight: bold;
+    font-weight: 700;
     font-size: 14px;
 
     cursor: pointer;
+    transition: 0.25s ease;
 }
-
 
 .btn-salvar-senha:hover {
-    background: #1e5f50;
+    background: linear-gradient(135deg, #1c6072, #168b8c);
+    transform: translateY(-2px);
+    box-shadow: 0 5px 12px rgba(18, 59, 74, 0.18);
 }
 
-
-/* BOTÃO REDEFINIR NA TABELA */
+/* ======================================
+   BOTÃO REDEFINIR NA TABELA
+====================================== */
 
 .btn-redefinir-senha {
-    padding: 8px 12px;
+    padding: 9px 13px;
 
     border: none;
-    border-radius: 6px;
+    border-radius: 7px;
 
-    background: #287a65;
-    color: white;
+    background: #e2f3f2;
+    color: #145c65;
+
+    font-size: 13px;
+    font-weight: 600;
 
     cursor: pointer;
+    transition: 0.2s ease;
 }
-
 
 .btn-redefinir-senha:hover {
-    background: #1e5f50;
+    background: #c9eae6;
+    color: #123b4a;
 }
 
-
-/* RESPONSIVIDADE */
+/* ======================================
+   RESPONSIVIDADE
+====================================== */
 
 @media (max-width: 480px) {
-
     .modal-conteudo {
-        padding: 24px 20px;
+        padding: 27px 21px;
+        border-radius: 13px;
     }
 
+    .modal-conteudo h2 {
+        font-size: 21px;
+    }
 }

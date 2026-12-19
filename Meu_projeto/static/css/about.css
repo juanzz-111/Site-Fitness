@@ -1,140 +1,717 @@
-/*sobre*/
+/* =====================================================
+   PÁGINA SOBRE - PORTAL SAÚDE & BEM-ESTAR
+   Design moderno e consistente
+===================================================== */
 
-/* Página Sobre */
+:root {
+    --about-primary: #123b4a;
+    --about-secondary: #1c6072;
+    --about-accent: #16b8a6;
+    --about-accent-dark: #109487;
+
+    --about-bg: #f0f5f8;
+    --about-card: #ffffff;
+
+    --about-text: #263746;
+    --about-muted: #718391;
+
+    --about-border: #dfe9ef;
+
+    --about-shadow:
+        0 10px 30px rgba(18, 59, 74, 0.07);
+
+    --about-shadow-hover:
+        0 16px 38px rgba(18, 59, 74, 0.12);
+}
+
+/* =====================================================
+   FUNDO E CONTAINER
+===================================================== */
+
+body {
+    background: var(--about-bg);
+}
+
 .sobre-container {
-    max-width: 1000px;
-    margin: 25px auto;
-    padding: 15px;
+    width: min(92%, 1150px);
+
+    margin: 40px auto 70px;
+
     display: flex;
     flex-direction: column;
-    gap: 18px;
+
+    gap: 28px;
+
+    color: var(--about-text);
 }
 
-/* Cartões */
+/* =====================================================
+   CARTÕES GERAIS
+===================================================== */
+
 .sobre-card {
-    background-color: #ffffff;
-    padding: 20px;
-    border-radius: 10px;
-    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+    position: relative;
+
+    box-sizing: border-box;
+
+    background: var(--about-card);
+
+    padding: 38px 42px;
+
+    border: 1px solid var(--about-border);
+    border-radius: 23px;
+
+    box-shadow: var(--about-shadow);
+
+    transition:
+        transform 0.25s ease,
+        box-shadow 0.25s ease,
+        border-color 0.25s ease;
 }
+
+.sobre-card:hover {
+    transform: translateY(-3px);
+
+    border-color: #c7e5e3;
+
+    box-shadow: var(--about-shadow-hover);
+}
+
+/* =====================================================
+   TÍTULOS
+===================================================== */
 
 .sobre-card h2 {
-    color: #1B5E20;
-    font-size: 20px;
-    margin-bottom: 15px;
+    color: var(--about-primary);
+
+    font-size: 27px;
+    font-weight: 800;
+
+    letter-spacing: -0.5px;
+
+    margin: 0 0 22px;
+
+    position: relative;
 }
 
-/* Nossa Missão */
+.sobre-card h2::after {
+    content: "";
+
+    display: block;
+
+    width: 48px;
+    height: 4px;
+
+    margin-top: 13px;
+
+    border-radius: 10px;
+
+    background:
+        linear-gradient(
+            90deg,
+            var(--about-accent),
+            #80d8ce
+        );
+}
+
+.sobre-card h3 {
+    color: var(--about-primary);
+
+    font-size: 18px;
+    font-weight: 750;
+
+    margin: 0 0 10px;
+}
+
+/* =====================================================
+   TEXTOS
+===================================================== */
+
+.sobre-card p {
+    color: var(--about-muted);
+
+    font-size: 15px;
+    line-height: 1.8;
+
+    margin: 0;
+}
+
+.sobre-card strong {
+    color: var(--about-primary);
+}
+
+/* =====================================================
+   MISSÃO
+===================================================== */
+
+.missao {
+    overflow: hidden;
+
+    background:
+        radial-gradient(
+            circle at 95% 10%,
+            rgba(22, 184, 166, 0.13),
+            transparent 30%
+        ),
+        linear-gradient(
+            135deg,
+            #ffffff,
+            #f7fbfc
+        );
+
+    padding: 45px;
+}
+
+.missao::before {
+    content: "";
+
+    position: absolute;
+
+    width: 8px;
+
+    left: 0;
+    top: 35px;
+    bottom: 35px;
+
+    background:
+        linear-gradient(
+            180deg,
+            var(--about-accent),
+            var(--about-secondary)
+        );
+
+    border-radius: 0 8px 8px 0;
+}
+
 .missao p {
-    color: #333333;
-    font-size: 14px;
-    line-height: 1.6;
+    max-width: 950px;
+
+    font-size: 16px;
+    line-height: 1.9;
+
+    color: #526a79;
 }
 
-/* Nossa Equipe */
-.equipe-container {
-    display: flex;
-    gap: 15px;
-}
+/* =====================================================
+   EQUIPE
+===================================================== */
 
-.membro {
-    flex: 1;
-    background-color: #f0f5f3;
-    border-radius: 8px;
-    padding: 15px 10px;
+.equipe {
     text-align: center;
 }
 
-.avatar {
-    width: 55px;
-    height: 55px;
-    margin: 0 auto 10px;
-    background-color: #1B5E20;
-    color: #ffffff;
-    border-radius: 50%;
+.equipe h2 {
+    text-align: left;
+}
+
+.equipe-container {
+    display: grid;
+
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+
+    gap: 24px;
+
+    margin-top: 30px;
+}
+
+.membro {
     display: flex;
+    flex-direction: column;
+
+    align-items: center;
+
+    padding: 30px 20px;
+
+    background:
+        linear-gradient(
+            145deg,
+            #f8fbfc,
+            #eef6f8
+        );
+
+    border: 1px solid #dce9ef;
+    border-radius: 20px;
+
+    transition:
+        transform 0.25s ease,
+        border-color 0.25s ease,
+        box-shadow 0.25s ease;
+}
+
+.membro:hover {
+    transform: translateY(-5px);
+
+    border-color: #b8e4df;
+
+    box-shadow:
+        0 12px 28px rgba(18, 59, 74, 0.09);
+}
+
+.avatar {
+    display: flex;
+
     align-items: center;
     justify-content: center;
-    font-size: 20px;
-    font-weight: bold;
+
+    width: 85px;
+    height: 85px;
+
+    margin-bottom: 18px;
+
+    border-radius: 50%;
+
+    background:
+        linear-gradient(
+            135deg,
+            var(--about-accent),
+            var(--about-secondary)
+        );
+
+    color: #ffffff;
+
+    font-size: 34px;
+    font-weight: 800;
+
+    border: 5px solid #ffffff;
+
+    box-shadow:
+        0 8px 20px rgba(18, 59, 74, 0.15);
 }
 
 .membro h3 {
-    color: #333333;
-    font-size: 14px;
-    margin-bottom: 5px;
+    font-size: 20px;
+
+    margin-bottom: 6px;
 }
 
 .membro p {
-    color: #666666;
-    font-size: 12px;
+    color: var(--about-accent-dark);
+
+    font-size: 13px;
+    font-weight: 700;
 }
 
-/* Recursos */
+/* =====================================================
+   CALCULADORA PÚBLICA
+===================================================== */
+
+.calculadora-publica {
+    background:
+        radial-gradient(
+            circle at 100% 0%,
+            rgba(22, 184, 166, 0.08),
+            transparent 35%
+        ),
+        #ffffff;
+}
+
+.calculadora-publica > p:first-of-type {
+    max-width: 700px;
+
+    margin-bottom: 28px;
+}
+
+/* Formulário */
+
+.calculadora-publica form {
+    display: grid;
+
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+
+    gap: 12px 24px;
+
+    padding: 28px;
+
+    background: #f5f9fb;
+
+    border: 1px solid var(--about-border);
+    border-radius: 18px;
+}
+
+/* Rótulos */
+
+.calculadora-publica label {
+    display: block;
+
+    align-self: end;
+
+    color: var(--about-primary);
+
+    font-size: 14px;
+    font-weight: 750;
+
+    margin-top: 10px;
+}
+
+/* Campos */
+
+.calculadora-publica input,
+.calculadora-publica select {
+    width: 100%;
+
+    box-sizing: border-box;
+
+    padding: 14px 15px;
+
+    background: #ffffff;
+
+    color: var(--about-text);
+
+    border: 1px solid #d5e1e8;
+    border-radius: 11px;
+
+    font-family: inherit;
+    font-size: 15px;
+
+    transition:
+        border-color 0.2s ease,
+        box-shadow 0.2s ease,
+        background 0.2s ease;
+}
+
+.calculadora-publica input:hover,
+.calculadora-publica select:hover {
+    border-color: #a8c8d3;
+}
+
+.calculadora-publica input:focus,
+.calculadora-publica select:focus {
+    outline: none;
+
+    border-color: var(--about-accent);
+
+    background: #ffffff;
+
+    box-shadow:
+        0 0 0 4px rgba(22, 184, 166, 0.12);
+}
+
+/* Botão */
+
+.calculadora-publica button {
+    grid-column: 1 / -1;
+
+    width: 100%;
+
+    margin-top: 18px;
+
+    padding: 16px 22px;
+
+    background:
+        linear-gradient(
+            135deg,
+            var(--about-secondary),
+            var(--about-primary)
+        );
+
+    color: #ffffff !important;
+
+    border: 1px solid var(--about-secondary);
+    border-radius: 12px;
+
+    font-family: inherit;
+    font-size: 15px;
+    font-weight: 750;
+
+    cursor: pointer;
+
+    box-shadow:
+        0 6px 16px rgba(18, 59, 74, 0.16);
+
+    transition:
+        background 0.25s ease,
+        transform 0.2s ease,
+        box-shadow 0.25s ease;
+}
+
+.calculadora-publica button:hover {
+    background:
+        linear-gradient(
+            135deg,
+            var(--about-accent-dark),
+            var(--about-secondary)
+        );
+
+    color: #ffffff !important;
+
+    transform: translateY(-2px);
+
+    box-shadow:
+        0 10px 22px rgba(22, 184, 166, 0.22);
+}
+
+.calculadora-publica button:active {
+    transform: translateY(0);
+}
+
+.calculadora-publica button:focus-visible {
+    outline: 3px solid rgba(22, 184, 166, 0.4);
+    outline-offset: 3px;
+}
+
+/* Aviso informativo */
+
+.descricao-gordura {
+    margin-top: 22px !important;
+
+    padding: 16px 20px;
+
+    background: #eef7f8;
+
+    border-left: 4px solid var(--about-accent);
+    border-radius: 9px;
+
+    font-size: 13px !important;
+    line-height: 1.7 !important;
+
+    color: #59717e !important;
+}
+
+/* =====================================================
+   RECURSOS OFERECIDOS
+===================================================== */
+
 .recursos {
-    display: flex;
-    flex-direction: column;
-    gap: 15px;
-}
-
-.recursos h2 {
-    margin-bottom: 0;
+    background:
+        linear-gradient(
+            145deg,
+            #ffffff,
+            #f8fbfc
+        );
 }
 
 .recurso {
     display: flex;
+
     align-items: flex-start;
-    gap: 12px;
+
+    gap: 22px;
+
+    padding: 25px;
+
+    margin-top: 18px;
+
+    background: #f7fafc;
+
+    border: 1px solid var(--about-border);
+    border-radius: 17px;
+
+    transition:
+        background 0.25s ease,
+        border-color 0.25s ease,
+        transform 0.25s ease,
+        box-shadow 0.25s ease;
+}
+
+.recurso:hover {
+    background: #eef8f8;
+
+    border-color: #b8e4df;
+
+    transform: translateX(4px);
+
+    box-shadow:
+        0 8px 22px rgba(18, 59, 74, 0.06);
 }
 
 .icone {
-    font-size: 20px;
-    min-width: 25px;
+    display: flex;
+
+    flex-shrink: 0;
+
+    align-items: center;
+    justify-content: center;
+
+    width: 58px;
+    height: 58px;
+
+    background:
+        linear-gradient(
+            135deg,
+            #d9f5ef,
+            #e5f1f7
+        );
+
+    border-radius: 16px;
+
+    font-size: 27px;
 }
 
 .recurso h3 {
-    color: #1B5E20;
-    font-size: 14px;
-    margin-bottom: 5px;
+    margin: 2px 0 10px;
 }
 
 .recurso p {
-    color: #444444;
-    font-size: 12px;
-    line-height: 1.5;
+    font-size: 14px;
+    line-height: 1.8;
 }
 
-/* Responsividade */
-@media (max-width: 600px) {
+/* =====================================================
+   RESPONSIVIDADE - TABLETS
+===================================================== */
+
+@media (max-width: 800px) {
+
     .sobre-container {
-        margin: 15px auto;
-        padding: 10px;
+        width: 94%;
+
+        margin-top: 28px;
+
+        gap: 22px;
     }
 
     .sobre-card {
-        padding: 15px;
+        padding: 30px;
+    }
+
+    .missao {
+        padding: 35px;
+    }
+
+    .calculadora-publica form {
+        padding: 22px;
+    }
+
+    .recurso {
+        gap: 17px;
+
+        padding: 22px;
+    }
+}
+
+/* =====================================================
+   RESPONSIVIDADE - CELULARES
+===================================================== */
+
+@media (max-width: 550px) {
+
+    .sobre-container {
+        width: 92%;
+
+        margin: 22px auto 45px;
+
+        gap: 20px;
+    }
+
+    .sobre-card {
+        padding: 23px 20px;
+
+        border-radius: 18px;
+    }
+
+    .sobre-card h2 {
+        font-size: 23px;
+
+        margin-bottom: 18px;
+    }
+
+    .sobre-card h3 {
+        font-size: 17px;
+    }
+
+    .sobre-card p {
+        font-size: 14px;
+        line-height: 1.75;
+    }
+
+    .missao {
+        padding: 28px 23px 28px 27px;
+    }
+
+    .missao p {
+        font-size: 14px;
     }
 
     .equipe-container {
-        flex-direction: column;
+        grid-template-columns: 1fr;
+
+        gap: 15px;
+
+        margin-top: 20px;
     }
 
     .membro {
-        display: flex;
-        align-items: center;
-        gap: 12px;
-        text-align: left;
+        padding: 25px 18px;
     }
 
     .avatar {
-        width: 45px;
-        height: 45px;
-        margin: 0;
-        flex-shrink: 0;
+        width: 72px;
+        height: 72px;
+
+        font-size: 29px;
     }
 
-    .membro h3,
-    .membro p {
-        margin: 0;
+    .calculadora-publica form {
+        grid-template-columns: 1fr;
+
+        gap: 10px;
+
+        padding: 19px;
+
+        border-radius: 15px;
+    }
+
+    .calculadora-publica label {
+        margin-top: 12px;
+    }
+
+    .calculadora-publica input,
+    .calculadora-publica select {
+        padding: 13px;
+
+        font-size: 14px;
+    }
+
+    .calculadora-publica button {
+        grid-column: auto;
+
+        padding: 14px;
+    }
+
+    .descricao-gordura {
+        padding: 14px 16px;
+    }
+
+    .recurso {
+        flex-direction: column;
+
+        gap: 15px;
+
+        padding: 20px;
+
+        border-radius: 15px;
+    }
+
+    .icone {
+        width: 50px;
+        height: 50px;
+
+        font-size: 24px;
+
+        border-radius: 14px;
+    }
+
+    .recurso p {
+        font-size: 13px;
+    }
+}
+
+/* =====================================================
+   ACESSIBILIDADE
+===================================================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .sobre-container *,
+    .sobre-container *::before,
+    .sobre-container *::after {
+        transition: none !important;
+        animation: none !important;
+    }
+
+    .sobre-card:hover,
+    .membro:hover,
+    .recurso:hover {
+        transform: none;
     }
 }

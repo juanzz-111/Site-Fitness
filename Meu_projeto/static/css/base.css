@@ -1,5 +1,6 @@
-
-/* CONFIGURAÇÕES GERAIS */
+/* ==========================================
+   CONFIGURAÇÕES GERAIS
+========================================== */
 
 * {
     box-sizing: border-box;
@@ -8,33 +9,43 @@
 body {
     margin: 0;
     font-family: Arial, sans-serif;
+    background-color: #f0f5f8;
+    color: #263b45;
 }
 
 main {
     padding: 20px;
+    min-height: 60vh;
 }
 
-/* FOOTER */
+/* ==========================================
+   FOOTER
+========================================== */
 
 .footer {
-    background-color: #1B5E20;
-    color: #FFFFFF;
+    background: linear-gradient(135deg, #123b4a, #1c6072);
+    color: #ffffff;
     margin-top: 50px;
-    padding: 35px 20px 0;
+    padding: 45px 25px 0;
+    border-top: 4px solid #16b8a6;
 }
 
-/* CONTEÚDO PRINCIPAL */
+/* ==========================================
+   CONTEÚDO PRINCIPAL
+========================================== */
 
 .footer-conteudo {
     max-width: 1100px;
     margin: auto;
     display: flex;
     justify-content: space-between;
-    gap: 30px;
-    padding-bottom: 30px;
+    gap: 45px;
+    padding-bottom: 35px;
 }
 
-/* COLUNAS */
+/* ==========================================
+   COLUNAS
+========================================== */
 
 .footer-info,
 .footer-links,
@@ -42,29 +53,39 @@ main {
     flex: 1;
 }
 
-/* TÍTULOS */
+/* ==========================================
+   TÍTULOS
+========================================== */
 
 .footer h2 {
-    color: #FFFFFF;
-    font-size: 22px;
-    margin-bottom: 12px;
+    color: #ffffff;
+    font-size: 23px;
+    margin: 0 0 15px;
+    font-weight: 700;
 }
 
 .footer h3 {
-    color: #B8CDBB;
+    color: #16b8a6;
     font-size: 16px;
-    margin-bottom: 15px;
+    margin: 0 0 18px;
+    font-weight: 700;
 }
 
-/* TEXTOS */
+/* ==========================================
+   TEXTOS
+========================================== */
 
 .footer p {
-    color: #F0F5F3;
+    color: #dce9ed;
     font-size: 14px;
-    line-height: 1.7;
+    line-height: 1.8;
+    margin: 0;
+    max-width: 320px;
 }
 
-/* LINKS */
+/* ==========================================
+   LINKS
+========================================== */
 
 .footer-links {
     display: flex;
@@ -73,39 +94,50 @@ main {
 }
 
 .footer-links a {
-    color: #FFFFFF;
+    color: #e5f0f3;
     text-decoration: none;
     font-size: 14px;
-    margin-bottom: 10px;
-    transition: 0.3s;
+    margin-bottom: 12px;
+    transition: color 0.25s ease, transform 0.25s ease;
 }
 
 .footer-links a:hover {
-    color: #B8CDBB;
-    padding-left: 5px;
+    color: #16b8a6;
+    transform: translateX(5px);
 }
 
-/* PARTE INFERIOR */
+/* ==========================================
+   PARTE INFERIOR
+========================================== */
 
 .footer-final {
-    border-top: 1px solid #B8CDBB;
+    border-top: 1px solid rgba(220, 233, 237, 0.2);
     text-align: center;
-    padding: 18px 10px;
+    padding: 20px 10px;
 }
 
 .footer-final p {
+    max-width: none;
+    color: #b9cdd4;
     font-size: 12px;
     margin: 0;
 }
 
-/* RESPONSIVIDADE */
+/* ==========================================
+   RESPONSIVIDADE
+========================================== */
 
 @media (max-width: 700px) {
+
+    .footer {
+        padding: 35px 20px 0;
+    }
+
     .footer-conteudo {
         flex-direction: column;
         text-align: center;
         align-items: center;
-        gap: 25px;
+        gap: 30px;
     }
 
     .footer-info,
@@ -114,7 +146,16 @@ main {
         width: 100%;
     }
 
+    .footer p {
+        margin-left: auto;
+        margin-right: auto;
+    }
+
     .footer-links {
         align-items: center;
+    }
+
+    .footer-links a:hover {
+        transform: none;
     }
 }

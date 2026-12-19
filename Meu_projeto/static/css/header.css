@@ -1,147 +1,217 @@
 
-/* CABEÇALHO */
+/* =========================================
+   CABEÇALHO - PORTAL SAÚDE & BEM-ESTAR
+========================================= */
 
 header {
     width: 100%;
-    background-color: #17251c;
-    color: white;
-    padding: 20px 5%;
+    min-height: 100px;
+    background: linear-gradient(120deg, #123b4a, #194f60);
+    color: #ffffff;
+
+    padding: 18px 5%;
+
     display: flex;
     justify-content: space-between;
     align-items: center;
-    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.15);
+    gap: 25px;
+
+    box-shadow: 0 5px 18px rgba(18, 59, 74, 0.16);
+
+    position: relative;
+    z-index: 10;
+}
+
+/* LOGO */
+
+.logo {
+    height: 75px;
+    width: auto;
+    object-fit: contain;
+
+    transition: transform 0.3s ease;
+}
+
+.logo:hover {
+    transform: scale(1.04);
 }
 
 /* NOME DO SITE */
 
 header h1 {
-    color: #2E7D32;
-    font-size: 40px;
-    font-weight: bold;
-    letter-spacing: 1px;
+    color: #ffffff;
+    font-size: 28px;
+    font-weight: 750;
+    letter-spacing: 0.4px;
+
     margin: 0;
+    white-space: nowrap;
 }
 
+/* MENU DE NAVEGAÇÃO */
 
+header nav {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
 
-/* LINKS DO MENU */
+    gap: 12px;
+}
+
+/* LINKS */
 
 header nav a {
-    color: #ffffff;
+    color: #e4f1f5;
     text-decoration: none;
-    font-size: 16px;
-    font-weight: 500;
-    padding: 8px 0;
+
+    font-size: 15px;
+    font-weight: 600;
+
+    padding: 10px 15px;
+    border-radius: 9px;
+
     position: relative;
-    transition: color 0.3s ease;
+
+    transition:
+        color 0.25s ease,
+        background-color 0.25s ease,
+        transform 0.2s ease;
 }
 
 /* EFEITO AO PASSAR O MOUSE */
 
 header nav a:hover {
-    color: #39e66b;
+    color: #ffffff;
+    background-color: rgba(22, 184, 166, 0.17);
+    transform: translateY(-2px);
 }
 
-/* LINHA ANIMADA */
-
-header nav a::after {
-    content: "";
-    position: absolute;
-    left: 0;
-    bottom: 0;
-    width: 0;
-    height: 2px;
-    background-color: #39e66b;
-    transition: width 0.3s ease;
-}
-
-header nav a:hover::after {
-    width: 100%;
-}
-
-/* FORMULÁRIO DE SAIR */
+/* BOTÃO DE SAIR */
 
 header nav form {
     display: inline-flex;
     align-items: center;
+
     margin: 0;
     padding: 0;
 }
 
-/* BOTÃO SAIR */
+/* BOTÃO */
 
 header nav form button {
-    background: transparent;
-    border: none;
-    color: #ffffff;
-    font-size: 16px;
-    font-weight: 500;
+    background-color: rgba(255, 255, 255, 0.08);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+
+    color: #e4f1f5;
+    font-size: 15px;
+    font-weight: 600;
     font-family: inherit;
-    padding: 8px 0;
+
+    padding: 10px 17px;
+    border-radius: 9px;
+
     cursor: pointer;
-    position: relative;
-    transition: color 0.3s ease;
+
+    transition:
+        color 0.25s ease,
+        background-color 0.25s ease,
+        border-color 0.25s ease,
+        transform 0.2s ease;
 }
 
-/* EFEITO HOVER DO BOTÃO */
+/* HOVER DO BOTÃO SAIR */
 
 header nav form button:hover {
-    color: #39e66b;
+    color: #ffffff;
+    background-color: #16a99a;
+    border-color: #16a99a;
+    transform: translateY(-2px);
 }
 
-/* LINHA ANIMADA DO BOTÃO */
+/* ACESSIBILIDADE - FOCO PELO TECLADO */
 
-header nav form button::after {
-    content: "";
-    position: absolute;
-    left: 0;
-    bottom: 0;
-    width: 0;
-    height: 2px;
-    background-color: #39e66b;
-    transition: width 0.3s ease;
+header nav a:focus-visible,
+header nav form button:focus-visible {
+    outline: 3px solid #6ee7d5;
+    outline-offset: 3px;
 }
 
-header nav form button:hover::after {
-    width: 100%;
-}
+/* RESPONSIVIDADE PARA TABLETS */
 
-/* ALINHAMENTO DO MENU */
-
-header nav {
-    display: flex;
-    align-items: center;
-    gap: 25px;
-}
-
-
-/* LOGO */
-
-.logo {
-    height: 100px;
-}
-
-/* RESPONSIVIDADE */
-
-@media (max-width: 768px) {
+@media (max-width: 1000px) {
     header {
-        flex-direction: column;
-        gap: 20px;
-        padding: 20px;
+        padding: 18px 3%;
+        gap: 15px;
     }
 
     header h1 {
         font-size: 23px;
-        text-align: center;
+    }
+
+    .logo {
+        height: 65px;
     }
 
     header nav {
-        flex-wrap: wrap;
-        justify-content: center;
-        gap: 15px 20px;
+        gap: 5px;
     }
 
-    header nav a {
+    header nav a,
+    header nav form button {
         font-size: 14px;
+        padding: 9px 11px;
+    }
+}
+
+/* RESPONSIVIDADE PARA CELULARES */
+
+@media (max-width: 700px) {
+    header {
+        flex-direction: column;
+        justify-content: center;
+        text-align: center;
+
+        gap: 12px;
+        padding: 22px 15px;
+    }
+
+    .logo {
+        height: 60px;
+    }
+
+    header h1 {
+        font-size: 22px;
+        white-space: normal;
+    }
+
+    header nav {
+        width: 100%;
+        justify-content: center;
+        gap: 7px;
+    }
+
+    header nav a,
+    header nav form button {
+        font-size: 13px;
+        padding: 9px 12px;
+    }
+}
+
+/* CELULARES PEQUENOS */
+
+@media (max-width: 400px) {
+    header h1 {
+        font-size: 19px;
+    }
+
+    header nav {
+        gap: 5px;
+    }
+
+    header nav a,
+    header nav form button {
+        font-size: 12px;
+        padding: 8px 10px;
     }
 }

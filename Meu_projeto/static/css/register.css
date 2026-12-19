@@ -1,178 +1,253 @@
-
-/* PÁGINA DE CADASTRO */
+/* ==========================================
+   PÁGINA DE CADASTRO
+   SAÚDE & BEM-ESTAR
+========================================== */
 
 .pagina-cadastro {
     width: 100%;
     min-height: 85vh;
-    display: flex !important;
-    justify-content: center !important;
+    display: flex;
+    justify-content: center;
     align-items: center;
-    padding: 40px 20px;
-    background: #f8faf8;
+    padding: 45px 20px;
+    background: #f0f5f8;
     box-sizing: border-box;
 }
 
-/* CARTÃO */
+/* ==========================================
+   CARTÃO
+========================================== */
 
 .pagina-cadastro .cadastro-container {
     width: 100%;
-    max-width: 480px;
+    max-width: 500px;
     padding: 40px;
-    margin: 0 auto;
+    margin: auto;
     background: #ffffff;
-    border-radius: 15px;
-    box-shadow: 0 5px 20px rgba(40, 90, 55, 0.10);
+    border: 1px solid #e1ebef;
+    border-radius: 16px;
+    box-shadow: 0 8px 30px rgba(18, 59, 74, 0.09);
     box-sizing: border-box;
 }
 
-/* TÍTULO */
+/* ==========================================
+   TÍTULO
+========================================== */
 
-.cadastro-container h1 {
+.pagina-cadastro .cadastro-container h1 {
     text-align: center;
-    color: #286b38;
+    color: #123b4a;
     font-size: 27px;
-    margin-bottom: 30px;
+    font-weight: 700;
+    margin: 0 0 30px;
 }
 
-/* CAMPOS */
+/* ==========================================
+   CAMPOS
+========================================== */
 
-.campo {
+.pagina-cadastro .campo {
     display: flex;
     flex-direction: column;
     width: 100%;
-    margin-bottom: 18px;
+    margin-bottom: 19px;
 }
 
-.campo label {
+.pagina-cadastro .campo label {
     font-size: 14px;
     font-weight: 600;
-    color: #333;
+    color: #304b57;
     margin-bottom: 8px;
 }
 
-.campo input,
-.campo select {
+.pagina-cadastro .campo input,
+.pagina-cadastro .campo select {
     width: 100%;
-    height: 43px;
-    padding: 10px;
-    border: 1px solid #d5d5d5;
-    border-radius: 6px;
-    background: #fff;
+    min-height: 46px;
+    padding: 11px 13px;
+    border: 1px solid #d5e1e7;
+    border-radius: 8px;
+    background: #ffffff;
+    color: #263b45;
+    font-family: Arial, sans-serif;
     font-size: 14px;
     outline: none;
     box-sizing: border-box;
-    transition: 0.3s;
+    transition: border-color 0.25s ease, box-shadow 0.25s ease;
 }
 
-.campo input:focus,
-.campo select:focus {
-    border-color: #398344;
-    box-shadow: 0 0 5px rgba(45, 125, 55, 0.2);
+.pagina-cadastro .campo input::placeholder {
+    color: #9aaab2;
 }
 
-/* SENHA */
+.pagina-cadastro .campo input:focus,
+.pagina-cadastro .campo select:focus {
+    border-color: #16b8a6;
+    box-shadow: 0 0 0 3px rgba(22, 184, 166, 0.13);
+}
 
-.senha-box {
+/* ==========================================
+   CAMPO DE SENHA
+========================================== */
+
+.pagina-cadastro .senha-box {
     display: flex;
     position: relative;
     align-items: center;
     width: 100%;
 }
 
-.senha-box input {
-    padding-right: 45px;
+.pagina-cadastro .senha-box input {
+    padding-right: 48px;
 }
 
-.senha-box button {
+.pagina-cadastro .senha-box button {
     position: absolute;
-    right: 5px;
+    right: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 34px;
+    height: 34px;
     border: none;
+    border-radius: 6px;
     background: transparent;
+    color: #1c6072;
     cursor: pointer;
-    font-size: 16px;
+    font-size: 17px;
+    transition: background 0.2s ease;
 }
 
-/* FOTO */
+.pagina-cadastro .senha-box button:hover {
+    background: #eaf5f6;
+}
 
-.campo input[type="file"] {
-    height: auto;
+/* ==========================================
+   FOTO DE PERFIL
+========================================== */
+
+.pagina-cadastro .campo input[type="file"] {
+    min-height: auto;
     padding: 10px;
     font-size: 13px;
-}
-
-/* BOTÃO */
-
-.btn-cadastrar {
-    width: 100%;
-    height: 45px;
-    margin-top: 10px;
-    background: #2e8038;
-    color: white;
-    border: none;
-    border-radius: 7px;
-    font-size: 16px;
-    font-weight: bold;
+    background: #f8fbfc;
     cursor: pointer;
-    transition: 0.3s;
 }
 
-.btn-cadastrar:hover {
-    background: #24672e;
+.pagina-cadastro .campo input[type="file"]::file-selector-button {
+    padding: 8px 12px;
+    margin-right: 10px;
+    border: none;
+    border-radius: 6px;
+    background: #e2f3f2;
+    color: #145c65;
+    font-weight: 600;
+    cursor: pointer;
 }
 
-/* LOGIN */
+/* ==========================================
+   BOTÃO CADASTRAR
+========================================== */
 
-.login-link {
+.pagina-cadastro .btn-cadastrar {
+    width: 100%;
+    min-height: 48px;
+    margin-top: 10px;
+    background: linear-gradient(135deg, #123b4a, #1c6072);
+    color: #ffffff;
+    border: none;
+    border-radius: 8px;
+    font-size: 15px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.pagina-cadastro .btn-cadastrar:hover {
+    background: linear-gradient(135deg, #1c6072, #168b8c);
+    transform: translateY(-2px);
+    box-shadow: 0 5px 14px rgba(18, 59, 74, 0.2);
+}
+
+.pagina-cadastro .btn-cadastrar:active {
+    transform: translateY(0);
+}
+
+/* ==========================================
+   LINK PARA LOGIN
+========================================== */
+
+.pagina-cadastro .login-link {
     text-align: center;
-    margin-top: 23px;
+    margin-top: 25px;
     font-size: 14px;
-    color: #666;
+    color: #657781;
+    line-height: 1.7;
 }
 
-.login-link a {
-    color: #34794b;
-    font-weight: bold;
+.pagina-cadastro .login-link a {
+    color: #147f80;
+    font-weight: 700;
     text-decoration: none;
+    transition: color 0.2s ease;
 }
 
-.login-link a:hover {
+.pagina-cadastro .login-link a:hover {
+    color: #123b4a;
     text-decoration: underline;
 }
 
-/* MENSAGENS */
+/* ==========================================
+   MENSAGENS
+========================================== */
 
-.mensagem {
-    padding: 12px;
-    border-radius: 6px;
+.pagina-cadastro .mensagem {
+    padding: 13px;
+    border-radius: 8px;
     text-align: center;
     font-size: 14px;
-    margin-bottom: 18px;
+    line-height: 1.5;
+    margin-bottom: 20px;
 }
 
-.mensagem.erro {
-    background: #fdeaea;
-    color: #bd3535;
+.pagina-cadastro .mensagem.erro {
+    background: #fff0f0;
+    color: #b83232;
+    border: 1px solid #f2cccc;
 }
 
-.mensagem.sucesso {
-    background: #e6f5e9;
-    color: #286b38;
+.pagina-cadastro .mensagem.sucesso {
+    background: #e9f8f4;
+    color: #14796c;
+    border: 1px solid #c8eae0;
 }
 
-/* CELULAR */
+/* ==========================================
+   RESPONSIVIDADE
+========================================== */
 
 @media (max-width: 600px) {
 
     .pagina-cadastro {
-        padding: 25px 15px;
+        min-height: auto;
+        padding: 30px 15px;
     }
 
     .pagina-cadastro .cadastro-container {
-        padding: 25px 20px;
+        padding: 28px 21px;
+        border-radius: 13px;
     }
 
-    .cadastro-container h1 {
+    .pagina-cadastro .cadastro-container h1 {
         font-size: 23px;
+        margin-bottom: 25px;
     }
 
+    .pagina-cadastro .campo {
+        margin-bottom: 17px;
+    }
+
+    .pagina-cadastro .btn-cadastrar {
+        min-height: 47px;
+    }
 }

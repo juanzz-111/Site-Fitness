@@ -1,113 +1,231 @@
+/* ==========================================
+   PÁGINA DE EDIÇÃO
+   SAÚDE & BEM-ESTAR
+========================================== */
 
-/* CONFIGURAÇÕES DO CARTÃO */
 .editar-container {
-    background: white;
+    background: #ffffff;
     width: 100%;
-    max-width: 350px;
-    padding: 22px;
-    border-radius: 10px;
-    box-shadow: 0 3px 12px rgba(0, 0, 0, 0.12);
-    margin: 30px auto;
+    max-width: 480px;
+    padding: 35px;
+    border: 1px solid #e1ebef;
+    border-radius: 16px;
+    box-shadow: 0 8px 28px rgba(18, 59, 74, 0.09);
+    margin: 40px auto;
+    box-sizing: border-box;
 }
 
-/* TÍTULO */
+/* ==========================================
+   TÍTULO
+========================================== */
+
 .editar-container h1 {
     text-align: center;
-    color: #24583f;
-    font-size: 19px;
-    margin-bottom: 17px;
+    color: #123b4a;
+    font-size: 25px;
+    font-weight: 700;
+    margin: 0 0 28px;
 }
 
-/* CAMPOS */
-.campo {
-    margin-bottom: 13px;
+/* ==========================================
+   CAMPOS
+========================================== */
+
+.editar-container .campo {
+    display: flex;
+    flex-direction: column;
+    margin-bottom: 20px;
 }
 
-.campo label {
+.editar-container .campo label {
     display: block;
-    font-size: 12px;
-    color: #333;
-    margin-bottom: 5px;
+    font-size: 14px;
+    font-weight: 600;
+    color: #304b57;
+    margin-bottom: 8px;
 }
 
-.campo input,
-.campo select {
+.editar-container .campo input,
+.editar-container .campo select {
     width: 100%;
-    padding: 9px;
-    border: 1px solid #ddd;
-    border-radius: 5px;
-    font-size: 12px;
+    min-height: 45px;
+    padding: 11px 13px;
+    border: 1px solid #d5e1e7;
+    border-radius: 8px;
+    font-size: 14px;
+    color: #263b45;
+    background: #ffffff;
     outline: none;
-    background: white;
+    box-sizing: border-box;
+    transition: 0.25s ease;
 }
 
-.campo input:focus,
-.campo select:focus {
-    border-color: #32865f;
+.editar-container .campo input:focus,
+.editar-container .campo select:focus {
+    border-color: #16b8a6;
+    box-shadow: 0 0 0 3px rgba(22, 184, 166, 0.13);
 }
 
-/* CAMPO DE SENHA */
-.senha-box {
+.editar-container .campo input::placeholder {
+    color: #9aaab2;
+}
+
+/* ==========================================
+   FOTO DE PERFIL
+========================================== */
+
+.editar-container .campo input[type="file"] {
+    padding: 10px;
+    min-height: auto;
+    background: #f8fbfc;
+    font-size: 13px;
+    cursor: pointer;
+}
+
+.editar-container .campo input[type="file"]::file-selector-button {
+    padding: 8px 12px;
+    margin-right: 10px;
+    border: none;
+    border-radius: 6px;
+    background: #e2f3f2;
+    color: #145c65;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.editar-container .campo small {
+    margin-top: 7px;
+    color: #758892;
+    font-size: 12px;
+    line-height: 1.5;
+}
+
+/* ==========================================
+   CAMPO DE SENHA
+========================================== */
+
+.editar-container .senha-box {
     display: flex;
     align-items: center;
-    border: 1px solid #ddd;
-    border-radius: 5px;
+    position: relative;
+    width: 100%;
 }
 
-.senha-box input {
-    border: none;
-    flex: 1;
+.editar-container .senha-box input {
+    padding-right: 48px;
 }
 
-.senha-box button {
+.editar-container .senha-box button {
+    position: absolute;
+    right: 7px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 34px;
+    height: 34px;
     border: none;
-    background: none;
+    border-radius: 6px;
+    background: transparent;
+    color: #1c6072;
     cursor: pointer;
-    padding: 7px;
+    font-size: 17px;
 }
 
-/* BOTÕES */
-.botoes {
+.editar-container .senha-box button:hover {
+    background: #eaf5f6;
+}
+
+/* ==========================================
+   BOTÕES
+========================================== */
+
+.editar-container .botoes {
     display: flex;
     gap: 10px;
-    margin-top: 17px;
+    margin-top: 22px;
 }
 
-.botoes button {
+.editar-container .botoes button {
     flex: 1;
-    padding: 10px 5px;
+    min-height: 46px;
+    padding: 11px 15px;
     border: none;
-    border-radius: 5px;
-    font-size: 11px;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 700;
     cursor: pointer;
-    color: white;
+    transition: 0.25s ease;
 }
 
 /* SALVAR ALTERAÇÕES */
-.btn-salvar {
-    background: #176b45;
+
+.editar-container .btn-salvar {
+    background: linear-gradient(135deg, #123b4a, #1c6072);
+    color: #ffffff;
 }
 
-.btn-salvar:hover {
-    background: #105536;
+.editar-container .btn-salvar:hover {
+    background: linear-gradient(135deg, #1c6072, #168b8c);
+    transform: translateY(-2px);
+    box-shadow: 0 5px 12px rgba(18, 59, 74, 0.18);
 }
 
-/* EXCLUIR CONTA */
-.btn-excluir {
-    background: #b65b5b;
+/* DESATIVAR CONTA */
+
+.editar-container .botoes form button.btn-salvar {
+    background: #fff0f0;
+    color: #b83232;
+    border: 1px solid #f0cccc;
 }
 
-.btn-excluir:hover {
-    background: #963f3f;
+.editar-container .botoes form button.btn-salvar:hover {
+    background: #fce3e3;
+    box-shadow: none;
+    transform: translateY(-1px);
 }
 
-/* RESPONSIVIDADE */
-@media (max-width: 400px) {
+/* ==========================================
+   MENSAGEM DE ERRO
+========================================== */
+
+.editar-container .mensagem-erro {
+    padding: 13px;
+    margin-bottom: 20px;
+    border-radius: 8px;
+    background: #fff0f0;
+    border: 1px solid #f2cccc;
+    color: #b83232;
+    text-align: center;
+    font-size: 14px;
+    line-height: 1.5;
+}
+
+/* ==========================================
+   RESPONSIVIDADE
+========================================== */
+
+@media (max-width: 600px) {
+
     .editar-container {
-        padding: 18px;
+        padding: 27px 21px;
+        margin: 25px auto;
+        border-radius: 13px;
     }
 
-    .botoes {
-        gap: 7px;
+    .editar-container h1 {
+        font-size: 22px;
+        margin-bottom: 24px;
+    }
+
+    .editar-container .campo {
+        margin-bottom: 17px;
+    }
+
+    .editar-container .botoes {
+        flex-direction: column;
+    }
+
+    .editar-container .botoes button {
+        width: 100%;
     }
 }

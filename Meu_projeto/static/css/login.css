@@ -1,53 +1,90 @@
 
 /* ==========================================
-   PÁGINA DE LOGIN
+   LOGIN - PORTAL SAÚDE & BEM-ESTAR
 ========================================== */
 
 /* CARTÃO DE LOGIN */
 
 .login-container {
-    background: #FFFFFF;
+    background: #ffffff;
     width: 100%;
-    max-width: 400px;
-    margin: 30px auto;
-    padding: 30px 25px;
-    border-radius: 12px;
-    box-shadow: 0 4px 14px rgba(27, 94, 32, 0.13);
+    max-width: 430px;
+
+    margin: 45px auto;
+    padding: 38px 32px;
+
+    border: 1px solid #e1e9ef;
+    border-radius: 20px;
+
+    box-shadow: 0 15px 40px rgba(18, 59, 74, 0.10);
+
+    transition: box-shadow 0.3s ease;
 }
 
+.login-container:hover {
+    box-shadow: 0 18px 45px rgba(18, 59, 74, 0.14);
+}
+
+/* TÍTULO */
+
 .login-container h1 {
-    font-size: 25px;
-    color: #1B5E20;
-    margin-bottom: 22px;
+    font-size: 29px;
+    color: #123b4a;
+    font-weight: 750;
+
+    margin-top: 0;
+    margin-bottom: 10px;
+
     text-align: center;
 }
 
-/* CAMPOS DO FORMULÁRIO */
+/* FORMULÁRIO */
 
 .campo {
-    margin-bottom: 18px;
+    margin-bottom: 22px;
 }
 
 .campo label {
     display: block;
+
     font-size: 14px;
-    margin-bottom: 7px;
-    color: #1B5E20;
-    font-weight: bold;
+    margin-bottom: 9px;
+
+    color: #234c5c;
+    font-weight: 650;
 }
+
+/* INPUTS */
 
 .campo input {
     width: 100%;
-    padding: 12px;
-    border: 1px solid #B8CDBB;
-    border-radius: 7px;
-    background: #F0F5F3;
-    font-size: 14px;
+    padding: 14px 15px;
+
+    border: 1px solid #d5e1e8;
+    border-radius: 10px;
+
+    background: #f7fafc;
+
+    font-size: 15px;
+    color: #263746;
+
     outline: none;
+
+    transition:
+        border-color 0.25s ease,
+        background-color 0.25s ease,
+        box-shadow 0.25s ease;
+}
+
+.campo input:hover {
+    border-color: #a8c8d3;
 }
 
 .campo input:focus {
-    border-color: #2E7D32;
+    border-color: #16b8a6;
+    background: #ffffff;
+
+    box-shadow: 0 0 0 4px rgba(22, 184, 166, 0.12);
 }
 
 /* CAMPO DE SENHA */
@@ -55,119 +92,207 @@
 .senha-box {
     display: flex;
     align-items: center;
-    border: 1px solid #B8CDBB;
-    border-radius: 7px;
-    background: #F0F5F3;
+
+    border: 1px solid #d5e1e8;
+    border-radius: 10px;
+
+    background: #f7fafc;
+
+    transition:
+        border-color 0.25s ease,
+        box-shadow 0.25s ease;
+}
+
+.senha-box:hover {
+    border-color: #a8c8d3;
 }
 
 .senha-box:focus-within {
-    border-color: #2E7D32;
+    border-color: #16b8a6;
+    background: #ffffff;
+
+    box-shadow: 0 0 0 4px rgba(22, 184, 166, 0.12);
 }
 
 .senha-box input {
     border: none;
     background: transparent;
+
     flex: 1;
     min-width: 0;
+
+    box-shadow: none;
 }
 
 .senha-box input:focus {
     outline: none;
+    box-shadow: none;
 }
 
+/* BOTÃO MOSTRAR SENHA */
+
 .senha-box button {
-    background: none;
+    background: transparent;
     border: none;
+
+    color: #52717e;
+
     cursor: pointer;
-    padding: 10px;
+    padding: 12px 15px;
+
+    border-radius: 8px;
+
+    transition:
+        color 0.2s ease,
+        background-color 0.2s ease;
+}
+
+.senha-box button:hover {
+    color: #109b8d;
+    background: rgba(22, 184, 166, 0.08);
 }
 
 /* AVISO CAPS LOCK */
 
 #caps-aviso {
     display: none;
-    background: #FFF2C6;
+
+    background: #fff8e1;
     color: #856404;
-    padding: 10px;
-    border-radius: 5px;
-    font-size: 12px;
-    margin-top: 8px;
+
+    padding: 11px 13px;
+    border: 1px solid #f3df9b;
+
+    border-radius: 9px;
+
+    font-size: 13px;
+    margin-top: 10px;
 }
 
 /* ESQUECI A SENHA */
 
 .esqueci {
     text-align: right;
+
     margin-top: -5px;
-    margin-bottom: 18px;
+    margin-bottom: 22px;
 }
 
 .esqueci a {
-    color: #32865f;
+    color: #168b83;
+
     font-size: 13px;
+    font-weight: 600;
+
+    text-decoration: none;
+    transition: color 0.2s ease;
+}
+
+.esqueci a:hover {
+    color: #123b4a;
+    text-decoration: underline;
 }
 
 /* MENSAGEM DE ERRO */
 
 .erro {
-    background: #F8D7DA;
-    color: #842029;
-    padding: 12px;
+    background: #fff1f2;
+    color: #9f2937;
+
+    padding: 13px 15px;
+
+    border: 1px solid #f2c6cc;
+    border-left: 4px solid #d64550;
+
     font-size: 13px;
-    margin-bottom: 15px;
-    border-radius: 6px;
+    margin-bottom: 20px;
+
+    border-radius: 9px;
 }
 
 /* BOTÃO ENTRAR */
 
 .btn-entrar {
     width: 100%;
-    padding: 13px;
-    background: #2E7D32;
-    color: #FFFFFF;
+    padding: 15px;
+
+    background: linear-gradient(135deg, #176477, #123b4a);
+    color: #ffffff;
+
     border: none;
-    border-radius: 7px;
+    border-radius: 10px;
+
     cursor: pointer;
-    font-size: 15px;
-    font-weight: bold;
-    transition: background 0.3s ease;
+
+    font-size: 16px;
+    font-weight: 700;
+
+    box-shadow: 0 5px 14px rgba(18, 59, 74, 0.16);
+
+    transition:
+        background 0.25s ease,
+        transform 0.2s ease,
+        box-shadow 0.25s ease;
 }
 
 .btn-entrar:hover {
-    background: #1B5E20;
+    background: linear-gradient(135deg, #109b8d, #176477);
+
+    transform: translateY(-2px);
+
+    box-shadow: 0 8px 20px rgba(22, 184, 166, 0.22);
+}
+
+.btn-entrar:active {
+    transform: translateY(0);
 }
 
 /* CADASTRO */
 
 .cadastro {
     text-align: center;
-    margin-top: 20px;
+
+    margin-top: 25px;
+
     font-size: 14px;
-    color: #555555;
+    color: #718096;
 }
 
 .cadastro a {
-    color: #32865f;
+    color: #168b83;
+
     text-decoration: none;
-    font-weight: bold;
+    font-weight: 700;
+
     margin-left: 5px;
+
+    transition: color 0.2s ease;
 }
 
 .cadastro a:hover {
     text-decoration: underline;
-    color: #246b49;
+    color: #123b4a;
 }
 
 /* RESPONSIVIDADE */
 
 @media (max-width: 500px) {
-
     .login-container {
-        margin: 20px auto;
-        padding: 25px 18px;
+        margin: 25px auto;
+        padding: 30px 22px;
+
+        border-radius: 16px;
     }
 
     .login-container h1 {
-        font-size: 22px;
+        font-size: 25px;
+    }
+
+    .campo input {
+        padding: 13px;
+    }
+
+    .btn-entrar {
+        padding: 14px;
     }
 }

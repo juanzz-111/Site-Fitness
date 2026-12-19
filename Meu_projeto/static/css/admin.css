@@ -1,218 +1,586 @@
+/* =====================================
+   PAINEL ADMINISTRATIVO
+   SAÚDE & BEM-ESTAR
+===================================== */
 
-/* ÁREA PRINCIPAL */
 .admin-main {
     min-height: 80vh;
-    background: #f1f5f4;
+    background: #f0f5f8;
     display: flex;
     justify-content: center;
-    align-items: center;
-    padding: 25px 15px;
+    align-items: flex-start;
+    padding: 45px 20px;
+    box-sizing: border-box;
 }
 
-/* CARTÃO ADMINISTRATIVO */
+/* =====================================
+   CARTÃO PRINCIPAL
+===================================== */
+
 .admin-container {
     width: 100%;
-    max-width: 850px;
-    background: white;
-    padding: 20px;
-    border-radius: 10px;
-    box-shadow: 0 3px 12px rgba(0, 0, 0, 0.10);
+    max-width: 1250px;
+    background: #ffffff;
+    padding: 32px;
+    border: 1px solid #dfe9ef;
+    border-radius: 18px;
+    box-shadow: 0 10px 35px rgba(18, 59, 74, 0.08);
+    box-sizing: border-box;
 }
 
-/* TÍTULO */
+/* =====================================
+   TÍTULO
+===================================== */
+
 .admin-container h1 {
-    background: #174d32;
-    color: white;
-    text-align: center;
-    font-size: 18px;
-    font-weight: normal;
-    padding: 10px;
-    border-radius: 5px;
-    margin-bottom: 15px;
+    color: #123b4a;
+    text-align: left;
+    font-size: 26px;
+    font-weight: 700;
+    padding: 0 0 20px;
+    margin: 0 0 25px;
+    border-bottom: 2px solid #e5edf2;
 }
 
-/* ESTATÍSTICAS */
+/* =====================================
+   ESTATÍSTICAS
+===================================== */
+
 .admin-estatisticas {
-    display: flex;
-    justify-content: space-between;
-    gap: 10px;
-    margin-bottom: 18px;
-    flex-wrap: wrap;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 18px;
+    margin-bottom: 30px;
 }
 
 .admin-estatisticas p {
-    font-size: 12px;
-    color: #333;
+    margin: 0;
+    padding: 22px 20px;
+    background: linear-gradient(135deg, #f1f7fa, #e8f3f5);
+    border: 1px solid #d9e8ee;
+    border-radius: 13px;
+    color: #1c6072;
+    font-size: 15px;
+    font-weight: 700;
+    text-align: center;
+    transition: transform 0.25s ease,
+                box-shadow 0.25s ease;
 }
 
-/* PESQUISA E BOTÃO */
+.admin-estatisticas p:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 6px 16px rgba(18, 59, 74, 0.08);
+}
+
+/* =====================================
+   PESQUISA E AÇÕES
+===================================== */
+
 .admin-acoes {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    gap: 12px;
-    margin-bottom: 18px;
+    gap: 15px;
+    margin-bottom: 25px;
 }
 
 .pesquisa {
-    width: 45%;
-    padding: 9px;
-    border: 1px solid #ddd;
-    border-radius: 5px;
-    font-size: 12px;
+    width: 100%;
+    max-width: 420px;
+    padding: 13px 16px;
+    background: #f8fafb;
+    border: 1px solid #d6e2e9;
+    border-radius: 10px;
+    color: #123b4a;
+    font-size: 14px;
     outline: none;
+    box-sizing: border-box;
+    transition: border-color 0.25s ease,
+                box-shadow 0.25s ease,
+                background 0.25s ease;
+}
+
+.pesquisa::placeholder {
+    color: #8a9ca8;
 }
 
 .pesquisa:focus {
-    border-color: #32865f;
+    background: #ffffff;
+    border-color: #16a895;
+    box-shadow: 0 0 0 3px rgba(22, 168, 149, 0.12);
 }
 
 /* NOVO USUÁRIO */
+
 .btn-novo {
-    background: #174d32;
-    color: white;
-    padding: 9px 15px;
-    border-radius: 5px;
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    gap: 8px;
+    background: linear-gradient(135deg, #14796c, #16a895);
+    color: #ffffff;
+    padding: 13px 20px;
+    border: 1px solid #14796c;
+    border-radius: 10px;
     text-decoration: none;
-    font-size: 12px;
+    font-size: 14px;
+    font-weight: 700;
+    white-space: nowrap;
+    transition: transform 0.25s ease,
+                box-shadow 0.25s ease,
+                background 0.25s ease;
 }
 
 .btn-novo:hover {
-    background: #246b49;
+    background: linear-gradient(135deg, #105f56, #128d7d);
+    transform: translateY(-2px);
+    box-shadow: 0 6px 15px rgba(20, 121, 108, 0.2);
 }
 
-/* TABELA */
+/* =====================================
+   TABELA DE USUÁRIOS
+===================================== */
+
 .tabela-container {
     width: 100%;
     overflow-x: auto;
+    border: 1px solid #e0e9ef;
+    border-radius: 12px;
+    background: #ffffff;
 }
 
 .admin-container table {
     width: 100%;
+    min-width: 850px;
     border-collapse: collapse;
     text-align: left;
 }
 
 .admin-container thead {
-    border-bottom: 1px solid #ddd;
+    background: #123b4a;
 }
 
 .admin-container th {
-    padding: 10px 7px;
-    color: #333;
+    padding: 16px 12px;
+    color: #ffffff;
     font-size: 12px;
+    font-weight: 700;
+    white-space: nowrap;
+    border-bottom: 2px solid #16a895;
 }
 
 .admin-container td {
-    padding: 11px 7px;
-    font-size: 11px;
-    color: #333;
-    border-bottom: 1px solid #eee;
+    padding: 15px 12px;
+    font-size: 13px;
+    color: #405765;
+    border-bottom: 1px solid #e8eef2;
+    vertical-align: middle;
+}
+
+.admin-container tbody tr {
+    transition: background 0.2s ease;
 }
 
 .admin-container tbody tr:hover {
-    background: #f7faf8;
+    background: #edf7f6;
 }
 
-/* IDENTIFICAÇÃO DA FUNÇÃO */
-.funcao {
-    padding: 4px 7px;
-    border-radius: 4px;
-    font-size: 10px;
-    color: white;
+.admin-container tbody tr:last-child td {
+    border-bottom: none;
 }
 
-.comum {
-    background: #888;
-}
+/* =====================================
+   IDENTIFICAÇÃO DA FUNÇÃO
+===================================== */
 
-.admin {
-    background: #32865f;
-}
-
-/* STATUS DOS USUÁRIOS */
-.status {
+.admin-container .funcao {
     display: inline-block;
-    padding: 4px 7px;
-    border-radius: 4px;
-    font-size: 10px;
-    font-weight: bold;
-}
-
-.status.ativo {
-    background: #d8f0df;
-    color: #176b38;
-}
-
-.status.inativo {
-    background: #f8dddd;
-    color: #a52a2a;
-}
-
-/* AÇÕES */
-.acoes {
+    padding: 6px 10px;
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: 700;
     white-space: nowrap;
 }
 
-.acoes a {
-    color: #333;
+.admin-container .comum {
+    background: #e5edf3;
+    color: #38566a;
+    border: 1px solid #d2e0e9;
+}
+
+.admin-container .admin {
+    background: #d9f3eb;
+    color: #14796c;
+    border: 1px solid #bde6db;
+}
+
+/* =====================================
+   STATUS DOS USUÁRIOS
+===================================== */
+
+.admin-container .status {
+    display: inline-block;
+    padding: 6px 10px;
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+.admin-container .status.ativo {
+    background: #d9f3eb;
+    color: #14796c;
+    border: 1px solid #bde6db;
+}
+
+.admin-container .status.inativo {
+    background: #fde8e7;
+    color: #a33b3b;
+    border: 1px solid #f3cecb;
+}
+
+/* =====================================
+   AÇÕES NA TABELA
+===================================== */
+
+.admin-container .acoes {
+    white-space: nowrap;
+}
+
+.admin-container .acoes a {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    width: 32px;
+    height: 32px;
+    color: #1c6072;
+    background: #eaf3f7;
+    border: 1px solid #d5e5ed;
+    border-radius: 8px;
     text-decoration: none;
     font-size: 17px;
-    margin-right: 8px;
+    margin-right: 6px;
+    transition: background 0.2s ease,
+                color 0.2s ease,
+                transform 0.2s ease;
 }
 
-.acoes a:hover {
-    color: #32865f;
+.admin-container .acoes a:hover {
+    color: #ffffff;
+    background: #1c6072;
+    transform: translateY(-2px);
 }
 
-.acoes form {
+.admin-container .acoes form {
     display: inline-block;
 }
 
-.acoes button {
-    background: #174d32;
-    color: white;
-    border: none;
-    padding: 6px 8px;
-    border-radius: 4px;
-    font-size: 10px;
+.admin-container .acoes button {
+    background: #123b4a;
+    color: #ffffff;
+    border: 1px solid #123b4a;
+    padding: 8px 10px;
+    border-radius: 8px;
+    font-size: 11px;
+    font-weight: 600;
     cursor: pointer;
+    transition: background 0.2s ease,
+                transform 0.2s ease;
 }
 
-.acoes button:hover {
-    background: #246b49;
+.admin-container .acoes button:hover {
+    background: #1c6072;
+    transform: translateY(-1px);
 }
 
-/* RESPONSIVIDADE */
-@media (max-width: 600px) {
-    .admin-container {
-        padding: 12px;
+/* =====================================
+   REDEFINIR SENHA
+===================================== */
+
+.btn-redefinir-senha {
+    background: #e0f5f0;
+    color: #14796c;
+    border: 1px solid #bde6db;
+    padding: 8px 11px;
+    border-radius: 8px;
+    font-size: 11px;
+    font-weight: 700;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: background 0.2s ease,
+                transform 0.2s ease;
+}
+
+.btn-redefinir-senha:hover {
+    background: #c9eee4;
+    transform: translateY(-1px);
+}
+
+/* =====================================
+   MODAL DE SENHA
+===================================== */
+
+.modal-senha {
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+    background: rgba(10, 35, 45, 0.65);
+    backdrop-filter: blur(4px);
+    box-sizing: border-box;
+}
+
+.modal-conteudo {
+    position: relative;
+    width: 100%;
+    max-width: 480px;
+    padding: 35px;
+    background: #ffffff;
+    border: 1px solid #dfe9ef;
+    border-radius: 18px;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.2);
+    box-sizing: border-box;
+    animation: modalEntrada 0.25s ease;
+}
+
+@keyframes modalEntrada {
+    from {
+        opacity: 0;
+        transform: translateY(12px);
     }
 
-    .admin-container h1 {
-        font-size: 14px;
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* FECHAR MODAL */
+
+.fechar-modal {
+    position: absolute;
+    top: 15px;
+    right: 17px;
+    width: 35px;
+    height: 35px;
+    background: #edf3f6;
+    color: #47616f;
+    border: 1px solid #dce7ed;
+    border-radius: 50%;
+    font-size: 24px;
+    line-height: 1;
+    cursor: pointer;
+    transition: background 0.2s ease,
+                color 0.2s ease;
+}
+
+.fechar-modal:hover {
+    background: #123b4a;
+    color: #ffffff;
+}
+
+.modal-conteudo h2 {
+    margin: 0 0 12px;
+    color: #123b4a;
+    font-size: 23px;
+    font-weight: 700;
+}
+
+.modal-conteudo #nomeUsuario {
+    margin: 0 0 25px;
+    color: #718493;
+    font-size: 14px;
+    overflow-wrap: anywhere;
+}
+
+/* FORMULÁRIO DO MODAL */
+
+.modal-conteudo form {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.modal-conteudo label {
+    color: #345363;
+    font-size: 13px;
+    font-weight: 700;
+    margin-top: 8px;
+}
+
+.campo-senha {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.campo-senha input {
+    flex: 1;
+    min-width: 0;
+    padding: 12px 14px;
+    background: #f7fafb;
+    color: #123b4a;
+    border: 1px solid #d6e2e9;
+    border-radius: 9px;
+    font-size: 14px;
+    outline: none;
+    box-sizing: border-box;
+    transition: border-color 0.2s ease,
+                box-shadow 0.2s ease;
+}
+
+.campo-senha input:focus {
+    border-color: #16a895;
+    box-shadow: 0 0 0 3px rgba(22, 168, 149, 0.12);
+}
+
+.btn-visualizar {
+    padding: 11px 12px;
+    background: #eaf3f7;
+    color: #1c6072;
+    border: 1px solid #d5e5ed;
+    border-radius: 9px;
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background 0.2s ease;
+}
+
+.btn-visualizar:hover {
+    background: #d8eaf1;
+}
+
+.modal-conteudo small {
+    color: #718493;
+    font-size: 12px;
+    line-height: 1.6;
+    margin-top: 5px;
+}
+
+/* SALVAR SENHA */
+
+.btn-salvar-senha {
+    width: 100%;
+    margin-top: 15px;
+    padding: 14px 18px;
+    background: linear-gradient(135deg, #14796c, #16a895);
+    color: #ffffff;
+    border: 1px solid #14796c;
+    border-radius: 10px;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background 0.2s ease,
+                transform 0.2s ease,
+                box-shadow 0.2s ease;
+}
+
+.btn-salvar-senha:hover {
+    background: linear-gradient(135deg, #105f56, #128d7d);
+    transform: translateY(-2px);
+    box-shadow: 0 6px 15px rgba(20, 121, 108, 0.2);
+}
+
+/* =====================================
+   FOCO DE ACESSIBILIDADE
+===================================== */
+
+.admin-container a:focus-visible,
+.admin-container button:focus-visible,
+.modal-conteudo button:focus-visible {
+    outline: 3px solid #65cbb9;
+    outline-offset: 3px;
+}
+
+/* =====================================
+   RESPONSIVIDADE
+===================================== */
+
+@media (max-width: 900px) {
+
+    .admin-container {
+        padding: 25px;
     }
 
     .admin-estatisticas {
-        flex-direction: column;
+        gap: 12px;
+    }
+
+    .admin-estatisticas p {
+        padding: 18px 12px;
+        font-size: 13px;
+    }
+
+    .admin-container h1 {
+        font-size: 23px;
+    }
+}
+
+@media (max-width: 600px) {
+
+    .admin-main {
+        padding: 25px 12px;
+    }
+
+    .admin-container {
+        padding: 20px 15px;
+        border-radius: 14px;
+    }
+
+    .admin-container h1 {
+        font-size: 19px;
+        line-height: 1.4;
+        padding-bottom: 17px;
+    }
+
+    .admin-estatisticas {
+        grid-template-columns: 1fr;
+        gap: 12px;
+    }
+
+    .admin-estatisticas p {
+        text-align: left;
+        padding: 16px;
     }
 
     .admin-acoes {
-        gap: 8px;
+        flex-direction: column;
+        align-items: stretch;
     }
 
     .pesquisa {
-        width: 55%;
+        max-width: none;
+        width: 100%;
     }
 
     .btn-novo {
-        padding: 9px;
-        font-size: 10px;
+        width: 100%;
+        box-sizing: border-box;
     }
 
-    .admin-container th,
-    .admin-container td {
-        padding: 9px 6px;
-        font-size: 10px;
+    .modal-conteudo {
+        padding: 28px 20px;
+    }
+
+    .modal-conteudo h2 {
+        font-size: 20px;
+    }
+}
+
+/* =====================================
+   REDUÇÃO DE MOVIMENTO
+===================================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
     }
 }
