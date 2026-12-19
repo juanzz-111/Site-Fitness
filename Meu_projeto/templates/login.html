@@ -1,3 +1,4 @@
+
 {% extends "base.html" %}
 
 {% block title %}
@@ -7,7 +8,6 @@ Login - Saúde & Bem-Estar
 {% block content %}
 
 <main>
-
     <div class="login-container">
 
         <h1>Entrar na sua conta</h1>
@@ -18,12 +18,11 @@ Login - Saúde & Bem-Estar
             </div>
         {% endif %}
 
-        <form method="POST" action="{{ url_for('login') }}">
+        <form method="POST" action="{{ url_for('auth.login') }}">
 
             <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
 
             <div class="campo">
-
                 <label for="email">Usuário/E-mail</label>
 
                 <input
@@ -34,15 +33,12 @@ Login - Saúde & Bem-Estar
                     value="{{ email or '' }}"
                     required
                 >
-
             </div>
 
             <div class="campo">
-
                 <label for="senha">Senha</label>
 
                 <div class="senha-box">
-
                     <input
                         type="password"
                         id="senha"
@@ -59,13 +55,11 @@ Login - Saúde & Bem-Estar
                     >
                         👁
                     </button>
-
                 </div>
 
                 <div id="caps-aviso">
                     ⚠ Atenção: Caps Lock ativado!
                 </div>
-
             </div>
 
             <div class="esqueci">
@@ -78,20 +72,15 @@ Login - Saúde & Bem-Estar
 
             <div class="cadastro">
                 <span>Ainda não possui uma conta?</span>
-                <a href="{{ url_for('register') }}">Cadastre-se</a>
+                <a href="{{ url_for('auth.register') }}">Cadastre-se</a>
             </div>
 
         </form>
-
     </div>
-
 </main>
 
 <script>
-
-    // Mostrar e ocultar senha
     function mostrarSenha() {
-
         const senha = document.getElementById("senha");
         const olho = document.getElementById("olho");
 
@@ -104,28 +93,22 @@ Login - Saúde & Bem-Estar
         }
     }
 
-    // Detector de Caps Lock
     const senha = document.getElementById("senha");
     const aviso = document.getElementById("caps-aviso");
 
     function verificarCapsLock(event) {
-
         const ativado = event.getModifierState("CapsLock");
-
         aviso.style.display = ativado ? "block" : "none";
     }
 
     senha.addEventListener("keydown", verificarCapsLock);
     senha.addEventListener("keyup", verificarCapsLock);
 
-    senha.addEventListener("focus", function(event) {
-        verificarCapsLock(event);
-    });
+    senha.addEventListener("focus", verificarCapsLock);
 
     senha.addEventListener("blur", function() {
         aviso.style.display = "none";
     });
-
 </script>
 
 {% endblock %}

@@ -16,11 +16,9 @@ Painel Administrativo - Saúde & Bem-Estar
 
         <!-- ESTATÍSTICAS -->
         <div class="admin-estatisticas">
-
             <p>Total de usuários: {{ total_usuarios }}</p>
             <p>Administradores: {{ total_admins }}</p>
             <p>Usuários comuns: {{ total_comuns }}</p>
-
         </div>
 
         <!-- PESQUISA E BOTÃO -->
@@ -33,7 +31,7 @@ Painel Administrativo - Saúde & Bem-Estar
                 id="pesquisa"
             >
 
-            <a href="{{ url_for('novo_usuario_admin') }}" class="btn-novo">
+            <a href="{{ url_for('admin.novo_usuario_admin') }}" class="btn-novo">
                 + Novo Usuário
             </a>
 
@@ -63,9 +61,7 @@ Painel Administrativo - Saúde & Bem-Estar
                     <tr>
 
                         <td>{{ usuario.id[:8] }}</td>
-
                         <td>{{ usuario.nome }}</td>
-
                         <td>{{ usuario.email }}</td>
 
                         <td>
@@ -88,7 +84,7 @@ Painel Administrativo - Saúde & Bem-Estar
                         <td class="acoes">
 
                             <a
-                                href="{{ url_for('editar_usuario', usuario_id=usuario.id) }}"
+                                href="{{ url_for('admin.editar_usuario', usuario_id=usuario.id) }}"
                                 title="Editar"
                             >
                                 ✎
@@ -96,7 +92,7 @@ Painel Administrativo - Saúde & Bem-Estar
 
                             <form
                                 method="POST"
-                                action="{{ url_for('alternar_status_usuario', usuario_id=usuario.id) }}"
+                                action="{{ url_for('admin.alternar_status_usuario', usuario_id=usuario.id) }}"
                             >
 
                                 <input
@@ -160,7 +156,6 @@ Painel Administrativo - Saúde & Bem-Estar
     </div>
 
 </main>
-
 
 <!-- MODAL DE REDEFINIÇÃO DE SENHA -->
 <div
@@ -274,7 +269,6 @@ Painel Administrativo - Saúde & Bem-Estar
 
 </div>
 
-
 <!-- JAVASCRIPT -->
 <script>
 
@@ -303,7 +297,6 @@ pesquisa.addEventListener("input", function() {
     });
 
 });
-
 
 // ======================================
 // ABRIR MODAL
@@ -355,7 +348,6 @@ botoesRedefinir.forEach(function(botao) {
 
 });
 
-
 // ======================================
 // MOSTRAR OU OCULTAR SENHA
 // ======================================
@@ -386,7 +378,6 @@ document.querySelectorAll(".btn-visualizar").forEach(
     }
 );
 
-
 // ======================================
 // FECHAR MODAL
 // ======================================
@@ -406,7 +397,6 @@ document.getElementById("fecharModal").addEventListener(
     fecharModal
 );
 
-
 // Fecha ao clicar fora da janela
 modal.addEventListener("click", function(event) {
 
@@ -415,7 +405,6 @@ modal.addEventListener("click", function(event) {
     }
 
 });
-
 
 // Fecha ao pressionar ESC
 document.addEventListener("keydown", function(event) {

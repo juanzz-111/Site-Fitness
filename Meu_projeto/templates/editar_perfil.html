@@ -1,3 +1,4 @@
+
 {% extends "base.html" %}
 
 {% block title %}
@@ -7,7 +8,6 @@ Editar Perfil - Saúde & Bem-Estar
 {% block content %}
 
 <main>
-
     <div class="editar-container">
 
         {% if modo_admin %}
@@ -24,11 +24,8 @@ Editar Perfil - Saúde & Bem-Estar
 
             <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
 
-            <!-- NOME -->
             <div class="campo">
-
                 <label for="nome">Nome completo</label>
-
                 <input
                     type="text"
                     id="nome"
@@ -36,14 +33,10 @@ Editar Perfil - Saúde & Bem-Estar
                     value="{{ nome if nome is defined else usuario.nome }}"
                     required
                 >
-
             </div>
 
-            <!-- E-MAIL -->
             <div class="campo">
-
                 <label for="email">E-mail</label>
-
                 <input
                     type="email"
                     id="email"
@@ -51,36 +44,26 @@ Editar Perfil - Saúde & Bem-Estar
                     value="{{ email if email is defined else usuario.email }}"
                     required
                 >
-
             </div>
 
-            <!-- FOTO DE PERFIL -->
             <div class="campo">
-
                 <label for="foto_perfil">Alterar foto de perfil</label>
-
                 <input
                     type="file"
                     id="foto_perfil"
                     name="foto_perfil"
                     accept=".png,.jpg,.jpeg,.webp"
                 >
-
                 <small>Deixe sem selecionar caso queira manter a foto atual.</small>
-
             </div>
 
-            <!-- SENHA: SOMENTE NA EDIÇÃO DO PRÓPRIO PERFIL -->
             {% if not modo_admin %}
-
             <div class="campo">
-
                 <label for="senha">
                     Nova Senha (deixe em branco para manter)
                 </label>
 
                 <div class="senha-box">
-
                     <input
                         type="password"
                         id="senha"
@@ -88,62 +71,46 @@ Editar Perfil - Saúde & Bem-Estar
                         placeholder="Digite uma nova senha"
                     >
 
-                    <button
-                        type="button"
-                        onclick="mostrarSenha()">
+                    <button type="button" onclick="mostrarSenha()">
                         👁
                     </button>
-
                 </div>
-
             </div>
-
             {% endif %}
 
-            <!-- FUNÇÃO: SOMENTE PARA O ADMINISTRADOR -->
             {% if modo_admin %}
-
             <div class="campo">
-
                 <label for="funcao">Função</label>
 
                 <select id="funcao" name="funcao">
-
-                    <option value="comum" {% if usuario.funcao == 'comum' %}selected{% endif %}>
+                    <option value="comum"
+                        {% if usuario.funcao == 'comum' %}selected{% endif %}>
                         Comum
                     </option>
 
-                    <option value="admin" {% if usuario.funcao == 'admin' %}selected{% endif %}>
+                    <option value="admin"
+                        {% if usuario.funcao == 'admin' %}selected{% endif %}>
                         Administrador
                     </option>
-
                 </select>
-
             </div>
-
             {% endif %}
 
-            <!-- BOTÃO -->
             <div class="botoes">
-
                 <button type="submit" class="btn-salvar">
                     Salvar Alterações
                 </button>
-
             </div>
 
-                </form>
+        </form>
 
         {% if not modo_admin %}
-
         <div class="botoes">
-
             <form
                 method="POST"
-                action="{{ url_for('excluir_propria_conta') }}"
+                action="{{ url_for('user.excluir_propria_conta') }}"
                 onsubmit="return confirm('Tem certeza de que deseja desativar sua conta?');"
             >
-
                 <input
                     type="hidden"
                     name="csrf_token"
@@ -153,29 +120,21 @@ Editar Perfil - Saúde & Bem-Estar
                 <button type="submit" class="btn-salvar">
                     Desativar minha conta
                 </button>
-
             </form>
-
         </div>
-
         {% endif %}
 
     </div>
-
 </main>
 
 <script>
-
     function mostrarSenha() {
-
         const senha = document.getElementById("senha");
 
         senha.type = senha.type === "password"
             ? "text"
             : "password";
-
     }
-
 </script>
 
 {% endblock content %}
